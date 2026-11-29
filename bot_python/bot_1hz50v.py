@@ -531,7 +531,7 @@ class HMAFlowBot:
                 exit_time = tx.get("exit_tick_time") or tx.get("exit_time")
                 
                 if contract_id and profit is not None:
-                    # Buscar trade local
+                    matched = False
                     for t in state.trades:
                         if t.contract_id == contract_id and t.pnl is None:
                             t.exit_price = float(sell_price) if sell_price else None
@@ -539,8 +539,28 @@ class HMAFlowBot:
                             t.win = float(profit) > 0
                             if exit_time:
                                 t.exit_time = exit_time
+                            if entry_time and not t.entry_time:
+                                t.entry_time = entry_time
+                            if buy_price and not t.entry_price:
+                                t.entry_price = float(buy_price)
                             self._log("info", f"  [DERIV SYNC] {contract_type} contract_id={contract_id} pnl={profit:+.2f} {'WIN' if profit > 0 else 'LOSS'}")
+                            matched = True
                             break
+                    if not matched:
+                        # Trade no estaba en memoria local: agregarlo desde Deriv
+                        new_t = TradeRecord(
+                            entry_time=entry_time,
+                            exit_time=exit_time,
+                            side="CALL" if (contract_type or "").upper().startswith("CALL") else "PUT",
+                            entry_price=float(buy_price) if buy_price else 0,
+                            exit_price=float(sell_price) if sell_price else None,
+                            stake=float(buy_price) if buy_price else 0,
+                            pnl=float(profit),
+                            win=float(profit) > 0,
+                            contract_id=contract_id,
+                        )
+                        state.trades.append(new_t)
+                        self._log("info", f"  [DERIV SYNC NEW] {contract_type} contract_id={contract_id} pnl={profit:+.2f}")
             
             # 2. Obtener balance real
             await self.fetch_balance()
