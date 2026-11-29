@@ -559,6 +559,7 @@ class HMAFlowBot:
                             win=float(profit) > 0,
                             contract_id=contract_id,
                         )
+                        new_t.symbol = getattr(state, 'current_symbol', None)
                         state.trades.append(new_t)
                         self._log("info", f"  [DERIV SYNC NEW] {contract_type} contract_id={contract_id} pnl={profit:+.2f}")
             
