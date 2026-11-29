@@ -74,14 +74,17 @@ async function getData() {
       winLossRatio: losses > 0 ? wins / losses : total > 0 ? wins : 0,
     },
     trades: processed,
+    loadError: null,
   };
 }
 
 export default async function DashboardPage() {
   let data: any = null;
+  let loadError: string | null = null;
   try {
     data = await getData();
   } catch (e: any) {
+    loadError = `No se puede conectar con Render: ${e.message}`;
     data = null;
   }
 
@@ -98,7 +101,7 @@ export default async function DashboardPage() {
           </div>
           <h1 className="text-lg font-bold tracking-tight">Deriv Bot</h1>
         </div>
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="flex items-center gap-3">
           <div className="flex gap-1 sm:gap-2">
             <form action="/api/start-stop" method="POST" className="flex gap-1">
               <button
@@ -127,12 +130,6 @@ export default async function DashboardPage() {
       {loadError && (
         <div className="mx-4 mb-2 p-3 rounded-lg border border-red-500/50 bg-red-500/10 text-red-400 text-xs">
           {loadError}
-        </div>
-      )}
-
-      {status === null && (
-        <div className="mx-4 mt-2 p-4 bg-gray-800/50 rounded border border-gray-700 text-center text-sm text-gray-400">
-          Conectando con Render…
         </div>
       )}
 
