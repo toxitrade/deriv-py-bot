@@ -79,8 +79,6 @@ async function getData() {
   };
 }
 
-import FloatingClock from '../components/dashboard/FloatingClock';
-
 export default async function DashboardPage() {
   let data: any = null;
   let loadError: string | null = null;
