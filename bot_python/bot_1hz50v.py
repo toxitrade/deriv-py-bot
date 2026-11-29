@@ -556,7 +556,7 @@ class HMAFlowBot:
                             entry_price=float(buy_price) if buy_price else 0,
                             exit_price=float(sell_price) if sell_price else None,
                             stake=float(buy_price) if buy_price else 0,
-                            pnl=float(profit),
+                            pnl= (float(profit) - float(buy_price)) if float(profit) > 0 else -(float(buy_price) if buy_price else 0),
                             win=float(profit) > 0,
                             contract_id=contract_id,
                         )
