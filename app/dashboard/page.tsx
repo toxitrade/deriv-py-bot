@@ -93,6 +93,9 @@ export default function DashboardPage() {
   };
 
   const pnlColor = (v: number) => (v >= 0 ? 'text-green-400' : 'text-red-400');
+  const safeNum = (v: any, def = 0) => {
+    return v != null && !isNaN(v) ? Number(v) : def;
+  };
   const fmt = (ts?: string) => {
     if (!ts) return '-';
     try { return new Date(ts).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); } catch { return ts; }
@@ -158,11 +161,11 @@ export default function DashboardPage() {
             </div>
             <div className="bg-gray-700/50 rounded p-3">
               <div className="text-xs text-gray-400">Balance</div>
-              <div className={`font-bold ${pnlColor(status?.balance || 0)}`}>${status?.balance?.toFixed(2) ?? '0.00'}</div>
+              <div className={`font-bold ${pnlColor(safeNum(status?.balance))}`}>${safeNum(status?.balance).toFixed(2)}</div>
             </div>
             <div className="bg-gray-700/50 rounded p-3">
               <div className="text-xs text-gray-400">PnL Diario</div>
-              <div className={`font-bold ${pnlColor(status?.daily_pnl || 0)}`}>${status?.daily_pnl?.toFixed(2) ?? '0.00'}</div>
+              <div className={`font-bold ${pnlColor(safeNum(status?.daily_pnl))}`}>${safeNum(status?.daily_pnl).toFixed(2)}</div>
             </div>
           </div>
         </section>
@@ -178,11 +181,11 @@ export default function DashboardPage() {
             </div>
             <div>
               <div className="text-xs text-gray-400">Precio</div>
-              <div className="font-bold text-gray-200">{status?.last_signal?.price !== undefined ? status.last_signal.price.toFixed(2) : 'N/A'}</div>
+              <div className="font-bold text-gray-200">{safeNum(status?.last_signal?.price).toFixed(2)}</div>
             </div>
             <div>
               <div className="text-xs text-gray-400">HMA</div>
-              <div className="font-bold text-gray-200">{status?.last_signal?.hma !== undefined ? status.last_signal.hma.toFixed(2) : 'N/A'}</div>
+              <div className="font-bold text-gray-200">{safeNum(status?.last_signal?.hma).toFixed(2)}</div>
             </div>
             <div>
               <div className="text-xs text-gray-400">Hora</div>
@@ -208,15 +211,15 @@ export default function DashboardPage() {
             </div>
             <div className="bg-gray-700/50 rounded p-3">
               <div className="text-xs text-gray-400">Win Rate</div>
-              <div className="font-bold text-yellow-400">{metrics?.winRate?.toFixed(1) ?? '--'}%</div>
+              <div className="font-bold text-yellow-400">{`${safeNum(metrics?.winRate).toFixed(1)}%`}</div>
             </div>
             <div className="bg-gray-700/50 rounded p-3">
               <div className="text-xs text-gray-400">PnL Total</div>
-              <div className={`font-bold ${pnlColor(metrics?.totalPnL || 0)}`}>${metrics?.totalPnL?.toFixed(2) ?? '0.00'}</div>
+              <div className={`font-bold ${pnlColor(safeNum(metrics?.totalPnL))}`}>${safeNum(metrics?.totalPnL).toFixed(2)}</div>
             </div>
             <div className="bg-gray-700/50 rounded p-3">
               <div className="text-xs text-gray-400">Ratio W/L</div>
-              <div className="font-bold text-purple-400">{metrics?.winLossRatio?.toFixed(2) ?? '--'}</div>
+              <div className="font-bold text-purple-400">{safeNum(metrics?.winLossRatio).toFixed(2)}</div>
             </div>
           </div>
         </section>
@@ -271,10 +274,10 @@ export default function DashboardPage() {
                       <td className="p-2 text-gray-300">{t.entry_time || '-'}</td>
                       <td className="p-2 text-gray-300">{t.symbol || 'N/A'}</td>
                       <td className="p-2 text-gray-300 capitalize">{t.side || 'N/A'}</td>
-                      <td className="text-right p-2 text-gray-300">{t.entry_price !== undefined ? t.entry_price.toFixed(2) : '-'}</td>
-                      <td className="text-right p-2 text-gray-300">{t.exit_price !== undefined ? t.exit_price.toFixed(2) : '-'}</td>
-                      <td className="text-right p-2 text-gray-300">{t.stake !== undefined ? t.stake.toFixed(2) : '-'}</td>
-                      <td className={`text-right p-2 font-bold ${pnlColor(t.pnl || 0)}`}>{t.pnl !== undefined ? `$${t.pnl.toFixed(2)}` : '-'}</td>
+                      <td className="text-right p-2 text-gray-300">{safeNum(t.entry_price).toFixed(2)}</td>
+                      <td className="text-right p-2 text-gray-300">{safeNum(t.exit_price).toFixed(2)}</td>
+                      <td className="text-right p-2 text-gray-300">{safeNum(t.stake).toFixed(2)}</td>
+                      <td className={`text-right p-2 font-bold ${pnlColor(safeNum(t.pnl))}`}>{safeNum(t.pnl).toFixed(2)}</td>
                       <td className="text-center p-2">
                         <span className={`px-2 py-0.5 rounded text-xs font-bold ${t.win ? 'bg-green-500/20 text-green-400' : !t.win && t.win !== null ? 'bg-red-500/20 text-red-400' : 'bg-gray-600 text-gray-400'}`}>
                           {t.win === null ? '--' : t.win ? 'WIN' : 'LOSS'}
