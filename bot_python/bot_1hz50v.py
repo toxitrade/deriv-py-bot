@@ -234,6 +234,7 @@ class TradeRecord:
     pnl: Optional[float]
     win: Optional[bool]
     contract_id: Optional[int]
+    symbol: Optional[str] = None
 
 
 @dataclass
