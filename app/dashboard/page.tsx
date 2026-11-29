@@ -73,14 +73,13 @@ export default function DashboardPage() {
       });
 
       // Última señal desde /signals
-      const sig = sig as any;
       setStatus((prev) => ({
         ...prev,
         last_signal: {
           side: sig?.side || 'N/A',
           price: sig?.entry_price != null ? Number(sig.entry_price) : 0,
           hma: s.last_hma != null ? Number(s.last_hma) : 0,
-          timestamp: sig?.entry_time || last?.entry_time || '-',
+          timestamp: sig?.entry_time || s?.trades?.[0]?.entry_time || '-',
         },
       }));
     } catch (e: any) {
