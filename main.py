@@ -948,6 +948,13 @@ async def status():
         return {"running": False, "message": "Bot no iniciado", "mode": BOT_MODE}
     
     state = _get_state()
+    # Sincronizar trades con Deriv antes de responder (para que Vercel vea datos completos)
+    try:
+        if _bot is not None and getattr(_bot, 'trading_ws', None):
+            await _bot.sync_from_deriv()
+            state = _get_state()
+    except Exception:
+        pass
     trades = []
     try:
         for t in state.trades:

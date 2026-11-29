@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   try {
     const newTrade = await req.json();
     const existing = (await readBlob(TRADES_BLOB)) || [];
-    const updated = [...existing, newTrade];
+    const updated = [...existing, newTrade].slice(-50);
     await writeBlob(TRADES_BLOB, updated);
     return NextResponse.json({ success: true, count: updated.length });
   } catch (error: any) {

@@ -451,7 +451,7 @@ class HMAFlowBot:
                     state.open_contract_id = None
 
                 # 2. Calcular daily_pnl desde profit_table de Deriv (fuente de verdad)
-                req2 = {"profit_table": 1, "limit": 50, "sort": "DESC"}
+                req2 = {"profit_table": 1, "limit": 100, "sort": "DESC"}
                 resp2 = await self._send(self.trading_ws, req2)
                 profit_data = resp2.get("profit_table", {})
                 transactions = profit_data.get("transactions", [])
@@ -515,7 +515,7 @@ class HMAFlowBot:
         try:
             self._log("debug", "sync_from_deriv: enviando profit_table (sin lock)")
             # 1. Obtener profit_table (últimos trades cerrados)
-            req = {"profit_table": 1, "description": 1, "limit": 20, "sort": "DESC"}
+            req = {"profit_table": 1, "description": 1, "limit": 100, "sort": "DESC"}
             resp = await self._send(self.trading_ws, req)
             profit_data = resp.get("profit_table", {})
             transactions = profit_data.get("transactions", [])
@@ -579,7 +579,7 @@ class HMAFlowBot:
         # Retry up to 5 times with increasing delay
         for attempt in range(5):
             try:
-                req = {"profit_table": 1, "description": 1, "limit": 20, "sort": "DESC"}
+                req = {"profit_table": 1, "description": 1, "limit": 100, "sort": "DESC"}
                 resp = await self._send(self.trading_ws, req)
                 profit_data = resp.get("profit_table", {})
                 transactions = profit_data.get("transactions", [])
