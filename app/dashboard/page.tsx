@@ -1,102 +1,130 @@
-import { revalidateTag } from 'next/cache';
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
 
 const RENDER_API = 'https://deriv-py-bot.onrender.com';
 
-async function fetchApi(path: string) {
-  const res = await fetch(`${RENDER_API}${path}`, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return await res.json();
-}
+export default function DashboardPage() {
+  const [status, setStatus] = useState<any>(null);
+  const [metrics, setMetrics] = useState<any>(null);
+  const [trades, setTrades] = useState<any[]>([]);
+  const [darkMode, setDarkMode] = useState(true);
+  const [alert, setAlert] = useState<{ msg: string; type: string } | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-const pnlColor = (v: number) => (v >= 0 ? 'text-green-400' : 'text-red-400');
-const safeNum = (v: any, def = 0) => {
-  return v != null && !isNaN(v) ? Number(v) : def;
-};
-const fmt = (ts?: string) => {
-  if (!ts) return '-';
-  try { return new Date(ts).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); } catch { return ts; }
-};
+  useEffect(() => {
+    const saved = localStorage.getItem('deriv_bot_theme');
+    const initial = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setDarkMode(initial);
+    document.documentElement.classList.toggle('dark', initial);
+    document.documentElement.classList.toggle('light', !initial);
+  }, []);
 
-const statCard = (title: string, value: string | number, color: string) => (
-  <div className="bg-gray-700/50 border border-gray-600 rounded-lg p-3">
-    <div className="text-[10px] text-gray-400 uppercase tracking-wider">{title}</div>
-    <div className={`font-bold ${color}`}>{value}</div>
-  </div>
-);
+  useEffect(() => {
+    localStorage.setItem('deriv_bot_theme', darkMode ? 'dark' : 'light');
+    document.documentElement.classList.toggle('dark', darkMode);
+    document.documentElement.classList.toggle('light', !darkMode);
+  }, [darkMode]);
 
-async function getData() {
-  const [s, sig] = await Promise.all([
-    fetchApi('/status'),
-    fetchApi('/signals'),
-  ]);
+  const fetchApi = useCallback(async (path: string) => {
+    const res = await fetch(`${RENDER_API}${path}`, { cache: 'no-store', mode: 'cors' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  }, []);
 
-  const rawTrades = Array.isArray(s.trades) ? s.trades : [];
-  const processed = rawTrades.map((t: any) => ({
-    id: t.contract_id || t.timestamp || '',
-    symbol: t.symbol || 'N/A',
-    side: t.side || 'N/A',
-    entry: t.entry_price != null ? Number(t.entry_price) : 0,
-    exit: t.exit_price != null ? Number(t.exit_price) : 0,
-    stake: t.stake != null ? Number(t.stake) : 0,
-    pnl: t.pnl != null ? Number(t.pnl) : 0,
-    resultado: t.win === true ? 'WIN' : t.win === false ? 'LOSS' : '--',
-    timestamp: t.entry_time || t.timestamp || '',
-    win: t.win,
-  }));
+  const loadAll = useCallback(async () => {
+    try {
+      const [s, sig] = await Promise.all([
+        fetchApi('/status'),
+        fetchApi('/signals'),
+      ]);
+      setLoadError(null);
+      setStatus(s);
 
-  const closed = processed.filter((t) => t.win !== null && t.win !== undefined);
-  const wins = closed.filter((t) => t.win === true).length;
-  const losses = closed.filter((t) => t.win === false).length;
-  const total = wins + losses;
-  const totalPnL = closed.reduce((acc: number, t: any) => acc + (t.pnl || 0), 0);
+      const rawTrades = Array.isArray(s.trades) ? s.trades : [];
+      const processed = rawTrades.map((t: any) => ({
+        id: t.contract_id || t.timestamp || '',
+        symbol: t.symbol || 'N/A',
+        side: t.side || 'N/A',
+        entry: t.entry_price != null ? Number(t.entry_price) : 0,
+        exit: t.exit_price != null ? Number(t.exit_price) : 0,
+        stake: t.stake != null ? Number(t.stake) : 0,
+        pnl: t.pnl != null ? Number(t.pnl) : 0,
+        resultado: t.win === true ? 'WIN' : t.win === false ? 'LOSS' : '--',
+        timestamp: t.entry_time || t.timestamp || '',
+        win: t.win,
+      }));
+      setTrades(processed);
 
-  return {
-    status: {
-      bot_running: s.running,
-      current_symbol: s.symbol,
-      balance: s.balance,
-      daily_pnl: s.daily_pnl,
-      session_start_balance: s.session_start_balance,
-      last_signal: {
-        side: sig?.side || 'N/A',
-        price: sig?.entry_price != null ? Number(sig.entry_price) : 0,
-        hma: s.last_hma != null ? Number(s.last_hma) : 0,
-        timestamp: sig?.entry_time || s?.trades?.[0]?.entry_time || '-',
-      },
-    },
-    metrics: {
-      totalTrades: total,
-      wins,
-      losses,
-      winRate: total > 0 ? (wins / total) * 100 : 0,
-      totalPnL,
-      winLossRatio: losses > 0 ? wins / losses : total > 0 ? wins : 0,
-    },
-    trades: processed,
+      const closed = processed.filter((t) => t.win !== null && t.win !== undefined);
+      const wins = closed.filter((t) => t.win === true).length;
+      const losses = closed.filter((t) => t.win === false).length;
+      const total = wins + losses;
+      const totalPnL = closed.reduce((acc: number, t: any) => acc + (t.pnl || 0), 0);
+      setMetrics({
+        totalTrades: total,
+        wins,
+        losses,
+        winRate: total > 0 ? (wins / total) * 100 : 0,
+        totalPnL,
+        winLossRatio: losses > 0 ? wins / losses : total > 0 ? wins : 0,
+      });
+
+      setStatus((prev) => ({
+        ...prev,
+        last_signal: {
+          side: sig?.side || 'N/A',
+          price: sig?.entry_price != null ? Number(sig.entry_price) : 0,
+          hma: s.last_hma != null ? Number(s.last_hma) : 0,
+          timestamp: sig?.entry_time || s?.trades?.[0]?.entry_time || '-',
+        },
+      }));
+    } catch (e: any) {
+      setLoadError(`No se puede conectar con Render: ${e.message}`);
+      setStatus(null);
+      setMetrics(null);
+    }
+  }, [fetchApi]);
+
+  useEffect(() => {
+    loadAll();
+    const iv = setInterval(loadAll, 10000);
+    return () => clearInterval(iv);
+  }, [loadAll]);
+
+  const startStop = async (action: 'start' | 'stop') => {
+    try {
+      const res = await fetch(`${RENDER_API}/${action}`, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      setAlert({ msg: data.status || `${action} completado`, type: 'success' });
+      setLoadError(null);
+      await new Promise(r => setTimeout(r, 1000));
+      await loadAll();
+    } catch (e: any) {
+      setAlert({ msg: `Error ${action}: ${e.message}`, type: 'error' });
+    }
   };
-}
 
-async function startStopBot(action: 'start' | 'stop') {
-  const res = await fetch(`${RENDER_API}/${action}`, {
-    method: 'POST',
-    mode: 'cors',
-    headers: { 'Content-Type': 'application/json' },
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return await res.json();
-}
+  const pnlColor = (v: number) => (v >= 0 ? 'text-green-400' : 'text-red-400');
+  const safeNum = (v: any, def = 0) => {
+    return v != null && !isNaN(v) ? Number(v) : def;
+  };
+  const fmt = (ts?: string) => {
+    if (!ts) return '-';
+    try { return new Date(ts).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); } catch { return ts; }
+  };
 
-export default async function DashboardPage() {
-  let data;
-  try {
-    data = await getData();
-  } catch (e: any) {
-    data = null;
-  }
-
-  const status = data?.status;
-  const metrics = data?.metrics;
-  const trades = data?.trades ?? [];
+  const statCard = (title: string, value: string | number, color: string) => (
+    <div className="bg-gray-700/50 border border-gray-600 rounded-lg p-3">
+      <div className="text-[10px] text-gray-400 uppercase tracking-wider">{title}</div>
+      <div className={`font-bold ${color}`}>{value}</div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 font-sys text-sm antialiased transition-colors duration-300 overflow-y-auto">
@@ -108,34 +136,54 @@ export default async function DashboardPage() {
           <h1 className="text-lg font-bold tracking-tight">Deriv Bot</h1>
         </div>
         <div className="flex items-center gap-3">
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="p-2 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 sm:hidden md:block"
+            title={darkMode ? 'Modo claro' : 'Modo oscuro'}
+          >
+            {darkMode ? '☀️' : '🌙'}
+          </button>
           <div className="flex gap-1 sm:gap-2">
             <button
-              form="bot-form"
-              name="action"
-              value="start"
-              disabled={status?.bot_running}
-              className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-green-600 text-white hover:bg-green-500'}`}
+              onClick={() => startStop('start')}
+              disabled={status === null ? true : status?.bot_running}
+              className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${status === null || status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-green-600 text-white hover:bg-green-500'}`}
             >
-              {status?.bot_running ? 'ACTIVO' : 'Iniciar'}
+              {status === null ? 'Cargando…' : 'Iniciar'}
             </button>
             <button
-              form="bot-form"
-              name="action"
-              value="stop"
-              disabled={!status?.bot_running}
-              className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${!status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-red-600 text-white hover:bg-red-500'}`}
+              onClick={() => startStop('stop')}
+              disabled={status === null ? true : !status?.bot_running}
+              className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${status === null || !status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-red-600 text-white hover:bg-red-500'}`}
             >
-              {!status?.bot_running ? 'DETENIDO' : 'Detener'}
+              {status === null ? 'Cargando…' : 'Detener'}
             </button>
           </div>
         </div>
       </header>
 
-      <form id="bot-form" action="/api/start-stop" method="POST" style={{ display: 'none' }} />
+      {loadError && (
+        <div className="mx-4 mb-2 p-3 rounded-lg border border-red-500/50 bg-red-500/10 text-red-400 text-xs">
+          {loadError}
+        </div>
+      )}
+
+      {alert && (
+        <div className="mx-4 mb-2 p-3 rounded-lg border flex items-center gap-2 text-sm ${
+          alert.type === 'success' ? 'bg-green-500/10 border-green-500/50 text-green-400' : 'bg-red-500/10 border-red-500/50 text-red-400'
+        }}">
+          {alert.msg}
+        </div>
+      )}
+
+      {status === null && (
+        <div className="mx-4 mt-2 p-4 bg-gray-800/50 rounded border border-gray-700 text-center text-sm text-gray-400">
+          Conectando con Render…
+        </div>
+      )}
 
       {status !== null && (
         <main className="mx-4 pb-6 space-y-4 min-h-[calc(100vh-250px)] overflow-y-auto">
-          {/* Estado */}
           <section className="bg-gray-800 border border-gray-700 rounded-xl p-3">
             <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Estado del Bot</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -161,10 +209,15 @@ export default async function DashboardPage() {
                   ${safeNum(status?.daily_pnl).toFixed(2)}
                 </div>
               </div>
+              <div className="bg-gray-700/50 rounded p-3">
+                <div className="text-[10px] text-gray-400">Martingale</div>
+                <div className="font-bold text-yellow-400">
+                  Paso {safeNum(status?.martingale_step)}
+                </div>
+              </div>
             </div>
           </section>
 
-          {/* Señal */}
           <section className="bg-gray-800 border border-gray-700 rounded-xl p-3">
             <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Última Señal</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -193,7 +246,6 @@ export default async function DashboardPage() {
             </div>
           </section>
 
-          {/* Métricas */}
           <section className="bg-gray-800 border border-gray-700 rounded-xl p-3">
             <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Métricas</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -230,7 +282,28 @@ export default async function DashboardPage() {
             </div>
           </section>
 
-          {/* Trades */}
+          <section className="bg-gray-800 border border-gray-700 rounded-xl p-3">
+            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Configuración</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label className="block text-[10px] text-gray-400 mb-1">Símbolo</label>
+                <input type="text" defaultValue={status?.current_symbol || '1HZ50V'} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-[10px] text-gray-400 mb-1">Stake (USD)</label>
+                <input type="number" step="0.01" defaultValue={0.5} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-[10px] text-gray-400 mb-1">HMA Period</label>
+                <input type="number" defaultValue={150} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-[10px] text-gray-400 mb-1">Duración (min)</label>
+                <input type="number" defaultValue={1} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+              </div>
+            </div>
+          </section>
+
           <section className="bg-gray-800 border border-gray-700 rounded-xl p-3">
             <div className="flex justify-between items-center mb-2">
               <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Historial de Trades</h2>
@@ -278,12 +351,18 @@ export default async function DashboardPage() {
             </div>
           </section>
 
-          {/* Footer */}
-          <footer className="mx-4 pt-4 pb-6 border-t border-gray-700 text-center">
-            <p className="text-[10px] text-gray-500">Deriv Bot • Datos en tiempo real desde Render • {new Date().toLocaleTimeString('es-AR')}</p>
-          </footer>
+          <section className="bg-gray-800 border border-gray-700 rounded-xl p-3">
+            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Log del Bot</h2>
+            <div className="h-32 overflow-y-auto font-mono text-[10px] bg-gray-950 p-2 rounded border border-gray-700">
+              {logs.length === 0 ? <p className="text-gray-500 italic">Sin logs disponibles</p> : logs.map((l, i) => <div key={i} className="mb-1 text-gray-300">{l}</div>)}
+            </div>
+          </section>
         </main>
       )}
+
+      <footer className="mx-4 pt-4 pb-6 border-t border-gray-700 text-center">
+        <p className="text-[10px] text-gray-500">Deriv Bot • Datos en tiempo real desde Render • {new Date().toLocaleTimeString('es-AR')}</p>
+      </footer>
     </div>
   );
 }
