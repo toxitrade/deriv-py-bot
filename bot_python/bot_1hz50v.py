@@ -496,16 +496,23 @@ class HMAFlowBot:
         except Exception as e:
             self._log("error", f"Error obteniendo saldo: {e}")
 
-    async def fetch_real_trades(self) -> None:
-        """Solo sincroniza balance real. Los trades se cierran solos en Deriv al vencer (1 min)."""
-        if not self.trading_ws or not self.token:
-            return
+    async def send_trade_to_vercel(self, trade_data: dict) -> None:
+        """Envía un trade cerrado a Vercel Blob para persistencia."""
         try:
-            # Solo sync balance - los trades expiran solos en Deriv
-            await self.fetch_balance()
-            self._log("debug", "Balance sincronizado via fetch_real_trades")
+            data = json.dumps(trade_data).encode('utf-8')
+            req = urllib.request.Request(
+                "https://deriv-py-bot.vercel.app/api/trades",
+                data=data,
+                headers={
+                    "Content-Type": "application/json",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if resp.status != 200:
+                    self._log("warning", f"send_trade_to_vercel: HTTP {resp.status}")
         except Exception as e:
-            self._log("error", f"Error sincronizando balance: {e}")
+            self._log("error", f"send_trade_to_vercel error: {e}")
 
     async def sync_from_deriv(self) -> None:
         """Sincroniza todo desde Deriv API: profit_table (trades) + balance."""
@@ -915,6 +922,18 @@ class HMAFlowBot:
             last_trade._pnl_applied = True
 
             state.last_trade_exit_time = time.time()
+            # Enviar trade cerrado a Vercel para persistencia en el dashboard
+            await self.send_trade_to_vercel({
+                "id": last_trade.contract_id or last_trade.timestamp,
+                "symbol": last_trade.symbol or state.current_symbol,
+                "side": last_trade.side or "CALL",
+                "entry": round(safeNum(last_trade.entry), 2),
+                "exit": round(safeNum(last_trade.exit), 2),
+                "stake": round(safeNum(last_trade.stake), 2),
+                "pnl": round(safeNum(last_trade.pnl), 2),
+                "resultado": last_trade.resultado or ("WIN" if (last_trade.pnl or 0) > 0 else "LOSS"),
+                "timestamp": last_trade.timestamp or "",
+            })
             self._log("info", f"  [DAILY PnL] total={state.daily_pnl:+.2f} USD")
             
             self._close_position()
