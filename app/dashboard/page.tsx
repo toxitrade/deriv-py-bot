@@ -34,7 +34,7 @@ async function getData() {
   const rawTrades = Array.isArray(s.trades) ? s.trades : [];
   const processed = rawTrades.map((t: any) => ({
     id: t.contract_id || t.timestamp || '',
-    symbol: t.symbol || 'N/A',
+    trade_id: t.contract_id || t.id || '',
     side: t.side || 'N/A',
     entry: t.entry_price != null ? Number(t.entry_price) : 0,
     exit: t.exit_price != null ? Number(t.exit_price) : 0,

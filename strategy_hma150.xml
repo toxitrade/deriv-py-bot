@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="hma_period">hma_period</variable>
+    <variable id="stake">stake</variable>
+    <variable id="martingale_step">martingale_step</variable>
+    <variable id="last_result">last_result</variable>
+  </variables>
+  <block type="trade" id="trade_block" x="50" y="50">
+    <field name="MARKET_LIST">synthetic_index</field>
+    <field name="SUBMARKET_LIST">random_index</field>
+    <field name="SYMBOL_LIST">1HZ50V</field>
+    <field name="TRADETYPECAT_LIST">callput</field>
+    <field name="TRADETYPE_LIST">callput</field>
+    <field name="TYPE_LIST">both</field>
+    <field name="CANDLEINTERVAL_LIST">60</field>
+    <field name="TIME_MACHINE_ENABLED">FALSE</field>
+    <field name="RESTARTONERROR">TRUE</field>
+    <statement name="INITIALIZATION">
+      <block type="variables_set" id="init_hma">
+        <field name="VAR" id="hma_period">hma_period</field>
+        <value name="VALUE">
+          <block type="math_number" id="hma_val">
+            <field name="NUM">150</field>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="init_stake">
+            <field name="VAR" id="stake">stake</field>
+            <value name="VALUE">
+              <block type="math_number" id="stake_val">
+                <field name="NUM">0.5</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="init_step">
+                <field name="VAR" id="martingale_step">martingale_step</field>
+                <value name="VALUE">
+                  <block type="math_number" id="step_val">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="SUBMARKET">
+      <block type="tradeOptions" id="trade_options">
+        <field name="DURATIONTYPE_LIST">t</field>
+        <field name="CURRENCY_LIST">USD</field>
+        <value name="DURATION">
+          <block type="math_number" id="dur_val">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+        <value name="AMOUNT">
+          <block type="variables_get" id="amount_var">
+            <field name="VAR" id="stake">stake</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>

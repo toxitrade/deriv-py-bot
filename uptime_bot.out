@@ -1,0 +1,73 @@
+[2026-11-30 00:28:22] Iniciando uptime-bot -> https://deriv-py-bot.onrender.com/health cada 60s (incluye descarga de trades)
+[2026-11-30 00:28:22] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-11-30 00:28:22] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-11-30 00:29:23] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:29:23] LOGS descargados: 200 líneas
+[2026-11-30 00:30:24] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:30:24] LOGS descargados: 200 líneas
+[2026-11-30 00:31:25] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:31:26] LOGS descargados: 200 líneas
+[2026-11-30 00:32:27] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:32:28] LOGS descargados: 200 líneas
+[2026-11-30 00:33:28] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:33:28] LOGS descargados: 200 líneas
+[2026-11-30 00:34:29] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:34:29] LOGS descargados: 200 líneas
+[2026-11-30 00:35:29] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:35:30] LOGS descargados: 200 líneas
+[2026-11-30 00:36:30] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:36:30] LOGS descargados: 200 líneas
+[2026-11-30 00:37:31] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:37:31] LOGS descargados: 200 líneas
+[2026-11-30 00:38:31] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:38:32] LOGS descargados: 200 líneas
+[2026-11-30 00:39:32] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:39:33] LOGS descargados: 200 líneas
+[2026-11-30 00:40:33] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:40:33] LOGS descargados: 200 líneas
+[2026-11-30 00:41:34] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:41:35] LOGS descargados: 200 líneas
+[2026-11-30 00:42:36] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:42:36] LOGS descargados: 200 líneas
+[2026-11-30 00:43:37] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:43:37] LOGS descargados: 200 líneas
+[2026-11-30 00:44:38] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:44:39] LOGS descargados: 200 líneas
+[2026-11-30 00:45:39] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:45:40] LOGS descargados: 200 líneas
+[2026-11-30 00:46:41] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:46:41] LOGS descargados: 200 líneas
+[2026-11-30 00:47:42] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:47:43] LOGS descargados: 200 líneas
+[2026-11-30 00:48:46] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:48:48] LOGS descargados: 200 líneas
+[2026-11-30 00:49:48] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:49:49] LOGS descargados: 200 líneas
+[2026-11-30 00:50:50] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:50:50] LOGS descargados: 200 líneas
+[2026-11-30 00:51:51] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:51:51] LOGS descargados: 200 líneas
+[2026-11-30 00:52:53] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:52:53] LOGS descargados: 200 líneas
+[2026-11-30 00:53:54] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:53:54] LOGS descargados: 200 líneas
+[2026-11-30 00:54:55] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:54:55] LOGS descargados: 200 líneas
+[2026-11-30 00:55:57] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:55:59] LOGS descargados: 200 líneas
+[2026-11-30 00:57:01] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:57:06] LOGS descargados: 200 líneas
+[2026-11-30 00:58:08] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:58:09] LOGS descargados: 200 líneas
+[2026-11-30 00:59:09] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 00:59:10] LOGS descargados: 200 líneas
+[2026-11-30 01:00:10] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 01:00:11] LOGS descargados: 200 líneas
+[2026-11-30 01:01:12] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 01:01:12] LOGS descargados: 200 líneas
+[2026-11-30 01:02:13] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 01:02:13] LOGS descargados: 200 líneas
+[2026-11-30 01:03:14] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 01:03:14] LOGS descargados: 200 líneas
+[2026-11-30 01:04:15] OK 200 {"status":"ok","running":true,"mode":"binary"}
+[2026-11-30 01:04:16] LOGS descargados: 200 líneas

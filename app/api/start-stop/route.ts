@@ -4,7 +4,8 @@ const RENDER_API = 'https://deriv-py-bot.onrender.com';
 
 export async function POST(req: Request) {
   try {
-    const { action } = await req.json();
+    const formData = await req.formData();
+    const action = formData.get('action') as string;
     if (!action || !['start', 'stop'].includes(action)) {
       return NextResponse.json({ error: 'Acción inválida' }, { status: 400 });
     }
