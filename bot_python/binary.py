@@ -622,21 +622,23 @@ class HMAFlowBot:
                     exit_time = tx.get("exit_tick_time") or tx.get("exit_time")
                     
                     if contract_id and profit is not None:
+                        # Profit real desde Deriv: sell_price - buy_price (el campo 'profit' no viene rellenado)
+                        real_profit = float(sell_price or 0) - float(tx.get("buy_price") or 0)
                         for t in state.trades:
                             if t.contract_id == contract_id and t.pnl is None:
                                 t.exit_price = float(sell_price) if sell_price else None
-                                t.pnl = float(profit)
-                                t.win = float(profit) > 0
+                                t.pnl = real_profit
+                                t.win = real_profit > 0
                                 if exit_time:
                                     t.exit_time = exit_time
                                 t._pnl_applied = False
-                                self._log("info", f"  [DERIV SYNC] {contract_type} contract_id={contract_id} pnl={profit:+.2f} {'WIN' if profit > 0 else 'LOSS'}")
+                                self._log("info", f"  [DERIV SYNC] {contract_type} contract_id={contract_id} pnl={real_profit:+.2f} {'WIN' if real_profit > 0 else 'LOSS'}")
                                 updated = True
                                 break
-                
+
                 if updated:
                     break  # Success, exit retry loop
-                    
+
             except Exception as e:
                 self._log("debug", f"update_trades_from_profit_table error: {e}")
             

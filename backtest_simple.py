@@ -2,7 +2,7 @@ import json
 import sys
 sys.path.insert(0, '.')
 
-from bot_python.bot_1hz50v import hma, hma_direction
+from bot_python.binary import hma, hma_direction
 
 def run_backtest(symbol, prices):
     # Convert to 1m candles
@@ -195,7 +195,7 @@ for symbol in ["1HZ10V", "1HZ25V", "1HZ50V", "1HZ75V"]:
     print(f"  {symbol}: Trades={len(trades)} Freq=1/{len(candles)/len(trades):.1f} WR={wr:.1f}% PnL=${total_pnl:.2f} DD=${max_dd:.2f}")
 
 if __name__ == "__main__":
-    from bot_python.bot_1hz50v import hma, hma_direction
+    from bot_python.binary import hma, hma_direction
     
     for symbol in ["1HZ10V", "1HZ25V", "1HZ50V", "1HZ75V"]:
         with open(f'real_{symbol}.json') as f:
@@ -293,7 +293,7 @@ if __name__ == "__main__":
         print(f"  {symbol}: Trades={len(trades)} Freq=1/{len(candles)/len(trades):.1f} WR={wr:.1f}% PnL=${total_pnl:.2f} DD=${max_dd:.2f}")
 
 if __name__ == "__main__":
-    from bot_python.bot_1hz50v import hma, hma_direction
+    from bot_python.binary import hma, hma_direction
     
     for symbol in ["1HZ10V", "1HZ25V", "1HZ50V", "1HZ75V"]:
         with open(f'real_{symbol}.json') as f:

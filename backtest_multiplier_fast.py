@@ -20,7 +20,7 @@ import sys
 from typing import Deque, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bot_1hz50v import _wma, hma, hma_direction, mladen_flow  # noqa: E402
+from bot_python.binary import _wma, hma, hma_direction, mladen_flow  # noqa: E402
 
 
 def load_candles(path: str) -> List[dict]:

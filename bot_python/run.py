@@ -13,9 +13,9 @@ import sys
 # Permite ejecutar como módulo: python3 -m bot_python.run
 if __package__ is None or __package__ == "":
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from bot_python.bot_1hz50v import main
+    from bot_python.binary import main
 else:
-    from .bot_1hz50v import main
+    from .binary import main
 
 if __name__ == "__main__":
     main()

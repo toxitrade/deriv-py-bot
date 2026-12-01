@@ -11,7 +11,7 @@ Ejemplo:
     bot = HMAFlowBot({"symbol": "1HZ50V", "stake": 10.0, ...})
 """
 
-from .bot_1hz50v import (
+from .binary import (
     HMAFlowBot,
     BotState,
     TradeRecord,

@@ -42,7 +42,7 @@ from fastapi.middleware.cors import CORSMiddleware
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Importar bots y estados
-from bot_python.bot_1hz50v import HMAFlowBot, state as binary_state
+from bot_python.binary import HMAFlowBot, state as binary_state
 from bot_python.multiplier_bot import MultiplierBot, state as multiplier_state
 
 CONFIG_FILE = "config.json"
@@ -492,9 +492,11 @@ async def _run_bot_loop() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Iniciar bot automáticamente al arrancar
+    # Bot NO inicia automáticamente. Queda desactivado por defecto.
+    # El usuario lo activa manualmente vía POST /start.
     global _bot_task, _bot_running
-    _bot_task = asyncio.create_task(_run_bot_loop())
+    _bot_running = False
+    _bot_task = None
     yield
     # Cleanup al apagar
     _bot_running = False
@@ -530,7 +532,7 @@ from fastapi.middleware.cors import CORSMiddleware
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Importar bots y estados
-from bot_python.bot_1hz50v import HMAFlowBot, state as binary_state
+from bot_python.binary import HMAFlowBot, state as binary_state
 from bot_python.multiplier_bot import MultiplierBot, state as multiplier_state
 
 CONFIG_FILE = "config.json"
@@ -614,9 +616,11 @@ async def _run_bot_loop() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Iniciar bot automáticamente al arrancar
+    # Bot NO inicia automáticamente. Queda desactivado por defecto.
+    # El usuario lo activa manualmente vía POST /start.
     global _bot_task, _bot_running
-    _bot_task = asyncio.create_task(_run_bot_loop())
+    _bot_running = False
+    _bot_task = None
     yield
     # Cleanup al apagar
     _bot_running = False
@@ -652,7 +656,7 @@ from fastapi.middleware.cors import CORSMiddleware
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Importar bots y estados
-from bot_python.bot_1hz50v import HMAFlowBot, state as binary_state
+from bot_python.binary import HMAFlowBot, state as binary_state
 from bot_python.multiplier_bot import MultiplierBot, state as multiplier_state
 
 CONFIG_FILE = "config.json"
@@ -807,9 +811,11 @@ async def _run_bot_loop() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Iniciar bot automáticamente al arrancar
+    # Bot NO inicia automáticamente. Queda desactivado por defecto.
+    # El usuario lo activa manualmente vía POST /start.
     global _bot_task, _bot_running
-    _bot_task = asyncio.create_task(_run_bot_loop())
+    _bot_running = False
+    _bot_task = None
     yield
     # Cleanup al apagar
     _bot_running = False
