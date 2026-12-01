@@ -858,8 +858,7 @@ class HMAFlowBot:
 
         # ---- Si hay posición abierta, revisar salida por duración ----
         if state.position is not None:
-            # Salir solo por duración fija (1 min), NO cerrar manualmente
-            # Dejar que Deriv cierre el contrato al vencer naturalmente
+            # Cerrar activamente el contrato al completar la duración (vender en Deriv)
             elapsed = time.time() - state.open_entry_time
             duration_seconds = self.duration * 60 if self.duration_unit == "m" else self.duration
             if elapsed < duration_seconds:
@@ -868,15 +867,17 @@ class HMAFlowBot:
 
             side_txt = "LONG" if state.position == "long" else "SHORT"
             self._log("info",
-                      f"[{now}] EXIT {side_txt} @ {price:.4f} | {exit_reason} (esperando resultado real)")
+                      f"[{now}] EXIT {side_txt} @ {price:.4f} | {exit_reason}")
 
-            # NO cerrar manualmente - dejar que Deriv cierre al vencer
-            # Sincronizar balance y obtener profit real del contrato via profit_table
+            # Vender el contrato en Deriv para forzar cierre y obtener profit real
+            if state.open_contract_id:
+                await self._close_contract(state.open_contract_id)
+
             state.trades_today += 1
-            
-            # Wait for contract to settle, then sync via profit_table with retries
-            await asyncio.sleep(5)  # wait for Deriv to finalize contract
-            await self.fetch_balance()  # balance real ANTES de calcular daily_pnl
+
+            # Esperar a que Deriv asiente la venta, luego sincronizar profit_table
+            await asyncio.sleep(3)
+            await self.fetch_balance()
             await self.update_trades_from_profit_table()
             
             # daily_pnl desde saldo real de Deriv (fuente de verdad)
