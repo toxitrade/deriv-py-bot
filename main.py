@@ -963,7 +963,7 @@ async def status():
         pass
     trades = []
     try:
-        for t in state.trades:
+        for t in state.trades[-20:]:
             trades.append({
                 "entry_time": getattr(t, 'entry_time', None),
                 "exit_time": getattr(t, 'exit_time', None),
