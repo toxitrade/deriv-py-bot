@@ -479,6 +479,7 @@ async def _run_bot_loop() -> None:
     
     _bot_running = True
     try:
+        state.session_start_time = now_str()
         while _bot_running:
             try:
                 await _bot.run()
@@ -603,6 +604,7 @@ async def _run_bot_loop() -> None:
     
     _bot_running = True
     try:
+        state.session_start_time = now_str()
         while _bot_running:
             try:
                 await _bot.run()
@@ -798,6 +800,7 @@ async def _run_bot_loop() -> None:
     
     _bot_running = True
     try:
+        state.session_start_time = now_str()
         while _bot_running:
             try:
                 await _bot.run()
@@ -963,7 +966,10 @@ async def status():
         pass
     trades = []
     try:
+        start = getattr(state, 'session_start_time', None)
         for t in state.trades[-20:]:
+            if start and getattr(t, 'entry_time', None) and t.entry_time < start:
+                continue
             trades.append({
                 "entry_time": getattr(t, 'entry_time', None),
                 "exit_time": getattr(t, 'exit_time', None),

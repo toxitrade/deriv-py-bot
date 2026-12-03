@@ -260,6 +260,7 @@ class BotState:
     last_price: Optional[float] = None  # último precio recibido
     last_direction: Optional[int] = None  # dirección HMA última vela
     session_start_balance: Optional[float] = None  # saldo al inicio de la sesión
+    session_start_time: Optional[str] = None  # hora de inicio del bot (para filtrar trades)
     current_symbol: Optional[str] = None  # símbolo actual para dashboard
     candles_received: int = 0  # contador velas recibidas
     last_candle_time: Optional[str] = None  # hora última vela
