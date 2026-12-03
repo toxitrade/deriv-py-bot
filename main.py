@@ -1013,7 +1013,7 @@ async def signals():
         "side": last.side,
         "symbol": getattr(state, 'current_symbol', ''),
         "entry_price": last.entry_price,
-        "entry_time": last.entry_time,
+        "entry_time": last.entry_time.replace(" ", "T") if last.entry_time else None,
         "position": getattr(state, 'position', None),
         "mode": BOT_MODE,
     }
