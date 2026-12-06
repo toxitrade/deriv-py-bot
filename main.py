@@ -25,6 +25,7 @@ import json
 import math
 import os
 import sys
+import threading
 from contextlib import asynccontextmanager
 from typing import Any, Optional
 
@@ -520,6 +521,7 @@ import json
 import math
 import os
 import sys
+import threading
 from contextlib import asynccontextmanager
 from typing import Any, Optional
 
@@ -649,6 +651,7 @@ import json
 import math
 import os
 import sys
+import threading
 from contextlib import asynccontextmanager
 from typing import Any, Optional
 
@@ -947,13 +950,10 @@ async def set_config(updates: dict):
         BOT_MODE = new_mode
         # Reiniciar bot task
         _bot_running = False
-        if _bot_task and not _bot_task.done():
-            _bot_task.cancel()
-            try:
-                await _bot_task
-            except asyncio.CancelledError:
-                pass
-        _bot_task = asyncio.create_task(_run_bot_loop())
+        if _bot_task and _bot_task.is_alive():
+            _bot_task.join(timeout=10)
+        _bot_task = threading.Thread(target=_run_bot_loop_sync, daemon=True)
+        _bot_task.start()
     
     return {"status": "saved", "mode": BOT_MODE, "config": await get_config()}
 
@@ -1037,23 +1037,28 @@ async def signals():
     }
 
 @app.post("/start")
+def _run_bot_loop_sync():
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    try:
+        loop.run_until_complete(_run_bot_loop())
+    finally:
+        loop.close()
+
 async def start_bot():
     global _bot_task, _bot_running
     if _bot_running:
         return {"status": "already_running", "mode": BOT_MODE}
-    _bot_task = asyncio.create_task(_run_bot_loop())
+    _bot_task = threading.Thread(target=_run_bot_loop_sync, daemon=True)
+    _bot_task.start()
     return {"status": "started", "mode": BOT_MODE, "trade_mode": "DEMO"}
 
 @app.post("/stop")
 async def stop_bot():
     global _bot_task, _bot_running
     _bot_running = False
-    if _bot_task and not _bot_task.done():
-        _bot_task.cancel()
-        try:
-            await _bot_task
-        except asyncio.CancelledError:
-            pass
+    if _bot_task and _bot_task.is_alive():
+        _bot_task.join(timeout=10)
     _bot_task = None
     return {"status": "stopped", "mode": BOT_MODE}
 
