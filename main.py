@@ -465,7 +465,7 @@ def _build_config() -> dict:
 # ===========================================================================
 BOT_MODE = _get_env("DERIV_BOT_MODE", "binary").lower()
 _bot: Any = None
-_bot_task: Optional[asyncio.Task] = None
+_bot_task: Optional[threading.Thread] = None
 _bot_running = False
 
 async def _run_bot_loop() -> None:
@@ -506,12 +506,8 @@ async def lifespan(app: FastAPI):
     yield
     # Cleanup al apagar
     _bot_running = False
-    if _bot_task and not _bot_task.done():
-        _bot_task.cancel()
-        try:
-            await _bot_task
-        except asyncio.CancelledError:
-            pass
+    if _bot_task and _bot_task.is_alive():
+        _bot_task.join(timeout=10)
 
 # ===========================================================================
 # FASTAPI APP
@@ -595,7 +591,7 @@ def _build_config() -> dict:
 # ===========================================================================
 BOT_MODE = _get_env("DERIV_BOT_MODE", "binary").lower()
 _bot: Any = None
-_bot_task: Optional[asyncio.Task] = None
+_bot_task: Optional[threading.Thread] = None
 _bot_running = False
 
 async def _run_bot_loop() -> None:
@@ -636,12 +632,8 @@ async def lifespan(app: FastAPI):
     yield
     # Cleanup al apagar
     _bot_running = False
-    if _bot_task and not _bot_task.done():
-        _bot_task.cancel()
-        try:
-            await _bot_task
-        except asyncio.CancelledError:
-            pass
+    if _bot_task and _bot_task.is_alive():
+        _bot_task.join(timeout=10)
 
 # ===========================================================================
 # FASTAPI APP
@@ -796,7 +788,7 @@ def _build_config() -> dict:
 # ===========================================================================
 BOT_MODE = _get_env("DERIV_BOT_MODE", "binary").lower()
 _bot: Any = None
-_bot_task: Optional[asyncio.Task] = None
+_bot_task: Optional[threading.Thread] = None
 _bot_running = False
 
 async def _run_bot_loop() -> None:
@@ -837,12 +829,8 @@ async def lifespan(app: FastAPI):
     yield
     # Cleanup al apagar
     _bot_running = False
-    if _bot_task and not _bot_task.done():
-        _bot_task.cancel()
-        try:
-            await _bot_task
-        except asyncio.CancelledError:
-            pass
+    if _bot_task and _bot_task.is_alive():
+        _bot_task.join(timeout=10)
 
 # ===========================================================================
 # FASTAPI APP
@@ -1050,10 +1038,13 @@ async def start_bot():
     if _bot_running:
         return {"status": "already_running", "mode": BOT_MODE}
     try:
+        print(f"[START DEBUG] creating thread, _bot_running={_bot_running}, _bot_task={_bot_task}")
         _bot_task = threading.Thread(target=_run_bot_loop_sync, daemon=True)
+        print(f"[START DEBUG] thread created: {_bot_task}")
         _bot_task.start()
+        print(f"[START DEBUG] thread started: {_bot_task.is_alive()}")
     except Exception as e:
-        print(f"[START ERROR] {e}")
+        print(f"[START ERROR] {type(e).__name__}: {e}")
         return {"status": "error", "message": str(e), "mode": BOT_MODE}
     return {"status": "started", "mode": BOT_MODE, "trade_mode": "DEMO"}
 
