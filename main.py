@@ -1049,8 +1049,12 @@ async def start_bot():
     global _bot_task, _bot_running
     if _bot_running:
         return {"status": "already_running", "mode": BOT_MODE}
-    _bot_task = threading.Thread(target=_run_bot_loop_sync, daemon=True)
-    _bot_task.start()
+    try:
+        _bot_task = threading.Thread(target=_run_bot_loop_sync, daemon=True)
+        _bot_task.start()
+    except Exception as e:
+        print(f"[START ERROR] {e}")
+        return {"status": "error", "message": str(e), "mode": BOT_MODE}
     return {"status": "started", "mode": BOT_MODE, "trade_mode": "DEMO"}
 
 @app.post("/stop")
