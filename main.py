@@ -483,6 +483,9 @@ async def _run_bot_loop() -> None:
         while _bot_running:
             try:
                 await _bot.run()
+                # Si run() retorna sin error, esperar antes de reintentar
+                if _bot_running:
+                    await asyncio.sleep(2)
             except asyncio.CancelledError:
                 break
             except Exception as e:
@@ -490,6 +493,7 @@ async def _run_bot_loop() -> None:
                 await asyncio.sleep(5)
     finally:
         _bot_running = False
+        _bot_task = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -608,6 +612,9 @@ async def _run_bot_loop() -> None:
         while _bot_running:
             try:
                 await _bot.run()
+                # Si run() retorna sin error, esperar antes de reintentar
+                if _bot_running:
+                    await asyncio.sleep(2)
             except asyncio.CancelledError:
                 break
             except Exception as e:
@@ -615,6 +622,7 @@ async def _run_bot_loop() -> None:
                 await asyncio.sleep(5)
     finally:
         _bot_running = False
+        _bot_task = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -804,6 +812,9 @@ async def _run_bot_loop() -> None:
         while _bot_running:
             try:
                 await _bot.run()
+                # Si run() retorna sin error, esperar antes de reintentar
+                if _bot_running:
+                    await asyncio.sleep(2)
             except asyncio.CancelledError:
                 break
             except Exception as e:
@@ -811,6 +822,7 @@ async def _run_bot_loop() -> None:
                 await asyncio.sleep(5)
     finally:
         _bot_running = False
+        _bot_task = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
