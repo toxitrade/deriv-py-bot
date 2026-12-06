@@ -396,7 +396,7 @@ class HMAFlowBot:
         if not self.token:
             self._log("warning", "Sin DERIV_TOKEN — modo PAPER (sin operaciones reales)")
             return
-        otp_url = self._fetch_otp_url()
+        otp_url = await self._fetch_otp_url()
         if not otp_url:
             self._log("error", "No se pudo obtener URL de trading vía OTP")
             return
@@ -687,7 +687,7 @@ class HMAFlowBot:
         except Exception as e:
             self._log("error", f"Error resuscribiendo a {self.symbol}: {e}")
 
-    def _fetch_otp_url(self) -> Optional[str]:
+    async def _fetch_otp_url(self) -> Optional[str]:
         """Llama a POST /accounts/{accountId}/otp y devuelve la URL WebSocket con OTP."""
         account_id = self.cfg.get("account_id") or ""
         if not account_id:
@@ -701,11 +701,16 @@ class HMAFlowBot:
         app_id = self.cfg.get("app_id") or APP_ID
         if app_id:
             headers["Deriv-App-ID"] = app_id
-        req = urllib.request.Request(url, method="POST", headers=headers)
-        try:
+
+        def _blocking_otp():
+            req = urllib.request.Request(url, method="POST", headers=headers)
             with urllib.request.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             return data.get("data", {}).get("url")
+
+        try:
+            otp_url = await asyncio.to_thread(_blocking_otp)
+            return otp_url
         except Exception as e:
             self._log("error", f"Fallo al obtener OTP: {e}")
             return None
