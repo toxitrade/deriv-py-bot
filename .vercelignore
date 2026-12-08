@@ -11,3 +11,11 @@ node_modules/
 real_*.json
 config.json
 package-lock.json
+der-t
+deriv.txt
+vars.env
+uptime_bot.out
+vercel.txt
+*.out
+*.log
+progress.log

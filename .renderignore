@@ -1,0 +1,12 @@
+der-t
+deriv.txt
+vars.env
+vercel.txt
+*.out
+*.log
+progress.log
+*.csv
+*.jsonl
+*.env
+.vercel
+.git

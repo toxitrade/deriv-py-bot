@@ -1,15 +1,46 @@
+# Dependencias
 node_modules/
 .next/
 out/
+__pycache__/
+*.pyc
+*.pyo
+
+# Entorno y secretos
 .env
 .env.local
 .env*.local
-progress.log
+.env.production
+.env.*.local
+der-t
+deriv.txt
+vars.env
+*.env
+.vercel
+
+# Logs y archivos temporales
 *.log
+progress.log
 *.csv
 logs/
 *.jsonl
+*.out
+uptime_bot.out
+vercel.txt
+vercel.json
+
+# Builds y artefactos
+dist/
+build/
+.vercel/
+.vercelignore
+
+# Python
 __pycache__/
-bot_python/.env
-.vercel
-.env*
+*.egg-info/
+.eggs/
+
+# Otros
+.idea/
+.vscode/
+*.DS_Store
