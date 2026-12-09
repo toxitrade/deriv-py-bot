@@ -24,6 +24,20 @@ function parseCandle(raw: CandleRaw): Candle {
   };
 }
 
+function upsertCandle(history: Candle[], candle: Candle): Candle[] {
+  const existingIndex = history.findIndex((item) => item.time === candle.time);
+  const next = [...history];
+
+  if (existingIndex >= 0) {
+    next[existingIndex] = candle;
+  } else {
+    next.push(candle);
+  }
+
+  next.sort((a, b) => a.time - b.time);
+  return next.slice(-MAX_CANDLES);
+}
+
 export interface CandleHistoryState {
   dataHistory: Candle[];
   isHistoryLoaded: boolean;
@@ -48,7 +62,12 @@ export function useCandleHistory(
   const historyRef = useRef<Candle[]>([]);
   const unsubscribeRef = useRef<(() => void) | null>(null);
 
-  const requestHistory = useCallback(async (wsInstance: DerivWS, sym: string, gran: number) => {
+  const requestHistory = useCallback(async (
+    wsInstance: DerivWS,
+    sym: string,
+    gran: number,
+    isActive: () => boolean
+  ) => {
     try {
       const response = await wsInstance.send<{ candles: CandleRaw[] }>({
         ticks_history: sym,
@@ -59,56 +78,82 @@ export function useCandleHistory(
         adjust_start_time: 1,
       });
 
+      if (!isActive()) return;
+
       if (response.candles && Array.isArray(response.candles)) {
-        const parsed = response.candles.map(parseCandle);
-        historyRef.current = parsed.slice(-MAX_CANDLES);
+        historyRef.current = response.candles.map(parseCandle).slice(-MAX_CANDLES);
         setDataHistory(historyRef.current);
         setLatestCandle(historyRef.current[historyRef.current.length - 1] ?? null);
         setIsHistoryLoaded(true);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch candle history');
+      if (isActive()) {
+        setError(err instanceof Error ? err.message : 'Failed to fetch candle history');
+      }
     }
   }, []);
 
-  const subscribeOHLC = useCallback(async (wsInstance: DerivWS, sym: string, gran: number) => {
+  const subscribeOHLC = useCallback(async (
+    wsInstance: DerivWS,
+    sym: string,
+    gran: number,
+    isActive: () => boolean
+  ) => {
     try {
       const { unsubscribe } = await wsInstance.subscribe(
         { ticks_history: sym, granularity: gran, style: 'candles' },
         (data: Record<string, unknown>) => {
-          if (data.msg_type === 'ohlc' && data.ohlc) {
-            const ohlc = data.ohlc as Record<string, unknown>;
-            const newCandle: Candle = {
-              time: ohlc.epoch as number,
-              open: parseFloat(ohlc.open as string),
-              high: parseFloat(ohlc.high as string),
-              low: parseFloat(ohlc.low as string),
-              close: parseFloat(ohlc.close as string),
-            };
+          if (!isActive() || data.msg_type !== 'ohlc' || !data.ohlc) return;
 
-            historyRef.current = [...historyRef.current, newCandle].slice(-MAX_CANDLES);
-            setDataHistory(historyRef.current);
-            setLatestCandle(newCandle);
-          }
+          const ohlc = data.ohlc as Record<string, unknown>;
+          const newCandle: Candle = {
+            time: ohlc.epoch as number,
+            open: parseFloat(ohlc.open as string),
+            high: parseFloat(ohlc.high as string),
+            low: parseFloat(ohlc.low as string),
+            close: parseFloat(ohlc.close as string),
+          };
+
+          historyRef.current = upsertCandle(historyRef.current, newCandle);
+          setDataHistory(historyRef.current);
+          setLatestCandle(historyRef.current[historyRef.current.length - 1] ?? null);
         }
       );
-      unsubscribeRef.current = unsubscribe;
+
+      // A symbol/granularity change can happen while subscribe() is pending.
+      if (isActive()) {
+        unsubscribeRef.current = unsubscribe;
+      } else {
+        unsubscribe();
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to subscribe to OHLC');
+      if (isActive()) {
+        setError(err instanceof Error ? err.message : 'Failed to subscribe to OHLC');
+      }
     }
   }, []);
 
   useEffect(() => {
     if (!ws || !localSymbol) return;
 
+    let active = true;
+    historyRef.current = [];
+    setDataHistory([]);
+    setLatestCandle(null);
     setIsHistoryLoaded(false);
     setError(null);
 
-    requestHistory(ws, localSymbol, localGranularity).then(() => {
-      subscribeOHLC(ws, localSymbol, localGranularity);
-    });
+    const loadAndSubscribe = async () => {
+      await requestHistory(ws, localSymbol, localGranularity, () => active);
+      if (active) {
+        await subscribeOHLC(ws, localSymbol, localGranularity, () => active);
+      }
+    };
+
+    void loadAndSubscribe();
 
     return () => {
+      active = false;
       if (unsubscribeRef.current) {
         unsubscribeRef.current();
         unsubscribeRef.current = null;
