@@ -41,6 +41,10 @@ export function useSignalExecution(
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const verifyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingSignalRef = useRef<SignalEntry | null>(null);
+  const dataHistoryRef = useRef(dataHistory);
+  // The verification timer must read the newest candle data, not the snapshot
+  // captured when the signal was first created.
+  dataHistoryRef.current = dataHistory;
 
   const clearTimers = useCallback(() => {
     if (countdownRef.current) {
@@ -62,9 +66,13 @@ export function useSignalExecution(
   }, [clearTimers]);
 
   const verifySignal = useCallback((entry: SignalEntry) => {
-    if (dataHistory.length < 2) return;
+    const currentCandle = dataHistoryRef.current[dataHistoryRef.current.length - 1];
+    if (!currentCandle) {
+      hidePosition();
+      return;
+    }
 
-    const currentPrice = dataHistory[dataHistory.length - 1].close;
+    const currentPrice = currentCandle.close;
     const priceChange = currentPrice - entry.entryPrice;
     const priceChangePct = (priceChange / entry.entryPrice) * 100;
 
@@ -95,7 +103,7 @@ export function useSignalExecution(
     );
 
     hidePosition();
-  }, [dataHistory, hidePosition]);
+  }, [hidePosition]);
 
   const executeSignal = useCallback((type: 'call' | 'put', price: number, time: number, _reason: string) => {
     if (positionOpen) return;
