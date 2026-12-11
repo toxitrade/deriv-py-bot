@@ -838,6 +838,12 @@ class HMAFlowBot:
                         t._pnl_applied = True
                 state.last_trade_exit_time = time.time()
                 self._log("info", f"  [DAILY PnL] total={state.daily_pnl:+.2f} USD")
+            else:
+                # Aún hay trades pendientes, intentar nueva sincronización
+                self._log("debug", f"Still {len(still_pending)} pending trades, re-syncing...")
+                await asyncio.sleep(5)
+                await self.update_trades_from_profit_table()
+                await self.fetch_balance()
 
         # Extraer series de precios de cierre para indicadores
         close_prices = [c["close"] for c in self.candles]
