@@ -606,8 +606,8 @@ class HMAFlowBot:
         """Actualiza trades individuales desde profit_table (async, no bloquea)."""
         if not self.trading_ws or not self.token:
             return
-        # Retry up to 5 times with increasing delay
-        for attempt in range(5):
+        # Retry up to 15 times with increasing delay (dar más oportunidades a Deriv)
+        for attempt in range(15):
             try:
                 req = {"profit_table": 1, "description": 1, "limit": 100, "sort": "DESC"}
                 resp = await self._send(self.trading_ws, req)
@@ -643,9 +643,9 @@ class HMAFlowBot:
             except Exception as e:
                 self._log("debug", f"update_trades_from_profit_table error: {e}")
             
-            # Wait before retry (increasing delay)
-            if attempt < 4:
-                await asyncio.sleep(3 + attempt * 2)  # 3s, 5s, 7s, 9s
+            # Wait before retry (increasing delay, más tiempo para Deriv)
+            if attempt < 14:
+                await asyncio.sleep(5 + attempt * 1)  # 5s, 6s, 7s... hasta 19s
         
         # Recalcular daily_pnl desde balance real de Deriv (fuente de verdad)
         # daily_pnl = saldo actual - saldo al iniciar la sesión
