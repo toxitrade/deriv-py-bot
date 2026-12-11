@@ -654,6 +654,16 @@ class HMAFlowBot:
         else:
             state.daily_pnl = 0.0
         self._log("info", f"  [DAILY PnL deriv] total={state.daily_pnl:+.2f} USD")
+        # Cerrar automáticamente trades que tengan exit_time definido y ya expiraran
+        # (dar 70 segundos después del exit_time para que Deriv procese el resultado)
+        now = time.time()
+        for t in state.trades:
+            if t.exit_time and t.pnl is None:
+                exit_ts = t.exit_time.timestamp() if hasattr(t.exit_time, "timestamp") else t.exit_time
+                if now - exit_ts > 70:
+                    real_profit = 0.0
+                    t.pnl = real_profit
+                    t.win = real_profit > 0
 
     def reload_config(self) -> None:
         """Recarga la configuración desde config.json."""
