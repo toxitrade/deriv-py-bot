@@ -281,7 +281,7 @@ export default async function DashboardPage() {
                     trades.map((t: any) => (
                       <tr key={t.id || t.timestamp} className="border-b border-gray-700/50">
                         <td className="p-1.5 text-gray-300">{t.timestamp || '-'}</td>
-                        <td className="p-1.5 text-gray-300">{t.symbol || 'N/A'}</td>
+                        <td className="p-1.5 text-gray-300">{t.contract_id || 'N/A'}</td>
                         <td className="p-1.5 text-gray-300 capitalize">{t.side || 'N/A'}</td>
                         <td className="text-right p-1.5 text-gray-300">{safeNum(t.entry).toFixed(2)}</td>
                         <td className="text-right p-1.5 text-gray-300">{safeNum(t.exit).toFixed(2)}</td>
