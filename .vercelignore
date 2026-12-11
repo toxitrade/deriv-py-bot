@@ -19,3 +19,4 @@ vercel.txt
 *.out
 *.log
 progress.log
+FloatingClock.tsx
