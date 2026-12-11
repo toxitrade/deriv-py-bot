@@ -1,4 +1,3 @@
-import FloatingClock from '../../components/dashboard/FloatingClock';
 import { revalidateTag } from 'next/cache';
 
 const RENDER_API = 'https://deriv-py-bot.onrender.com';
@@ -303,7 +302,6 @@ export default async function DashboardPage() {
             </div>
           </section>
 
-<FloatingClock />
 
           <footer className="mx-4 pt-4 pb-6 border-t border-gray-700 text-center">
             <p className="text-[10px] text-gray-500">Deriv Bot • Datos en tiempo real desde Render • {new Date().toLocaleTimeString('es-AR')}</p>
