@@ -10,3 +10,4 @@ progress.log
 *.env
 .vercel
 .git
+vercel-mda

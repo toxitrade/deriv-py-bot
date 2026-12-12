@@ -20,3 +20,4 @@ vercel.txt
 *.log
 progress.log
 FloatingClock.tsx
+vercel-mda
