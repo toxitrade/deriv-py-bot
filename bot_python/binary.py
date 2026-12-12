@@ -1054,7 +1054,12 @@ class HMAFlowBot:
                                          stake: float, price: float, now: str) -> None:
         """Coloca el trade en Deriv y actualiza el estado solo tras confirmación de compra."""
         try:
-            # Re-verificar que no haya contrato activo justo antes de comprar
+            # PRIMERA VALIDACIÓN: Verificar que no haya trades pendientes (sin cerrar)
+            pending = [t for t in state.trades if t.win is None and t.exit_time is None]
+            if pending:
+                self._log("info", f"[ANTI-DUPLICATE] {len(pending)} trade(s) pendiente(s) sin cerrar, abortando entrada")
+                return
+            # SEGUNDA VALIDACIÓN: Verificar que no haya contrato activo justo antes de comprar
             if await self._has_active_contract():
                 self._log("info", "[ANTI-DUPLICATE] Contrato activo detectado justo antes de comprar, abortando entrada")
                 return
