@@ -479,6 +479,30 @@ class HMAFlowBot:
         except Exception:
             return False
 
+    async def can_open_trade(self) -> bool:
+        """Valida que no haya impedimentos para abrir un nuevo trade.
+
+        Equivalente al gateo de estado que hace useProposal/useBuy en la
+        interfaz de toxitrade: no hay posicion abierta, no hay contrato
+        activo en Deriv, no hay trades pendientes sin cerrar y se respeta
+        el cooldown entre operaciones.
+        """
+        if state.position is not None:
+            self._log("debug", "[CAN_OPEN] Ya hay posicion abierta")
+            return False
+        if await self._has_active_contract():
+            self._log("debug", "[CAN_OPEN] Ya hay contrato activo en Deriv")
+            return False
+        pending = [t for t in state.trades if t.win is None and t.exit_time is None]
+        if pending:
+            self._log("debug", f"[CAN_OPEN] Hay {len(pending)} trade(s) pendiente(s) sin cerrar")
+            return False
+        if state.trades_today > 0 and time.time() - state.last_trade_exit_time < self.cooldown_seconds:
+            restante = self.cooldown_seconds - (time.time() - state.last_trade_exit_time)
+            self._log("debug", f"[CAN_OPEN] Cooldown activo: {restante:.0f}s restantes")
+            return False
+        return True
+
     async def fetch_balance(self) -> None:
         """Obtiene el saldo real de la cuenta de Deriv."""
         if not self.trading_ws:
@@ -772,26 +796,27 @@ class HMAFlowBot:
             self._log("error", f"Error validando stake: {e}")
             return False, 0.35, 100000, 0, 0, 0.35
 
-    async def buy_contract(self, contract_type: str) -> dict:
-        # Validar stake con proposal
-        stake_calculado = round(self.stake * (2 ** state.martingale_step), 2)
-        stake_calculado = min(stake_calculado, self.max_stake)
-        
+    async def buy_contract(self, contract_type: str, stake_calculado: float) -> dict:
+        """Valida stake mediante proposal y envia la orden buy a Deriv.
+
+        Solo se encarga de la ejecucion de la compra (patron useBuy de toxitrade).
+        No muta el estado del bot; el estado se actualiza despues en
+        _place_trade_and_set_state tras confirmacion de Deriv.
+        """
         valid, min_stake, max_stake, payout, profit, stake_valido = await self.validate_stake(
             contract_type, stake_calculado
         )
-        
+
         if not valid:
             self._log("error", f"Contrato {contract_type} no disponible")
             return {"error": "Contract not available"}
-        
+
         # Usar stake validado
         stake_final = stake_valido
-        state.open_stake = stake_final  # Guardar stake real
-        
+
         self._log("info", f"  [CONTRACT] {contract_type} stake={stake_final:.2f} "
               f"(min={min_stake:.2f}, max={max_stake:.2f}, payout={payout:.2f}, profit={profit:.2f})")
-        
+
         req = {
             "buy": "1",
             "price": stake_final,
@@ -1018,13 +1043,8 @@ class HMAFlowBot:
 
         # Señal de alta precisión: Flow + HMA slope + Precio vs HMA + distancia HMA
         # INVERTIDO: HMA up -> PUT, HMA down -> CALL (estrategia contrarian probada en backtest)
-        # Evitar entrar si ya hay posición abierta o contrato activo en Deriv
-        if state.position is not None:
-            self._log("debug", "Ya hay posición abierta, saltando entrada nueva")
-            return
-        if await self._has_active_contract():
-            self._log("debug", "Ya hay contrato activo en Deriv, saltando entrada nueva")
-            state.position = "long" if state.open_side == "CALL" else "short"
+        # Validacion de estado previa (gateo tipo useProposal/useBuy)
+        if not await self.can_open_trade():
             return
 
         if d == 1 and flow_strong_up and price_above_hma and not hma_flat and not price_too_close_hma:
@@ -1036,34 +1056,25 @@ class HMAFlowBot:
                 contract_type: Optional[str], stake: float) -> None:
         self._log("info", f"[{now}] {action} @ {price:.4f} | stake={stake:.2f} | {reason}")
 
-        # Setear posición inmediatamente para evitar entradas concurrentes entre ciclos
-        side = "CALL" if contract_type == "CALL" else "PUT"
-        state.position = "long" if contract_type == "CALL" else "short"
-        state.open_side = side
-        state.open_entry_price = price
-        state.open_entry_time = time.time()
-        state.open_stake = stake
-
         if contract_type and self.token and self.trading_ws:
-            # Lanzar compra; el estado ya está seteado arriba
+            # Lanzar compra; el estado se actualiza tras confirmacion de Deriv
             asyncio.create_task(self._place_trade_and_set_state(action, contract_type, stake, price, now))
         elif contract_type and not self.token:
             self._log("info", "  [PAPER] sin token — no se coloca operación")
 
     async def _place_trade_and_set_state(self, action: str, contract_type: str,
                                          stake: float, price: float, now: str) -> None:
-        """Coloca el trade en Deriv y actualiza el estado solo tras confirmación de compra."""
+        """Coloca el trade en Deriv y actualiza el estado solo tras confirmacion de compra."""
         try:
-            # PRIMERA VALIDACIÓN: Verificar que no haya trades pendientes (sin cerrar)
-            pending = [t for t in state.trades if t.win is None and t.exit_time is None]
-            if pending:
-                self._log("info", f"[ANTI-DUPLICATE] {len(pending)} trade(s) pendiente(s) sin cerrar, abortando entrada")
+            # Validacion de estado previa (gateo tipo useProposal/useBuy)
+            if not await self.can_open_trade():
                 return
-            # SEGUNDA VALIDACIÓN: Verificar que no haya contrato activo justo antes de comprar
-            if await self._has_active_contract():
-                self._log("info", "[ANTI-DUPLICATE] Contrato activo detectado justo antes de comprar, abortando entrada")
-                return
-            resp = await self.buy_contract(contract_type)
+
+            # Calcular stake con martingala (igual que hacia buy_contract antes)
+            stake_calculado = round(self.stake * (2 ** state.martingale_step), 2)
+            stake_calculado = min(stake_calculado, self.max_stake)
+
+            resp = await self.buy_contract(contract_type, stake_calculado)
             if "error" in resp:
                 self._log("error", f"[TRADE ERROR] {resp['error']}")
                 return
@@ -1072,8 +1083,9 @@ class HMAFlowBot:
             if not contract_id:
                 self._log("error", f"[TRADE ERROR] No contract_id en respuesta: {resp}")
                 return
-            # Confirmado: Deriv aceptó la compra, ahora sí actualizar estado
+            # Confirmado: Deriv acepto la compra, ahora si actualizar estado
             state.open_contract_id = contract_id
+            state.open_stake = stake_calculado
             state.trades_today += 1
             await self.fetch_balance()
             state.balance_before_entry = state.balance
@@ -1086,10 +1098,9 @@ class HMAFlowBot:
             state.open_side = side
             state.open_entry_price = price
             state.open_entry_time = time.time()
-            state.open_stake = stake
             state.trades.append(TradeRecord(
                 entry_time=now, exit_time=None, side=side,
-                entry_price=price, exit_price=None, stake=stake,
+                entry_price=price, exit_price=None, stake=stake_calculado,
                 pnl=None, win=None, contract_id=contract_id,
             ))
         except Exception as e:
