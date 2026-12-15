@@ -1163,6 +1163,7 @@ class HMAFlowBot:
                 # Reader task para trading_ws: recibe push de proposal_open_contract
                 # cuando hay contratos activos suscritos (subscribe: 1)
                 async def trading_ws_reader():
+                    self._log("info", "[READER] Iniciando trading_ws_reader...")
                     while state.running and self.trading_ws and not self.trading_ws.closed:
                         try:
                             raw = await asyncio.wait_for(self.trading_ws.recv(), timeout=45)
@@ -1172,26 +1173,40 @@ class HMAFlowBot:
                                 contract_id = contract.get("contract_id")
                                 status = contract.get("status")
                                 if contract_id and status:
-                                    self._log("info", f"[PUSH] contrato {contract_id} status={status}")
-                                    # Si el contrato ya no está activo, cerrar posición local
-                                    if status != "active" and state.open_contract_id == contract_id:
-                                        self._log("info", f"[PUSH] contrato {contract_id} cerrado por Deriv, liberando posición")
+                                    # Solo loguear cambios significativos para no inundar el log (Deriv manda push en cada tick)
+                                    if status != "active":
+                                        self._log("info", f"[PUSH] contrato {contract_id} status={status}")
+                                    
+                                    # Si el contrato ya no está activo, cerrar posición local y actualizar PnL
+                                    if status != "active" and (state.open_contract_id == contract_id or any(t.contract_id == contract_id and t.pnl is None for t in state.trades)):
+                                        self._log("info", f"[PUSH] Finalizando contrato {contract_id} localmente")
                                         pnl = contract.get("profit")
                                         sell_price = contract.get("sell_price")
-                                        if state.trades:
-                                            last = state.trades[-1]
-                                            if last.contract_id == contract_id and last.pnl is None:
-                                                last.exit_price = float(sell_price) if sell_price else None
-                                                last.pnl = float(pnl) if pnl is not None else None
-                                                last.win = float(pnl) > 0 if pnl is not None else None
-                                                last.exit_time = now_str()
-                                        self._close_position()
+                                        
+                                        # Buscar el trade específico (no solo el último) por contract_id
+                                        matched = False
+                                        for t in reversed(state.trades):
+                                            if t.contract_id == contract_id and t.pnl is None:
+                                                t.exit_price = float(sell_price) if sell_price else None
+                                                t.pnl = float(pnl) if pnl is not None else 0.0
+                                                t.win = t.pnl > 0
+                                                t.exit_time = now_str()
+                                                matched = True
+                                                break
+                                        
+                                        if state.open_contract_id == contract_id:
+                                            self._close_position()
+                                            # Disparar fetch_balance para sincronizar saldo real tras el cierre
+                                            asyncio.create_task(self.fetch_balance())
+                                            
                             elif msg.get("msg_type") == "error":
                                 self._log("error", f"[trading] {msg.get('error')}")
                         except asyncio.TimeoutError:
                             continue
-                        except Exception:
+                        except Exception as e:
+                            self._log("error", f"[READER] Error en trading_ws_reader: {e}")
                             break
+                    self._log("warning", "[READER] trading_ws_reader detenido")
 
                 trading_reader_task = asyncio.create_task(trading_ws_reader())
 
@@ -1200,6 +1215,11 @@ class HMAFlowBot:
                 last_candle_time = 0
 
                 while state.running:
+                    # Watchdog: si el reader task murió, intentar reiniciarlo
+                    if trading_reader_task.done():
+                        self._log("warning", "[WATCHDOG] Reiniciando trading_ws_reader...")
+                        trading_reader_task = asyncio.create_task(trading_ws_reader())
+
                     try:
                         raw = await asyncio.wait_for(self.public_ws.recv(), timeout=45)
                         self._log("debug", f"Received msg: {raw[:100]}")
