@@ -417,10 +417,10 @@ class HMAFlowBot:
         await self._sync_active_contracts()
 
     async def _sync_active_contracts(self) -> None:
-            """Consulta contratos activos y profit_table de Deriv para restaurar estado tras reconectar."""
+            """Consulta contratos activos y los suscribe para recibir push updates de su estado."""
             try:
-                # 1. Sincronizar contratos activos
-                req = {"contracts_for": "active", "subscribe": 0}
+                # 1. Consultar y suscribirse a contratos activos para recibir actualizaciones
+                req = {"contracts_for": "active", "subscribe": 1}
                 resp = await self._send(self.trading_ws, req)
                 contracts = resp.get("contracts_for", {}).get("contracts", [])
                 active = [c for c in contracts if c.get("status") == "active"]
@@ -436,7 +436,7 @@ class HMAFlowBot:
                         state.open_entry_price = entry if entry > 0 else (state.trades[-1].entry_price if state.trades else 0)
                         state.open_entry_time = time.time()
                         state.open_contract_id = contract_id
-                        self._log("info", f"[SYNC] Contrato activo restaurado: {contract_type} id={contract_id} entry={state.open_entry_price:.4f}")
+                        self._log("info", f"[SYNC] Contrato activo restaurado y suscrito: {contract_type} id={contract_id} entry={state.open_entry_price:.4f}")
                     # Marcar trades locales sin cerrar cuyo contrato ya no está activo
                     active_ids = {c.get("contract_id") for c in active}
                     for t in state.trades:
@@ -1159,6 +1159,41 @@ class HMAFlowBot:
                             break
 
                 keepalive_task = asyncio.create_task(keepalive())
+
+                # Reader task para trading_ws: recibe push de proposal_open_contract
+                # cuando hay contratos activos suscritos (subscribe: 1)
+                async def trading_ws_reader():
+                    while state.running and self.trading_ws and not self.trading_ws.closed:
+                        try:
+                            raw = await asyncio.wait_for(self.trading_ws.recv(), timeout=45)
+                            msg = json.loads(raw)
+                            if msg.get("msg_type") == "proposal_open_contract":
+                                contract = msg.get("proposal_open_contract", {})
+                                contract_id = contract.get("contract_id")
+                                status = contract.get("status")
+                                if contract_id and status:
+                                    self._log("info", f"[PUSH] contrato {contract_id} status={status}")
+                                    # Si el contrato ya no está activo, cerrar posición local
+                                    if status != "active" and state.open_contract_id == contract_id:
+                                        self._log("info", f"[PUSH] contrato {contract_id} cerrado por Deriv, liberando posición")
+                                        pnl = contract.get("profit")
+                                        sell_price = contract.get("sell_price")
+                                        if state.trades:
+                                            last = state.trades[-1]
+                                            if last.contract_id == contract_id and last.pnl is None:
+                                                last.exit_price = float(sell_price) if sell_price else None
+                                                last.pnl = float(pnl) if pnl is not None else None
+                                                last.win = float(pnl) > 0 if pnl is not None else None
+                                                last.exit_time = now_str()
+                                        self._close_position()
+                            elif msg.get("msg_type") == "error":
+                                self._log("error", f"[trading] {msg.get('error')}")
+                        except asyncio.TimeoutError:
+                            continue
+                        except Exception:
+                            break
+
+                trading_reader_task = asyncio.create_task(trading_ws_reader())
 
                 # Tick buffer for building 1m candles
                 current_candle = None
