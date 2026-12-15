@@ -1089,6 +1089,16 @@ class HMAFlowBot:
             state.trades_today += 1
             await self.fetch_balance()
             state.balance_before_entry = state.balance
+
+            # IMPORTANTE: Suscribirse a este contrato especifico para recibir updates PUSH
+            # de su estado (won, lost, closed) en el trading_ws_reader
+            try:
+                sub_req = {"proposal_open_contract": 1, "subscribe": 1, "contract_id": int(contract_id)}
+                await self.trading_ws.send(json.dumps(sub_req))
+                self._log("info", f"  [SUB] Suscrito a updates del contrato {contract_id}")
+            except Exception as e:
+                self._log("warning", f"  [SUB ERROR] No se pudo suscribir a updates: {e}")
+
             self._log("info",
                       f"  [TRADE] id={contract_id} type={contract_type} "
                       f"buy_price={buy.get('buy_price')} tx={buy.get('transaction_id')}")
