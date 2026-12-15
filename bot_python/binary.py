@@ -269,6 +269,12 @@ class BotState:
 state = BotState()
 
 
+def safeNum(value, default=0.0):
+    try:
+        return float(value) if value is not None else default
+    except (TypeError, ValueError):
+        return default
+
 # Zona horaria Argentina (GMT-3, sin DST)
 try:
     import zoneinfo
@@ -974,15 +980,15 @@ class HMAFlowBot:
             state.last_trade_exit_time = time.time()
             # Enviar trade cerrado a Vercel para persistencia en el dashboard
             await self.send_trade_to_vercel({
-                "id": last_trade.contract_id or last_trade.timestamp,
+                "id": last_trade.contract_id,
                 "symbol": last_trade.symbol or state.current_symbol,
                 "side": last_trade.side or "CALL",
-                "entry": round(safeNum(last_trade.entry), 2),
-                "exit": round(safeNum(last_trade.exit), 2),
+                "entry": round(safeNum(last_trade.entry_price), 2),
+                "exit": round(safeNum(last_trade.exit_price), 2),
                 "stake": round(safeNum(last_trade.stake), 2),
                 "pnl": round(safeNum(last_trade.pnl), 2),
-                "resultado": last_trade.resultado or ("WIN" if (last_trade.pnl or 0) > 0 else "LOSS"),
-                "timestamp": last_trade.timestamp or "",
+                "resultado": "WIN" if last_trade.win else "LOSS",
+                "timestamp": last_trade.exit_time,
             })
             self._log("info", f"  [DAILY PnL] total={state.daily_pnl:+.2f} USD")
             
@@ -1112,6 +1118,7 @@ class HMAFlowBot:
                 entry_time=now, exit_time=None, side=side,
                 entry_price=price, exit_price=None, stake=stake_calculado,
                 pnl=None, win=None, contract_id=contract_id,
+                symbol=state.current_symbol,
             ))
         except Exception as e:
             self._log("error", f"[TRADE EXCEPTION] {e}")
@@ -1194,20 +1201,34 @@ class HMAFlowBot:
                                         sell_price = contract.get("sell_price")
                                         
                                         # Buscar el trade específico (no solo el último) por contract_id
-                                        matched = False
+                                        matched_trade = None
                                         for t in reversed(state.trades):
                                             if t.contract_id == contract_id and t.pnl is None:
                                                 t.exit_price = float(sell_price) if sell_price else None
                                                 t.pnl = float(pnl) if pnl is not None else 0.0
                                                 t.win = t.pnl > 0
                                                 t.exit_time = now_str()
-                                                matched = True
+                                                matched_trade = t
                                                 break
-                                        
+
                                         if state.open_contract_id == contract_id:
                                             self._close_position()
                                             # Disparar fetch_balance para sincronizar saldo real tras el cierre
                                             asyncio.create_task(self.fetch_balance())
+                                    
+                                        # Sincronizar trade cerrado a Vercel para persistencia en el dashboard
+                                        if matched_trade:
+                                            await self.send_trade_to_vercel({
+                                                "id": matched_trade.contract_id,
+                                                "symbol": matched_trade.symbol or state.current_symbol,
+                                                "side": matched_trade.side or "CALL",
+                                                "entry": round(safeNum(matched_trade.entry_price), 2),
+                                                "exit": round(safeNum(matched_trade.exit_price), 2),
+                                                "stake": round(safeNum(matched_trade.stake), 2),
+                                                "pnl": round(safeNum(matched_trade.pnl), 2),
+                                                "resultado": "WIN" if matched_trade.win else "LOSS",
+                                                "timestamp": matched_trade.exit_time,
+                                            })
                                             
                             elif msg.get("msg_type") == "error":
                                 self._log("error", f"[trading] {msg.get('error')}")
