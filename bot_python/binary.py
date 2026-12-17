@@ -458,6 +458,25 @@ class HMAFlowBot:
                     state.position = None
                     state.open_contract_id = None
 
+                # Sincronizar trades pendientes con profit_table para obtener PnL real
+                if any(t.pnl is None and t.contract_id for t in state.trades):
+                    await self.update_trades_from_profit_table()
+                    # Enviar trades recién cerrados a Vercel
+                    for t in state.trades:
+                        if t.pnl is not None and t.contract_id and getattr(t, '_synced_to_vercel', False) is not True:
+                            await self.send_trade_to_vercel({
+                                "id": t.contract_id,
+                                "symbol": t.symbol or state.current_symbol,
+                                "side": t.side or "CALL",
+                                "entry": round(safeNum(t.entry_price), 2),
+                                "exit": round(safeNum(t.exit_price), 2),
+                                "stake": round(safeNum(t.stake), 2),
+                                "pnl": round(safeNum(t.pnl), 2),
+                                "resultado": "WIN" if t.win else "LOSS",
+                                "timestamp": t.exit_time,
+                            })
+                            t._synced_to_vercel = True
+
                 # 2. Calcular daily_pnl desde profit_table de Deriv (fuente de verdad)
                 req2 = {"profit_table": 1, "limit": 100, "sort": "DESC"}
                 resp2 = await self._send(self.trading_ws, req2)
