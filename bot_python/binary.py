@@ -671,8 +671,8 @@ class HMAFlowBot:
                     contract_type = tx.get("contract_type")
                     exit_time = tx.get("exit_tick_time") or tx.get("exit_time")
                     
-                    if contract_id and profit is not None:
-                        # Profit real desde Deriv: sell_price - buy_price (el campo 'profit' no viene rellenado)
+                    if contract_id and (profit is not None or sell_price is not None):
+                        # Profit real desde Deriv: sell_price - buy_price (el campo 'profit' a veces viene null)
                         real_profit = float(sell_price or 0) - float(tx.get("buy_price") or 0)
                         for t in state.trades:
                             if t.contract_id == contract_id and t.pnl is None:
