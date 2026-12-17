@@ -1200,7 +1200,7 @@ class HMAFlowBot:
                 # cuando hay contratos activos suscritos (subscribe: 1)
                 async def trading_ws_reader():
                     self._log("info", "[READER] Iniciando trading_ws_reader...")
-                    while state.running and self.trading_ws and not self.trading_ws.closed:
+                    while state.running and self.trading_ws:
                         try:
                             raw = await asyncio.wait_for(self.trading_ws.recv(), timeout=45)
                             msg = json.loads(raw)
