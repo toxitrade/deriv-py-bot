@@ -237,6 +237,7 @@ async def status():
             "pnl": getattr(trade, "pnl", None),
             "win": getattr(trade, "win", None),
             "contract_id": getattr(trade, "contract_id", None),
+            "symbol": getattr(trade, "symbol", None),
         })
 
     response = {

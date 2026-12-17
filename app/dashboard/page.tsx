@@ -34,6 +34,7 @@ async function getData() {
   const processed = rawTrades.map((t: any) => ({
     id: t.contract_id || t.timestamp || '',
     trade_id: t.contract_id || t.id || '',
+    symbol: t.symbol || s.symbol || '',
     side: t.side || 'N/A',
     entry: t.entry_price != null ? Number(t.entry_price) : 0,
     exit: t.exit_price != null ? Number(t.exit_price) : 0,
@@ -265,7 +266,7 @@ export default async function DashboardPage() {
                 <thead>
                   <tr className="text-gray-400 border-b border-gray-700">
                     <th className="text-left p-1.5">Hora</th>
-                    <th className="text-left p-1.5">Símbolo</th>
+                    <th className="text-left p-1.5">ID Contrato</th>
                     <th className="text-left p-1.5">Tipo</th>
                     <th className="text-right p-1.5">Entrada</th>
                     <th className="text-right p-1.5">Salida</th>
