@@ -36,9 +36,9 @@ export async function GET() {
   try {
     const data = await readBlob(LOGS_BLOB);
     const rawLogs: string[] = data?.logs ?? [];
-    return NextResponse.json({ logs: rawLogs, count: rawLogs.length });
+    return NextResponse.json({ logs: rawLogs, count: rawLogs.length, tokenConfigured: !!BLOB_TOKEN });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message, logs: [], count: 0 }, { status: 500 });
+    return NextResponse.json({ error: error.message, logs: [], count: 0, tokenConfigured: !!BLOB_TOKEN }, { status: 500 });
   }
 }
 
