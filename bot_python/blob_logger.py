@@ -69,6 +69,15 @@ class BlobLogHandler(logging.Handler):
                     f"[BlobLogHandler] Subidos {len(lines)} logs al blob (HTTP {resp.status}): {body}",
                     flush=True,
                 )
+        except urllib.error.HTTPError as exc:
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace")[:500]
+            except Exception:
+                err_body = "<no body>"
+            print(
+                f"[BlobLogHandler] ERROR HTTP {exc.code} subiendo logs al blob: {err_body}",
+                flush=True,
+            )
         except Exception as exc:
             print(f"[BlobLogHandler] ERROR subiendo logs al blob: {exc}", flush=True)
 
