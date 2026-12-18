@@ -1,5 +1,7 @@
 bot_python/
 logs/
+!app/api/logs/
+!app/api/logs/route.ts
 *.py
 *.csv
 *.jsonl
