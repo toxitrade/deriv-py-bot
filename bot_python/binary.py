@@ -103,6 +103,7 @@ CONFIG = {
     "app_id": env_str("DERIV_APP_ID", ""),
     "log_level": env_str("DERIV_LOG_LEVEL", "INFO"),
     "log_file": env_str("DERIV_LOG_FILE", "bot_1hz50v.log"),
+    "blob_token": env_str("BLOB_READ_WRITE_TOKEN", ""),
     "token": "".join(c for c in env_str("DERIV_TOKEN", "") if ord(c) > 32).strip(),
 }
 
@@ -118,7 +119,7 @@ WARMUP_CANDLES = 150
 # ============================================================================
 # LOGGING
 # ============================================================================
-def setup_logging(level: str = "INFO") -> logging.Logger:
+def setup_logging(level: str = "INFO", blob_token: Optional[str] = None) -> logging.Logger:
     logger = logging.getLogger("1hz50v_bot")
     logger.setLevel(getattr(logging, level.upper(), logging.DEBUG))
     logger.handlers.clear()
@@ -137,6 +138,17 @@ def setup_logging(level: str = "INFO") -> logging.Logger:
         logger.addHandler(fh)
     except Exception as e:
         logger.warning(f"No se pudo abrir archivo de log {CONFIG['log_file']}: {e}")
+
+    # Handler que sube cada línea al blob de Vercel para el dashboard
+    if blob_token:
+        try:
+            blob_handler = BlobLogHandler(blob_token, blob_filename="bot-logs.json", max_lines=200)
+            blob_handler.setFormatter(fmt)
+            logger.addHandler(blob_handler)
+            set_blob_handler(blob_handler)
+            logger.info("BlobLogHandler activo: logs se suben a Vercel Blob", source="logging")
+        except Exception as e:
+            logger.warning(f"No se pudo inicializar BlobLogHandler: {e}")
 
     return logger
 
@@ -321,7 +333,7 @@ class HMAFlowBot:
         # Reconfigurar logging con nivel del config
         global log
         log_level = cfg.get("log_level", "INFO")
-        log = setup_logging(log_level)
+        log = setup_logging(log_level, blob_token=cfg.get("blob_token", ""))
         self._log("info", f"Log level set to {log_level}")
 
     # ------------------------------------------------------------------

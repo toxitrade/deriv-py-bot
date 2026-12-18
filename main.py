@@ -3,6 +3,7 @@
 
 import asyncio
 import json
+import logging
 import math
 import os
 import sys
@@ -18,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from bot_python.binary import HMAFlowBot, state as binary_state
 from bot_python.multiplier_bot import MultiplierBot, state as multiplier_state
+from bot_python.blob_logger import BlobLogHandler, set_blob_handler
 
 CONFIG_FILE = "config.json"
 
