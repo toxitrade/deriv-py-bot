@@ -28,8 +28,9 @@ class BlobLogHandler(logging.Handler):
         self.max_lines = max_lines
         self._lines: List[str] = []
         self._lock = threading.Lock()
-        self._url = f"https://blob.vercel-storage.com/{blob_filename}"
-        print(f"[BlobLogHandler] Inicializado con archivo={blob_filename}", flush=True)
+        # Enviar logs vía API de Next.js en Vercel (tiene el token del store privado)
+        self._url = "https://deriv-py-bot.vercel.app/api/logs"
+        print(f"[BlobLogHandler] Inicializado, enviando logs a {self._url}", flush=True)
 
     def emit(self, record: logging.LogRecord) -> None:
         try:
@@ -54,19 +55,17 @@ class BlobLogHandler(logging.Handler):
         req = urllib.request.Request(
             self._url,
             data=payload,
-            method="PUT",
+            method="POST",
             headers={
                 "Authorization": f"Bearer {self.blob_token}",
                 "Content-Type": "application/json",
-                "x-blob-content-type": "application/json",
-                "x-blob-cache-control": "3600",
             },
         )
         try:
             with urllib.request.urlopen(req, timeout=10) as resp:
                 body = resp.read().decode("utf-8", errors="replace")[:200]
                 print(
-                    f"[BlobLogHandler] Subidos {len(lines)} logs al blob (HTTP {resp.status}): {body}",
+                    f"[BlobLogHandler] Enviados {len(lines)} logs a Vercel API (HTTP {resp.status}): {body}",
                     flush=True,
                 )
         except urllib.error.HTTPError as exc:
@@ -75,11 +74,11 @@ class BlobLogHandler(logging.Handler):
             except Exception:
                 err_body = "<no body>"
             print(
-                f"[BlobLogHandler] ERROR HTTP {exc.code} subiendo logs al blob: {err_body}",
+                f"[BlobLogHandler] ERROR HTTP {exc.code} enviando logs a Vercel API: {err_body}",
                 flush=True,
             )
         except Exception as exc:
-            print(f"[BlobLogHandler] ERROR subiendo logs al blob: {exc}", flush=True)
+            print(f"[BlobLogHandler] ERROR enviando logs a Vercel API: {exc}", flush=True)
 
     def get_lines(self) -> List[str]:
         with self._lock:
