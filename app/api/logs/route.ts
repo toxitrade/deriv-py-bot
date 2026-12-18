@@ -8,13 +8,14 @@ export async function GET() {
     const tokenConfigured = !!process.env.BLOB_READ_WRITE_TOKEN;
     let rawLogs: string[] = [];
     if (tokenConfigured) {
-      const res = await fetch(`https://blob.vercel-storage.com/${LOGS_BLOB}`, {
-        headers: { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}` },
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        rawLogs = Array.isArray(data.logs) ? data.logs : [];
+      const blobs = await list({ prefix: LOGS_BLOB, limit: 5 });
+      const found = blobs.blobs.find((b) => b.pathname === LOGS_BLOB);
+      if (found) {
+        const res = await fetch(found.url, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          rawLogs = Array.isArray(data.logs) ? data.logs : [];
+        }
       }
     }
     return NextResponse.json({ logs: rawLogs, count: rawLogs.length, tokenConfigured });
