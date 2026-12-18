@@ -49,6 +49,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Deque, List, Optional
 
+from bot_python.blob_logger import BlobLogHandler, set_blob_handler
+
 try:
     import websockets
 except ImportError:
@@ -146,7 +148,7 @@ def setup_logging(level: str = "INFO", blob_token: Optional[str] = None) -> logg
             blob_handler.setFormatter(fmt)
             logger.addHandler(blob_handler)
             set_blob_handler(blob_handler)
-            logger.info("BlobLogHandler activo: logs se suben a Vercel Blob", source="logging")
+            logger.info("BlobLogHandler activo: logs se suben a Vercel Blob")
         except Exception as e:
             logger.warning(f"No se pudo inicializar BlobLogHandler: {e}")
 

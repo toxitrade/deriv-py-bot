@@ -78,6 +78,7 @@ def _build_config() -> dict:
         "app_id": _get_env("DERIV_APP_ID", ""),
         "log_level": _get_env("DERIV_LOG_LEVEL", "INFO"),
         "log_file": _get_env("DERIV_LOG_FILE", "multiplier_bot.log" if mode == "multiplier" else "bot_1hz50v.log"),
+        "blob_token": _get_env("BLOB_READ_WRITE_TOKEN", ""),
         "token": _get_env("DERIV_TOKEN", ""),
     }
     if mode == "multiplier":
