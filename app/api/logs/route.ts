@@ -6,11 +6,12 @@ const LOGS_BLOB = 'bot-logs.json';
 export async function GET() {
   try {
     const tokenConfigured = !!process.env.BLOB_READ_WRITE_TOKEN;
-    const blobs = await list({ prefix: LOGS_BLOB, limit: 1 });
-    const found = blobs.blobs.find((b) => b.pathname === LOGS_BLOB);
     let rawLogs: string[] = [];
-    if (found) {
-      const res = await fetch(found.url, { cache: 'no-store' });
+    if (tokenConfigured) {
+      const res = await fetch(`https://blob.vercel-storage.com/${LOGS_BLOB}`, {
+        headers: { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}` },
+        cache: 'no-store',
+      });
       if (res.ok) {
         const data = await res.json();
         rawLogs = Array.isArray(data.logs) ? data.logs : [];
