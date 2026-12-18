@@ -19,7 +19,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from bot_python.binary import HMAFlowBot, state as binary_state
 from bot_python.multiplier_bot import MultiplierBot, state as multiplier_state
-from bot_python.blob_logger import BlobLogHandler, set_blob_handler
 
 CONFIG_FILE = "config.json"
 
@@ -78,7 +77,6 @@ def _build_config() -> dict:
         "app_id": _get_env("DERIV_APP_ID", ""),
         "log_level": _get_env("DERIV_LOG_LEVEL", "INFO"),
         "log_file": _get_env("DERIV_LOG_FILE", "multiplier_bot.log" if mode == "multiplier" else "bot_1hz50v.log"),
-        "blob_token": _get_env("BLOB_READ_WRITE_TOKEN", ""),
         "token": _get_env("DERIV_TOKEN", ""),
     }
     if mode == "multiplier":

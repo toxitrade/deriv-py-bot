@@ -49,7 +49,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Deque, List, Optional
 
-from bot_python.blob_logger import BlobLogHandler, set_blob_handler
+from bot_python.blob_logger import LocalLogHandler, set_local_handler
 
 try:
     import websockets
@@ -141,16 +141,15 @@ def setup_logging(level: str = "INFO", blob_token: Optional[str] = None) -> logg
     except Exception as e:
         logger.warning(f"No se pudo abrir archivo de log {CONFIG['log_file']}: {e}")
 
-    # Handler que sube cada línea al blob de Vercel para el dashboard
-    if blob_token:
-        try:
-            blob_handler = BlobLogHandler(blob_token, blob_filename="bot-logs.json", max_lines=200)
-            blob_handler.setFormatter(fmt)
-            logger.addHandler(blob_handler)
-            set_blob_handler(blob_handler)
-            logger.info("BlobLogHandler activo: logs se suben a Vercel Blob")
-        except Exception as e:
-            logger.warning(f"No se pudo inicializar BlobLogHandler: {e}")
+    # Handler local para el dashboard (lee de /logs de Render)
+    try:
+        local_handler = LocalLogHandler(max_lines=200)
+        local_handler.setFormatter(fmt)
+        logger.addHandler(local_handler)
+        set_local_handler(local_handler)
+        logger.info("LocalLogHandler activo: logs disponibles en /logs de Render")
+    except Exception as e:
+        logger.warning(f"No se pudo inicializar LocalLogHandler: {e}")
 
     return logger
 
