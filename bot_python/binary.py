@@ -1215,7 +1215,8 @@ class HMAFlowBot:
                     self._log("info", "[READER] Iniciando trading_ws_reader...")
                     while state.running and self.trading_ws:
                         try:
-                            raw = await asyncio.wait_for(self.trading_ws.recv(), timeout=45)
+                            async with self._ws_lock:
+                                raw = await asyncio.wait_for(self.trading_ws.recv(), timeout=45)
                             msg = json.loads(raw)
                             if msg.get("msg_type") == "proposal_open_contract":
                                 contract = msg.get("proposal_open_contract", {})
