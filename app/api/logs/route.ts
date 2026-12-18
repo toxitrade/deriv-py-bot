@@ -37,6 +37,7 @@ export async function POST(req: Request) {
       contentType: 'application/json',
       cacheControl: '3600',
       addRandomSuffix: false,
+      allowOverwrite: true,
     });
 
     return NextResponse.json({ success: true, count: logs.length });
