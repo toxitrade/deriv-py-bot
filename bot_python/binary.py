@@ -604,16 +604,29 @@ class HMAFlowBot:
                 if contract_id and profit is not None:
                     matched = False
                     for t in state.trades:
-                        if t.contract_id == contract_id and t.pnl is None:
-                            t.exit_price = float(sell_price) if sell_price else None
-                            t.pnl = float(profit)
-                            t.win = float(profit) > 0
-                            if exit_time:
-                                t.exit_time = exit_time
-                            if entry_time and not t.entry_time:
-                                t.entry_time = entry_time
-                            if buy_price and not t.entry_price:
-                                t.entry_price = float(buy_price)
+                        t_cid = t.get("contract_id") if isinstance(t, dict) else getattr(t, "contract_id", None)
+                        t_pnl = t.get("pnl") if isinstance(t, dict) else getattr(t, "pnl", None)
+                        if t_cid == contract_id and t_pnl is None:
+                            if isinstance(t, dict):
+                                t["exit_price"] = float(sell_price) if sell_price else None
+                                t["pnl"] = float(profit)
+                                t["win"] = float(profit) > 0
+                                if exit_time:
+                                    t["exit_time"] = exit_time
+                                if entry_time and not t.get("entry_time"):
+                                    t["entry_time"] = entry_time
+                                if buy_price and not t.get("entry_price"):
+                                    t["entry_price"] = float(buy_price)
+                            else:
+                                t.exit_price = float(sell_price) if sell_price else None
+                                t.pnl = float(profit)
+                                t.win = float(profit) > 0
+                                if exit_time:
+                                    t.exit_time = exit_time
+                                if entry_time and not t.entry_time:
+                                    t.entry_time = entry_time
+                                if buy_price and not t.entry_price:
+                                    t.entry_price = float(buy_price)
                             self._log("info", f"  [DERIV SYNC] {contract_type} contract_id={contract_id} pnl={profit:+.2f} {'WIN' if profit > 0 else 'LOSS'}")
                             matched = True
                             break
