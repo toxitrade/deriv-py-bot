@@ -1070,8 +1070,8 @@ class HMAFlowBot:
         price_hma_dist = abs(price - hma_current) / price
         price_too_close_hma = price_hma_dist < 0.00005  # < 0.005%
 
-        # Martingala simple: stake = base * 2^step, limitado a max_stake
-        stake_efectivo = round(min(self.stake * (2 ** state.martingale_step), self.max_stake), 2)
+        # Martingala: stake = base * mult^step, limitado a max_stake
+        stake_efectivo = round(min(self.stake * (self.martingale_multiplier ** state.martingale_step), self.max_stake), 2)
         
         # Debug logging for signal conditions
         self._log("debug", f"Signal check: d={d} flow_up={flow_strong_up} flow_down={flow_strong_down} "
@@ -1109,7 +1109,7 @@ class HMAFlowBot:
                 return
 
             # Calcular stake con martingala (igual que hacia buy_contract antes)
-            stake_calculado = round(self.stake * (2 ** state.martingale_step), 2)
+            stake_calculado = round(self.stake * (self.martingale_multiplier ** state.martingale_step), 2)
             stake_calculado = min(stake_calculado, self.max_stake)
 
             resp = await self.buy_contract(contract_type, stake_calculado)
