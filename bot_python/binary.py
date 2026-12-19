@@ -1200,9 +1200,9 @@ class HMAFlowBot:
                     while state.running:
                         try:
                             await asyncio.sleep(15)
-                            if self.public_ws and not self.public_ws.closed:
+                            if self.public_ws and self.public_ws.close_code is None:
                                 await self.public_ws.ping()
-                            if self.trading_ws and not self.trading_ws.closed:
+                            if self.trading_ws and self.trading_ws.close_code is None:
                                 await self.trading_ws.ping()
                         except Exception:
                             break
@@ -1213,7 +1213,7 @@ class HMAFlowBot:
                 # cuando hay contratos activos suscritos (subscribe: 1)
                 async def trading_ws_reader_loop():
                     while state.running:
-                        if not self.trading_ws or self.trading_ws.closed:
+                        if not self.trading_ws or self.trading_ws.close_code is not None:
                             self._log("warning", "[READER] trading_ws no conectado — intentando reconectar...")
                             try:
                                 await self.connect_trading()
