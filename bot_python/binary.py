@@ -1211,9 +1211,16 @@ class HMAFlowBot:
 
                 # Reader task para trading_ws: recibe push de proposal_open_contract
                 # cuando hay contratos activos suscritos (subscribe: 1)
-                async def trading_ws_reader():
-                    self._log("info", "[READER] Iniciando trading_ws_reader...")
-                    while state.running and self.trading_ws:
+                async def trading_ws_reader_loop():
+                    while state.running:
+                        if not self.trading_ws or self.trading_ws.closed:
+                            self._log("warning", "[READER] trading_ws no conectado — intentando reconectar...")
+                            try:
+                                await self.connect_trading()
+                            except Exception as e:
+                                self._log("error", f"[READER] Error reconectando trading_ws: {e}")
+                                await asyncio.sleep(5)
+                                continue
                         try:
                             async with self._ws_lock:
                                 raw = await asyncio.wait_for(self.trading_ws.recv(), timeout=45)
@@ -1272,7 +1279,7 @@ class HMAFlowBot:
                             break
                     self._log("warning", "[READER] trading_ws_reader detenido")
 
-                trading_reader_task = asyncio.create_task(trading_ws_reader())
+                trading_reader_task = asyncio.create_task(trading_ws_reader_loop())
 
                 # Tick buffer for building 1m candles
                 current_candle = None
@@ -1282,7 +1289,7 @@ class HMAFlowBot:
                     # Watchdog: si el reader task murió, intentar reiniciarlo
                     if trading_reader_task.done():
                         self._log("warning", "[WATCHDOG] Reiniciando trading_ws_reader...")
-                        trading_reader_task = asyncio.create_task(trading_ws_reader())
+                        trading_reader_task = asyncio.create_task(trading_ws_reader_loop())
 
                     try:
                         raw = await asyncio.wait_for(self.public_ws.recv(), timeout=45)
