@@ -526,18 +526,18 @@ class HMAFlowBot:
         el cooldown entre operaciones.
         """
         if state.position is not None:
-            self._log("debug", "[CAN_OPEN] Ya hay posicion abierta")
+            self._log("info", "[CAN_OPEN] Ya hay posicion abierta")
             return False
         if await self._has_active_contract():
-            self._log("debug", "[CAN_OPEN] Ya hay contrato activo en Deriv")
+            self._log("info", "[CAN_OPEN] Ya hay contrato activo en Deriv")
             return False
         pending = [t for t in state.trades if t.win is None and t.exit_time is None]
         if pending:
-            self._log("debug", f"[CAN_OPEN] Hay {len(pending)} trade(s) pendiente(s) sin cerrar")
+            self._log("info", f"[CAN_OPEN] Hay {len(pending)} trade(s) pendiente(s) sin cerrar")
             return False
         if state.trades_today > 0 and time.time() - state.last_trade_exit_time < self.cooldown_seconds:
             restante = self.cooldown_seconds - (time.time() - state.last_trade_exit_time)
-            self._log("debug", f"[CAN_OPEN] Cooldown activo: {restante:.0f}s restantes")
+            self._log("info", f"[CAN_OPEN] Cooldown activo: {restante:.0f}s restantes")
             return False
         return True
 
