@@ -332,6 +332,31 @@ async def add_trade(trade: dict):
     return {"success": True, "count": len(state.trades)}
 
 
+@app.get("/trades")
+async def list_trades():
+    state = _get_state()
+    if not hasattr(state, "trades"):
+        state.trades = []
+    trades_out = []
+    for t in state.trades[-20:]:
+        if isinstance(t, dict):
+            trades_out.append(t)
+        else:
+            trades_out.append({
+                "entry_time": getattr(t, "entry_time", None),
+                "exit_time": getattr(t, "exit_time", None),
+                "side": getattr(t, "side", None),
+                "entry_price": getattr(t, "entry_price", None),
+                "exit_price": getattr(t, "exit_price", None),
+                "stake": getattr(t, "stake", None),
+                "pnl": getattr(t, "pnl", None),
+                "win": getattr(t, "win", None),
+                "contract_id": getattr(t, "contract_id", None),
+                "symbol": getattr(t, "symbol", None),
+            })
+    return {"trades": trades_out, "count": len(trades_out)}
+
+
 @app.delete("/trades")
 async def clear_trades():
     state = _get_state()
