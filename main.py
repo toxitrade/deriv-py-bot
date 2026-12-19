@@ -318,6 +318,27 @@ async def logs(lines: int = 50):
         return {"log_file": log_file, "lines": 0, "logs": f"Error leyendo log: {exc}"}
 
 
+@app.post("/trades")
+async def add_trade(trade: dict):
+    state = _get_state()
+    if not _bot_running:
+        return {"error": "Bot no iniciado"}
+    if not hasattr(state, "trades"):
+        state.trades = []
+    state.trades.append(trade)
+    # Mantener solo los últimos 50
+    if len(state.trades) > 50:
+        state.trades = state.trades[-50:]
+    return {"success": True, "count": len(state.trades)}
+
+
+@app.delete("/trades")
+async def clear_trades():
+    state = _get_state()
+    state.trades = []
+    return {"success": True, "count": 0}
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))

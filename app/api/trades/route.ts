@@ -1,21 +1,34 @@
 import { NextResponse } from 'next/server';
 
-// Almacenamiento en memoria para trades (reemplaza al blob de Vercel suspendido)
-let TRADES_STORE: any[] = [];
+// Proxy a Render /status para obtener trades con estado persistente
+const RENDER_URL = "https://deriv-py-bot.onrender.com";
 
 export async function GET() {
   try {
-    return NextResponse.json({ trades: TRADES_STORE, count: TRADES_STORE.length });
+    const res = await fetch(`${RENDER_URL}/status`, {
+      headers: { "Content-Type": "application/json" },
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      return NextResponse.json({ trades: [], count: 0, error: `Render ${res.status}` });
+    }
+    const data = await res.json();
+    const trades = Array.isArray(data.trades) ? data.trades : [];
+    return NextResponse.json({ trades, count: trades.length, source: "render" });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ trades: [], count: 0, error: error.message }, { status: 500 });
   }
 }
 
 export async function POST(req: Request) {
   try {
     const newTrade = await req.json();
-    TRADES_STORE = [...TRADES_STORE, newTrade].slice(-50);
-    return NextResponse.json({ success: true, count: TRADES_STORE.length });
+    await fetch(`${RENDER_URL}/trades`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newTrade),
+    });
+    return NextResponse.json({ success: true });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
@@ -23,7 +36,7 @@ export async function POST(req: Request) {
 
 export async function DELETE() {
   try {
-    TRADES_STORE = [];
+    await fetch(`${RENDER_URL}/trades`, { method: "DELETE" });
     return NextResponse.json({ success: true, count: 0 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
