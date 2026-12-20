@@ -31,7 +31,12 @@ export function DebugLog() {
         const res = await fetch('/api/logs?lines=200', { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
-        const rawLogs: string[] = Array.isArray(data.logs) ? data.logs : [];
+        let rawLogs: string[] = [];
+        if (Array.isArray(data.logs)) {
+          rawLogs = data.logs;
+        } else if (typeof data.logs === 'string') {
+          rawLogs = data.logs.split('\n').filter(Boolean);
+        }
         if (rawLogs.length === 0) return;
         const parsed = rawLogs.map((line, i) => {
           const level: LogLevel = line.includes('ERROR') ? 'error' :
