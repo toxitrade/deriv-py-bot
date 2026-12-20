@@ -1110,17 +1110,17 @@ class HMAFlowBot:
         price_above_hma = price > hma_current
         price_below_hma = price < hma_current
         
-        # 3. Flow fuerte (threshold más bajo para más señales)
-        flow_strong_up = f > (thr * 0.2) and hma_slope >= 0
-        flow_strong_down = f < -(thr * 0.2) and hma_slope <= 0
+        # 3. Flow fuerte (threshold más bajo para más señales en close-only)
+        flow_strong_up = f > (thr * 0.15) and hma_slope > -0.0001
+        flow_strong_down = f < -(thr * 0.15) and hma_slope < 0.0001
         
         # 4. Volatilidad: evitar operar en laterales (HMA plano)
-        # slope threshold basado en volatilidad típica, no % del precio
-        hma_flat = abs(hma_slope) < 0.5  # slope < 0.5 pips/tick
-        
+        # slope threshold relativo al precio (close-only da slopes pequeños)
+        hma_flat = abs(hma_slope) < (price * 0.00005)  # 0.005% del precio
+
         # 5. Filtro adicional: precio debe estar lejos del HMA (no en zona neutral)
         price_hma_dist = abs(price - hma_current) / price
-        price_too_close_hma = price_hma_dist < 0.00005  # < 0.005%
+        price_too_close_hma = price_hma_dist < 0.00001  # < 0.001% (más permisivo para close-only)
 
         # Martingala: stake = base * mult^step, limitado a max_stake
         stake_efectivo = round(min(self.stake * (self.martingale_multiplier ** state.martingale_step), self.max_stake), 2)
