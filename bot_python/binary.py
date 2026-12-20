@@ -1083,9 +1083,9 @@ class HMAFlowBot:
         price_above_hma = price > hma_current
         price_below_hma = price < hma_current
         
-        # 3. Flow fuerte (threshold bajo para más señales)
-        flow_strong_up = f > (thr * 0.4) and hma_slope >= 0
-        flow_strong_down = f < -(thr * 0.4) and hma_slope <= 0
+        # 3. Flow fuerte (threshold más bajo para más señales)
+        flow_strong_up = f > (thr * 0.2) and hma_slope >= 0
+        flow_strong_down = f < -(thr * 0.2) and hma_slope <= 0
         
         # 4. Volatilidad: evitar operar en laterales (HMA plano)
         # slope threshold basado en volatilidad típica, no % del precio
