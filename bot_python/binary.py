@@ -659,14 +659,18 @@ class HMAFlowBot:
     def _update_state_from_trades(self) -> None:
         """Actualiza martingala y daily_pnl basado en trades cerrados reales."""
         # Recalcular daily_pnl sumando PnL de trades cerrados
-        total_pnl = sum(t.pnl for t in state.trades if t.pnl is not None)
+        total_pnl = sum(t.get("pnl") if isinstance(t, dict) else getattr(t, "pnl", None)
+                        for t in state.trades
+                        if (t.get("pnl") if isinstance(t, dict) else getattr(t, "pnl", None)) is not None)
         state.daily_pnl = total_pnl
-        
+
         # Martingala: revisar último trade cerrado
-        closed_trades = [t for t in state.trades if t.pnl is not None]
+        closed_trades = [t for t in state.trades
+                         if (t.get("pnl") if isinstance(t, dict) else getattr(t, "pnl", None)) is not None]
         if closed_trades:
             last = closed_trades[-1]
-            if last.win:
+            last_win = last.get("win") if isinstance(last, dict) else getattr(last, "win", None)
+            if last_win:
                 state.martingale_step = 0
                 self.consecutive_losses = 0
             else:
@@ -674,7 +678,7 @@ class HMAFlowBot:
                 self.consecutive_losses += 1
                 if state.martingale_step >= self.max_martingale_steps:
                     state.martingale_step = 0
-        
+
         self._log("info", f"  [STATE SYNC] daily_pnl={state.daily_pnl:+.2f} martingale_step={state.martingale_step}")
 
     async def update_trades_from_profit_table(self) -> None:
@@ -701,13 +705,21 @@ class HMAFlowBot:
                         # Profit real desde Deriv: sell_price - buy_price (el campo 'profit' a veces viene null)
                         real_profit = float(sell_price or 0) - float(tx.get("buy_price") or 0)
                         for t in state.trades:
-                            if t.contract_id == contract_id and t.pnl is None:
-                                t.exit_price = float(sell_price) if sell_price else None
-                                t.pnl = real_profit
-                                t.win = real_profit > 0
-                                if exit_time:
-                                    t.exit_time = exit_time
-                                t._pnl_applied = False
+                            t_cid = t.get("contract_id") if isinstance(t, dict) else getattr(t, "contract_id", None)
+                            t_pnl = t.get("pnl") if isinstance(t, dict) else getattr(t, "pnl", None)
+                            if t_cid == contract_id and t_pnl is None:
+                                if isinstance(t, dict):
+                                    t["exit_price"] = float(sell_price) if sell_price else None
+                                    t["pnl"] = real_profit
+                                    t["win"] = real_profit > 0
+                                    if exit_time:
+                                        t["exit_time"] = exit_time
+                                else:
+                                    t.exit_price = float(sell_price) if sell_price else None
+                                    t.pnl = real_profit
+                                    t.win = real_profit > 0
+                                    if exit_time:
+                                        t.exit_time = exit_time
                                 self._log("info", f"  [DERIV SYNC] {contract_type} contract_id={contract_id} pnl={real_profit:+.2f} {'WIN' if real_profit > 0 else 'LOSS'}")
                                 updated = True
                                 break
