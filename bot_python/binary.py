@@ -58,6 +58,19 @@ except ImportError:
     sys.exit(1)
 
 
+def _t_get(t, attr, default=None):
+    if isinstance(t, dict):
+        return t.get(attr, default)
+    return getattr(t, attr, default)
+
+
+def _t_set(t, attr, value):
+    if isinstance(t, dict):
+        t[attr] = value
+    else:
+        setattr(t, attr, value)
+
+
 # ============================================================================
 # CONFIGURACIÓN
 # ============================================================================
@@ -114,8 +127,8 @@ OTP_BASE = "https://api.derivws.com"                              # REST para OT
 APP_ID = env_str("DERIV_APP_ID", "")                             # Requerido para PAT
 TICK_BUFFER = 500
 RECONNECT_BASE_DELAY = 5  # segundos
-MAX_CANDLES = 5000
-WARMUP_CANDLES = 150
+MAX_CANDLES = 300
+WARMUP_CANDLES = 40
 
 
 # ============================================================================
@@ -459,36 +472,46 @@ class HMAFlowBot:
                     # Marcar trades locales sin cerrar cuyo contrato ya no está activo
                     active_ids = {c.get("contract_id") for c in active}
                     for t in state.trades:
-                        if t.exit_time is None and t.contract_id and t.contract_id not in active_ids:
-                            t.exit_time = now_str()
-                            self._log("warning", f"[SYNC] Contrato local {t.contract_id} ya no activo en Deriv, cerrado lógicamente")
+                        t_exit = t.get("exit_time") if isinstance(t, dict) else getattr(t, "exit_time", None)
+                        t_cid = t.get("contract_id") if isinstance(t, dict) else getattr(t, "contract_id", None)
+                        if t_exit is None and t_cid and t_cid not in active_ids:
+                            if isinstance(t, dict):
+                                t["exit_time"] = now_str()
+                            else:
+                                t.exit_time = now_str()
+                            self._log("warning", f"[SYNC] Contrato local {t_cid} ya no activo en Deriv, cerrado lógicamente")
                 elif state.trades:
                     # No hay contratos activos: cerrar trades locales pendientes
                     for t in state.trades:
-                        if t.exit_time is None and t.contract_id:
-                            t.exit_time = now_str()
-                            self._log("warning", f"[SYNC] Sin contratos activos en Deriv; contrato local {t.contract_id} cerrado lógicamente")
+                        t_exit = t.get("exit_time") if isinstance(t, dict) else getattr(t, "exit_time", None)
+                        t_cid = t.get("contract_id") if isinstance(t, dict) else getattr(t, "contract_id", None)
+                        if t_exit is None and t_cid:
+                            if isinstance(t, dict):
+                                t["exit_time"] = now_str()
+                            else:
+                                t.exit_time = now_str()
+                            self._log("warning", f"[SYNC] Sin contratos activos en Deriv; contrato local {t_cid} cerrado lógicamente")
                     state.position = None
                     state.open_contract_id = None
 
                 # Sincronizar trades pendientes con profit_table para obtener PnL real
-                if any(t.pnl is None and t.contract_id for t in state.trades):
+                if any(_t_get(t, "pnl") is None and _t_get(t, "contract_id") for t in state.trades):
                     await self.update_trades_from_profit_table()
                     # Enviar trades recién cerrados a Vercel
                     for t in state.trades:
-                        if t.pnl is not None and t.contract_id and getattr(t, '_synced_to_vercel', False) is not True:
+                        if _t_get(t, "pnl") is not None and _t_get(t, "contract_id") and _t_get(t, "_synced_to_vercel") is not True:
                             await self.send_trade_to_vercel({
-                                "id": t.contract_id,
-                                "symbol": t.symbol or state.current_symbol,
-                                "side": t.side or "CALL",
-                                "entry": round(safeNum(t.entry_price), 2),
-                                "exit": round(safeNum(t.exit_price), 2),
-                                "stake": round(safeNum(t.stake), 2),
-                                "pnl": round(safeNum(t.pnl), 2),
-                                "resultado": "WIN" if t.win else "LOSS",
-                                "timestamp": t.exit_time,
+                                "id": _t_get(t, "contract_id"),
+                                "symbol": _t_get(t, "symbol") or state.current_symbol,
+                                "side": _t_get(t, "side") or "CALL",
+                                "entry": round(safeNum(_t_get(t, "entry_price")), 2),
+                                "exit": round(safeNum(_t_get(t, "exit_price")), 2),
+                                "stake": round(safeNum(_t_get(t, "stake")), 2),
+                                "pnl": round(safeNum(_t_get(t, "pnl")), 2),
+                                "resultado": "WIN" if _t_get(t, "win") else "LOSS",
+                                "timestamp": _t_get(t, "exit_time"),
                             })
-                            t._synced_to_vercel = True
+                            _t_set(t, "_synced_to_vercel", True)
 
                 # 2. Calcular daily_pnl desde profit_table de Deriv (fuente de verdad)
                 req2 = {"profit_table": 1, "limit": 100, "sort": "DESC"}
@@ -741,16 +764,19 @@ class HMAFlowBot:
         else:
             state.daily_pnl = 0.0
         self._log("info", f"  [DAILY PnL deriv] total={state.daily_pnl:+.2f} USD")
-        # Cerrar automáticamente trades que tengan exit_time definido y ya expiraran
+        # Cerrar automáticamente trades que tengan exit_time definido y ya expiraron
         # (dar 70 segundos después del exit_time para que Deriv procese el resultado)
         now = time.time()
         for t in state.trades:
-            if t.exit_time and t.pnl is None:
-                exit_ts = t.exit_time.timestamp() if hasattr(t.exit_time, "timestamp") else t.exit_time
+            t_exit = _t_get(t, "exit_time")
+            t_pnl = _t_get(t, "pnl")
+            if t_exit and t_pnl is None:
+                exit_ts = _t_get(t, "exit_time")
+                exit_ts = exit_ts.timestamp() if hasattr(exit_ts, "timestamp") else exit_ts
                 if now - exit_ts > 70:
                     real_profit = 0.0
-                    t.pnl = real_profit
-                    t.win = real_profit > 0
+                    _t_set(t, "pnl", real_profit)
+                    _t_set(t, "win", real_profit > 0)
 
     def reload_config(self) -> None:
         """Recarga la configuración desde config.json."""
@@ -917,23 +943,23 @@ class HMAFlowBot:
 
         # Sincronizar trades pendientes desde profit_table en cada ciclo
         # (dar múltiples oportunidades a Deriv de publicar el resultado real)
-        pending = [t for t in state.trades if t.pnl is None and t.contract_id]
+        pending = [t for t in state.trades if _t_get(t, "pnl") is None and _t_get(t, "contract_id")]
         if pending:
             await self.update_trades_from_profit_table()
             await self.fetch_balance()
-            still_pending = [t for t in state.trades if t.pnl is None and t.contract_id]
+            still_pending = [t for t in state.trades if _t_get(t, "pnl") is None and _t_get(t, "contract_id")]
             if not still_pending:
                 # Todos los trades pendientes se resolvieron, actualizar martingale/daily_pnl
                 for t in state.trades:
-                    if t.pnl is not None and getattr(t, '_pnl_applied', False) is False:
-                        state.daily_pnl += t.pnl
-                        if t.pnl > 0:
+                    if _t_get(t, "pnl") is not None and _t_get(t, "_pnl_applied", False) is False:
+                        state.daily_pnl += _t_get(t, "pnl")
+                        if _t_get(t, "pnl") > 0:
                             state.martingale_step = 0
                             self.consecutive_losses = 0
                         else:
                             state.martingale_step += 1
                             self.consecutive_losses += 1
-                        t._pnl_applied = True
+                        _t_set(t, "_pnl_applied", True)
                 state.last_trade_exit_time = time.time()
                 self._log("info", f"  [DAILY PnL] total={state.daily_pnl:+.2f} USD")
             else:
@@ -999,8 +1025,8 @@ class HMAFlowBot:
             pnl_real = 0.0
             if state.trades:
                 last_trade = state.trades[-1]
-                if last_trade.pnl is not None:
-                    pnl_real = last_trade.pnl
+                if _t_get(last_trade, "pnl") is not None:
+                    pnl_real = _t_get(last_trade, "pnl")
                     self._log("info", f"  [REAL PnL] {side_txt} stake={state.open_stake:.2f} pnl={pnl_real:+.2f} USD ({'WIN' if pnl_real > 0 else 'LOSS'})")
                 else:
                     # Fallback: diff de balance entre antes y después del trade
@@ -1008,11 +1034,12 @@ class HMAFlowBot:
                     before = state.balance_before_entry or after
                     pnl_real = round(after - before, 2)
                     if pnl_real != 0:
-                        last_trade.pnl = pnl_real
-                        last_trade.win = pnl_real > 0
-                        last_trade.exit_price = last_trade.entry_price + pnl_real if last_trade.side == "CALL" else last_trade.entry_price - pnl_real
-                        last_trade.exit_time = now_str()
-                        last_trade._pnl_applied = False
+                        _t_set(last_trade, "pnl", pnl_real)
+                        _t_set(last_trade, "win", pnl_real > 0)
+                        entry_p = _t_get(last_trade, "entry_price") or 0
+                        _t_set(last_trade, "exit_price", entry_p + pnl_real if _t_get(last_trade, "side") == "CALL" else entry_p - pnl_real)
+                        _t_set(last_trade, "exit_time", now_str())
+                        _t_set(last_trade, "_pnl_applied", False)
                         self._log("info", f"  [BALANCE DIFF PnL] {side_txt} stake={state.open_stake:.2f} before={before:.2f} after={after:.2f} pnl={pnl_real:+.2f} USD ({'WIN' if pnl_real > 0 else 'LOSS'})")
                     else:
                         self._log("warning", f"  [PnL] profit_table no respondió y balance sin cambios, trade pnl aún null")
@@ -1196,10 +1223,11 @@ class HMAFlowBot:
                           f"sell_price={sell_price} profit={profit}")
                 if profit is not None:
                     if state.trades:
-                        state.trades[-1].exit_price = float(sell_price) if sell_price else None
-                        state.trades[-1].pnl = float(profit)
-                        state.trades[-1].win = float(profit) > 0
-                        state.trades[-1].exit_time = now_str()
+                        last_t = state.trades[-1]
+                        _t_set(last_t, "exit_price", float(sell_price) if sell_price else None)
+                        _t_set(last_t, "pnl", float(profit))
+                        _t_set(last_t, "win", float(profit) > 0)
+                        _t_set(last_t, "exit_time", now_str())
         except Exception as e:
             self._log("error", f"[SELL EXCEPTION] id={contract_id}: {e}")
 
@@ -1261,19 +1289,19 @@ class HMAFlowBot:
                                         self._log("info", f"[PUSH] contrato {contract_id} status={status}")
                                     
                                     # Si el contrato ya no está activo, cerrar posición local y actualizar PnL
-                                    if status != "active" and (state.open_contract_id == contract_id or any(t.contract_id == contract_id and t.pnl is None for t in state.trades)):
+                                    if status != "active" and (state.open_contract_id == contract_id or any(_t_get(t, "contract_id") == contract_id and _t_get(t, "pnl") is None for t in state.trades)):
                                         self._log("info", f"[PUSH] Finalizando contrato {contract_id} localmente")
                                         pnl = contract.get("profit")
                                         sell_price = contract.get("sell_price")
-                                        
+
                                         # Buscar el trade específico (no solo el último) por contract_id
                                         matched_trade = None
                                         for t in reversed(state.trades):
-                                            if t.contract_id == contract_id and t.pnl is None:
-                                                t.exit_price = float(sell_price) if sell_price else None
-                                                t.pnl = float(pnl) if pnl is not None else 0.0
-                                                t.win = t.pnl > 0
-                                                t.exit_time = now_str()
+                                            if _t_get(t, "contract_id") == contract_id and _t_get(t, "pnl") is None:
+                                                _t_set(t, "exit_price", float(sell_price) if sell_price else None)
+                                                _t_set(t, "pnl", float(pnl) if pnl is not None else 0.0)
+                                                _t_set(t, "win", (_t_get(t, "pnl") > 0) if _t_get(t, "pnl") is not None else False)
+                                                _t_set(t, "exit_time", now_str())
                                                 matched_trade = t
                                                 break
 
@@ -1281,19 +1309,28 @@ class HMAFlowBot:
                                             self._close_position()
                                             # Disparar fetch_balance para sincronizar saldo real tras el cierre
                                             asyncio.create_task(self.fetch_balance())
-                                    
+
                                         # Sincronizar trade cerrado a Vercel para persistencia en el dashboard
                                         if matched_trade:
+                                            m_cid = _t_get(matched_trade, "contract_id")
+                                            m_sym = _t_get(matched_trade, "symbol") or state.current_symbol
+                                            m_side = _t_get(matched_trade, "side") or "CALL"
+                                            m_entry = round(safeNum(_t_get(matched_trade, "entry_price")), 2)
+                                            m_exit = round(safeNum(_t_get(matched_trade, "exit_price")), 2)
+                                            m_stake = round(safeNum(_t_get(matched_trade, "stake")), 2)
+                                            m_pnl = round(safeNum(_t_get(matched_trade, "pnl")), 2)
+                                            m_win = _t_get(matched_trade, "win")
+                                            m_exit_t = _t_get(matched_trade, "exit_time")
                                             await self.send_trade_to_vercel({
-                                                "id": matched_trade.contract_id,
-                                                "symbol": matched_trade.symbol or state.current_symbol,
-                                                "side": matched_trade.side or "CALL",
-                                                "entry": round(safeNum(matched_trade.entry_price), 2),
-                                                "exit": round(safeNum(matched_trade.exit_price), 2),
-                                                "stake": round(safeNum(matched_trade.stake), 2),
-                                                "pnl": round(safeNum(matched_trade.pnl), 2),
-                                                "resultado": "WIN" if matched_trade.win else "LOSS",
-                                                "timestamp": matched_trade.exit_time,
+                                                "id": m_cid,
+                                                "symbol": m_sym,
+                                                "side": m_side,
+                                                "entry": m_entry,
+                                                "exit": m_exit,
+                                                "stake": m_stake,
+                                                "pnl": m_pnl,
+                                                "resultado": "WIN" if m_win else "LOSS",
+                                                "timestamp": m_exit_t,
                                             })
                                             
                             elif msg.get("msg_type") == "error":
