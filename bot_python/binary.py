@@ -1334,27 +1334,22 @@ class HMAFlowBot:
                         price = tick.get("quote")
                         epoch = tick.get("epoch")
                         if price is not None and epoch is not None:
-                            # Build 1m candles from ticks
+                            last_price = price
+                            # Usar ticks solo como reloj: detectar cambio de minuto
                             candle_time = epoch // 60 * 60  # floor to minute
                             if candle_time != last_candle_time:
-                                if current_candle is not None:
-                                    # Finalize previous candle
-                                    self._log("debug", f"Finalizing candle: {current_candle}")
-                                    await self.on_candle(current_candle)
-                                # Start new candle
-                                current_candle = {
-                                    "epoch": candle_time,
-                                    "open": price,
-                                    "high": price,
-                                    "low": price,
-                                    "close": price
-                                }
+                                if last_candle_time is not None:
+                                    # Cerrar vela anterior con el último precio conocido
+                                    final_candle = {
+                                        "epoch": last_candle_time,
+                                        "open": last_price,
+                                        "high": last_price,
+                                        "low": last_price,
+                                        "close": last_price,
+                                    }
+                                    self._log("debug", f"Finalizing candle (epoch={last_candle_time}, close={last_price})")
+                                    await self.on_candle(final_candle)
                                 last_candle_time = candle_time
-                            else:
-                                # Update current candle
-                                current_candle["high"] = max(current_candle["high"], price)
-                                current_candle["low"] = min(current_candle["low"], price)
-                                current_candle["close"] = price
                     elif msg.get("msg_type") == "candle":
                         # Also handle direct candle messages if they arrive
                         candle = msg.get("candle", {})
