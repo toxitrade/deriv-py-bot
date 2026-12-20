@@ -422,7 +422,7 @@ class HMAFlowBot:
             "subscribe": 1
         }
         await self._send(self.public_ws, req)
-        self._log("info", f"Suscrito a ticks en tiempo real de {self.symbol}")
+        self._log("info", "Suscripción de ticks activa (modo reloj)")
 
     async def connect_trading(self) -> None:
         if not self.token:
@@ -1356,7 +1356,6 @@ class HMAFlowBot:
 
                     try:
                         raw = await asyncio.wait_for(self.public_ws.recv(), timeout=45)
-                        self._log("debug", f"Received msg: {raw[:100]}")
                     except asyncio.TimeoutError:
                         # Send ping to check connection
                         try:
