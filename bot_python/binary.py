@@ -1144,8 +1144,9 @@ class HMAFlowBot:
             buy = resp.get("buy", {})
             contract_id = buy.get("contract_id")
             if not contract_id:
-                self._log("error", f"[TRADE ERROR] No contract_id en respuesta: {resp}")
-                return
+                # Fallback: usar epoch time como identificador del trade
+                contract_id = int(time.time() * 1000)
+                self._log("warning", f"  [TRADE] Deriv no devolvió contract_id, usando epoch={contract_id}")
             # Confirmado: Deriv acepto la compra, ahora si actualizar estado
             state.open_contract_id = contract_id
             state.open_stake = stake_calculado
