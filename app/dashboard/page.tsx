@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { revalidateTag } from 'next/cache';
 import { DebugLog } from '@/components/bot/debug-log';
 
@@ -25,75 +26,79 @@ const statCard = (title: string, value: string | number, color: string) => (
   </div>
 );
 
-async function getData() {
-  const [s, sig, cfg] = await Promise.all([
-    fetchApi('/status'),
-    fetchApi('/signals'),
-    fetchApi('/config'),
-  ]);
-
-  const rawTrades = Array.isArray(s.trades) ? s.trades : [];
-  const processed = rawTrades.map((t: any) => ({
-    id: t.contract_id || t.timestamp || '',
-    trade_id: t.contract_id || t.id || '',
-    symbol: t.symbol || s.symbol || '',
-    side: t.side || 'N/A',
-    entry: t.entry_price != null ? Number(t.entry_price) : 0,
-    exit: t.exit_price != null ? Number(t.exit_price) : 0,
-    stake: t.stake != null ? Number(t.stake) : 0,
-    pnl: t.pnl != null ? Number(t.pnl) : 0,
-    resultado: t.win === true ? 'WIN' : t.win === false ? 'LOSS' : '--',
-    timestamp: t.entry_time || t.timestamp || '',
-    win: t.win,
-  }));
-
-  const closed = processed.filter((t) => t.win !== null && t.win !== undefined);
-  const wins = closed.filter((t) => t.win === true).length;
-  const losses = closed.filter((t) => t.win === false).length;
-  const total = wins + losses;
-  const totalPnL = closed.reduce((acc: number, t: any) => acc + (t.pnl || 0), 0);
-
-  return {
-    status: {
-      bot_running: s.running,
-      current_symbol: s.symbol,
-      balance: s.balance,
-      daily_pnl: s.daily_pnl,
-      session_start_balance: s.session_start_balance,
-      multiplier: s.multiplier,
-      last_signal: {
-        side: sig?.side || 'N/A',
-        price: sig?.entry_price != null ? Number(sig.entry_price) : 0,
-        hma: s.last_hma != null ? Number(s.last_hma) : 0,
-        timestamp: sig?.entry_time || s?.trades?.[0]?.entry_time || '-',
-      },
-    },
-    config: cfg || {},
-    metrics: {
-      totalTrades: total,
-      wins,
-      losses,
-      winRate: total > 0 ? (wins / total) * 100 : 0,
-      totalPnL,
-      winLossRatio: losses > 0 ? wins / losses : total > 0 ? wins : 0,
-    },
-    trades: processed,
-    loadError: null,
-  };
-}
-
 export default async function DashboardPage() {
-  let data: any = null;
-  let loadError: string | null = null;
-  try {
-    data = await getData();
-  } catch (e: any) {
-    loadError = `No se puede conectar con Render: ${e.message}`;
-    data = null;
+  const [data, setData] = useState<any>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  async function refresh() {
+    try {
+      const [s, sig, cfg] = await Promise.all([
+        fetchApi('/status'),
+        fetchApi('/signals'),
+        fetchApi('/config'),
+      ]);
+      const rawTrades = Array.isArray(s.trades) ? s.trades : [];
+      const processed = rawTrades.map((t: any) => ({
+        id: t.contract_id || t.timestamp || '',
+        trade_id: t.contract_id || t.id || '',
+        symbol: t.symbol || s.symbol || '',
+        side: t.side || 'N/A',
+        entry: t.entry_price != null ? Number(t.entry_price) : 0,
+        exit: t.exit_price != null ? Number(t.exit_price) : 0,
+        stake: t.stake != null ? Number(t.stake) : 0,
+        pnl: t.pnl != null ? Number(t.pnl) : 0,
+        resultado: t.win === true ? 'WIN' : t.win === false ? 'LOSS' : '--',
+        timestamp: t.entry_time || t.timestamp || '',
+        win: t.win,
+      }));
+
+      const closed = processed.filter((t) => t.win !== null && t.win !== undefined);
+      const wins = closed.filter((t) => t.win === true).length;
+      const losses = closed.filter((t) => t.win === false).length;
+      const total = wins + losses;
+      const totalPnL = closed.reduce((acc: number, t: any) => acc + (t.pnl || 0), 0);
+
+      setData({
+        status: {
+          bot_running: s.running,
+          current_symbol: s.symbol,
+          balance: s.balance,
+          daily_pnl: s.daily_pnl,
+          session_start_balance: s.session_start_balance,
+          multiplier: s.multiplier,
+          last_signal: {
+            side: sig?.side || 'N/A',
+            price: sig?.entry_price != null ? Number(sig.entry_price) : 0,
+            hma: s.last_hma != null ? Number(s.last_hma) : 0,
+            timestamp: sig?.entry_time || s?.trades?.[0]?.entry_time || '-',
+          },
+        },
+        config: cfg || {},
+        metrics: {
+          totalTrades: total,
+          wins,
+          losses,
+          winRate: total > 0 ? (wins / total) * 100 : 0,
+          totalPnL,
+          winLossRatio: losses > 0 ? wins / losses : total > 0 ? wins : 0,
+        },
+        trades: processed,
+        loadError: null,
+      });
+    } catch (e: any) {
+      setLoadError(`No se puede conectar con Render: ${e.message}`);
+    }
   }
+
+  useEffect(() => {
+    refresh();
+    const t = setInterval(refresh, 5000);
+    return () => clearInterval(t);
+  }, []);
 
   const status = data?.status;
   const metrics = data?.metrics;
+  const config = data?.config;
   const trades = data?.trades ?? [];
 
   return (
@@ -107,26 +112,20 @@ export default async function DashboardPage() {
         </div>
         <div className="flex items-center gap-3">
           <div className="flex gap-1 sm:gap-2">
-            <form action="/api/start-stop" method="POST" className="flex gap-1">
-              <button
-                type="submit"
-                name="action"
-                value="start"
-                disabled={status?.bot_running}
-                className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-green-600 text-white hover:bg-green-500'}`}
-              >
-                {status?.bot_running ? 'ACTIVO' : 'Iniciar'}
-              </button>
-              <button
-                type="submit"
-                name="action"
-                value="stop"
-                disabled={!status?.bot_running}
-                className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${!status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-red-600 text-white hover:bg-red-500'}`}
-              >
-                {!status?.bot_running ? 'DETENIDO' : 'Detener'}
-              </button>
-            </form>
+            <button
+              onClick={() => fetch(`${RENDER_API}/start`, { method: 'POST' }).then(() => refresh())}
+              disabled={status?.bot_running}
+              className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-green-600 text-white hover:bg-green-500'}`}
+            >
+              {status?.bot_running ? 'ACTIVO' : 'Iniciar'}
+            </button>
+            <button
+              onClick={() => fetch(`${RENDER_API}/stop`, { method: 'POST' }).then(() => refresh())}
+              disabled={!status?.bot_running}
+              className={`px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm ${!status?.bot_running ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-red-600 text-white hover:bg-red-500'}`}
+            >
+              {!status?.bot_running ? 'DETENIDO' : 'Detener'}
+            </button>
           </div>
         </div>
       </header>
@@ -165,10 +164,8 @@ export default async function DashboardPage() {
                 </div>
               </div>
               <div className="bg-gray-700/50 rounded p-3">
-                <div className="text-[10px] text-gray-400">Martingale</div>
-                <div className="font-bold text-yellow-400">
-                  Paso {safeNum(status?.martingale_step)}
-                </div>
+                <div className="text-[10px] text-gray-400">Multiplicador</div>
+                <div className="font-bold text-yellow-400">{safeNum(status?.multiplier)}</div>
               </div>
             </div>
           </section>
