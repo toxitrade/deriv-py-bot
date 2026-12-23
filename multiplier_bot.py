@@ -86,7 +86,7 @@ CONFIG = {
     "hma_period": env_int("DERIV_HMA_PERIOD", 20),
     "flow_period": env_int("DERIV_FLOW_PERIOD", 14),
     "flow_smooth": env_int("DERIV_FLOW_SMOOTH", 3),
-    "flow_threshold": env_float("DERIV_FLOW_THRESHOLD", 0.3),
+    "flow_threshold": env_float("DERIV_FLOW_THRESHOLD", 0.7),
     "tp_pct": env_float("DERIV_TP_PCT", 0.001),   # +0.1% → TP 100% del stake
     "sl_pct": env_float("DERIV_SL_PCT", 0.001),   # -0.1% → SL 50% del stake
     "account_id": env_str("DERIV_ACCOUNT_ID", ""),   # ID de cuenta Options Trading (para OTP)
@@ -322,7 +322,7 @@ class MultiplierBot:
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 60,
+            "granularity": 3600,
             "subscribe": 1,
         }
         await self._send(self.public_ws, req)

@@ -26,9 +26,10 @@ const statCard = (title: string, value: string | number, color: string) => (
 );
 
 async function getData() {
-  const [s, sig] = await Promise.all([
+  const [s, sig, cfg] = await Promise.all([
     fetchApi('/status'),
     fetchApi('/signals'),
+    fetchApi('/config'),
   ]);
 
   const rawTrades = Array.isArray(s.trades) ? s.trades : [];
@@ -59,7 +60,7 @@ async function getData() {
       balance: s.balance,
       daily_pnl: s.daily_pnl,
       session_start_balance: s.session_start_balance,
-      martingale_step: s.martingale_step,
+      multiplier: s.multiplier,
       last_signal: {
         side: sig?.side || 'N/A',
         price: sig?.entry_price != null ? Number(sig.entry_price) : 0,
@@ -67,6 +68,7 @@ async function getData() {
         timestamp: sig?.entry_time || s?.trades?.[0]?.entry_time || '-',
       },
     },
+    config: cfg || {},
     metrics: {
       totalTrades: total,
       wins,
@@ -237,22 +239,34 @@ export default async function DashboardPage() {
 
           <section className="bg-gray-800 border border-gray-700 rounded-xl p-3">
             <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Configuración</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">Símbolo</label>
-                <input type="text" defaultValue={status?.current_symbol || '1HZ50V'} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="text" defaultValue={config?.symbol || status?.current_symbol || 'frxXAUUSD'} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">Stake (USD)</label>
-                <input type="number" step="0.01" defaultValue={0.5} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="number" step="0.01" defaultValue={config?.stake ?? 10} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
-                <label className="block text-[10px] text-gray-400 mb-1">HMA Period</label>
-                <input type="number" defaultValue={150} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <label className="block text-[10px] text-gray-400 mb-1">Multiplicador</label>
+                <input type="number" defaultValue={config?.multiplier ?? 100} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
-                <label className="block text-[10px] text-gray-400 mb-1">Duración (min)</label>
-                <input type="number" defaultValue={1} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <label className="block text-[10px] text-gray-400 mb-1">Modo</label>
+                <input type="text" defaultValue={config?.mode || 'multiplier'} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-[10px] text-gray-400 mb-1">TP %</label>
+                <input type="number" step="0.001" defaultValue={config?.tp_pct ?? 0.001} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-[10px] text-gray-400 mb-1">SL %</label>
+                <input type="number" step="0.001" defaultValue={config?.sl_pct ?? 0.001} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-[10px] text-gray-400 mb-1">Flow umbral</label>
+                <input type="number" step="0.1" defaultValue={config?.flow_threshold ?? 0.7} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
             </div>
           </section>
@@ -267,7 +281,7 @@ export default async function DashboardPage() {
                 <thead>
                   <tr className="text-gray-400 border-b border-gray-700">
                     <th className="text-left p-1.5">Hora</th>
-                    <th className="text-left p-1.5">ID Contrato</th>
+                    <th className="text-left p-1.5">Símbolo</th>
                     <th className="text-left p-1.5">Tipo</th>
                     <th className="text-right p-1.5">Entrada</th>
                     <th className="text-right p-1.5">Salida</th>
@@ -283,7 +297,7 @@ export default async function DashboardPage() {
                     trades.map((t: any) => (
                       <tr key={t.id || t.timestamp} className="border-b border-gray-700/50">
                         <td className="p-1.5 text-gray-300">{t.timestamp || '-'}</td>
-                        <td className="p-1.5 text-gray-300">{t.contract_id || 'N/A'}</td>
+                        <td className="p-1.5 text-gray-300">{t.symbol || status?.current_symbol || '-'}</td>
                         <td className="p-1.5 text-gray-300 capitalize">{t.side || 'N/A'}</td>
                         <td className="text-right p-1.5 text-gray-300">{safeNum(t.entry).toFixed(2)}</td>
                         <td className="text-right p-1.5 text-gray-300">{safeNum(t.exit).toFixed(2)}</td>

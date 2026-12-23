@@ -9,7 +9,7 @@ export async function GET() {
       hma_period: 20,
       flow_period: 14,
       flow_smooth: 3,
-      flow_threshold: 0.3,
+      flow_threshold: 0.7,
       mode: 'multiplier',
       multiplier: 100,
       tp_pct: 0.001,
