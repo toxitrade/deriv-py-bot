@@ -13,7 +13,7 @@ export async function GET() {
       mode: 'multiplier',
       multiplier: 100,
       tp_pct: 0.001,
-      sl_pct: 0.001,
+      sl_pct: 0.0015,
     };
     return NextResponse.json(config);
   } catch (error: any) {

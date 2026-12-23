@@ -83,7 +83,7 @@ def _build_config() -> dict:
         common.update({
             "multiplier": int(_get_env("DERIV_MULTIPLIER", "100")),
             "tp_pct": float(_get_env("DERIV_TP_PCT", "0.001")),
-            "sl_pct": float(_get_env("DERIV_SL_PCT", "0.001")),
+            "sl_pct": float(_get_env("DERIV_SL_PCT", "0.0015")),
         })
     else:
         common.update({
