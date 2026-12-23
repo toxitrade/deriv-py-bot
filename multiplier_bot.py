@@ -288,7 +288,7 @@ class MultiplierBot:
         self.tp_pct = float(cfg["tp_pct"])
         self.sl_pct = float(cfg["sl_pct"])
         self.last_trade_time = 0.0
-        self.cooldown_candles = 0
+        self.cooldown_seconds = 3600  # 1 vela de 1h entre trades mínimo
 
         self.prices: Deque[float] = deque(maxlen=TICK_BUFFER)
         self.public_ws = None
@@ -483,6 +483,10 @@ class MultiplierBot:
         # ORIG: d==1 & f>thr -> CALL (seguir tendencia)
         # FLIP: d==1 & f>thr -> PUT (contrarian), d==-1 & f<-thr -> CALL
         thr = self.flow_threshold
+        now_ts = time.time()
+        # Cooldown: no abrir trade si el último fue hace menos de cooldown_seconds
+        if self.last_trade_time and now_ts - self.last_trade_time < self.cooldown_seconds:
+            return
         if d == 1 and f > thr:
             self._signal(now, price, "SELL (PUT)", "FLIP: HMA alcista + flow arriba -> PUT", "PUT", price)
         elif d == -1 and f < -thr:
@@ -506,6 +510,7 @@ class MultiplierBot:
             state.open_entry_time = time.time()
             state.stake = self.stake
             state.multiplier = self.multiplier
+            self.last_trade_time = time.time()
             state.trades.append(TradeRecord(
                 entry_time=now, exit_time=None, side="CALL",
                 entry_price=price, exit_price=None, stake=self.stake,
@@ -519,6 +524,7 @@ class MultiplierBot:
             state.open_entry_time = time.time()
             state.stake = self.stake
             state.multiplier = self.multiplier
+            self.last_trade_time = time.time()
             state.trades.append(TradeRecord(
                 entry_time=now, exit_time=None, side="PUT",
                 entry_price=price, exit_price=None, stake=self.stake,
@@ -568,23 +574,23 @@ class MultiplierBot:
             self._log("error", f"[SELL EXCEPTION] id={contract_id}: {e}")
 
     async def _load_initial_history(self) -> None:
-        """Carga las últimas WARMUP_TICKS velas cerradas para calentar el indicador al arranque."""
+        """Carga las últimas WARMUP_TICKS velas cerradas para calentar el indicador al arranque.
+        Solo llena el buffer de precios; no dispara lógica de trading ni abre posiciones."""
         req = {
             "ticks_history": self.symbol,
             "adjust_start_time": 1,
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 60,
+            "granularity": 3600,
             "count": WARMUP_TICKS,
         }
         try:
             resp = await self._send(self.public_ws, req)
             candles = resp.get("candles", [])
             for c in candles:
-                # El nuevo endpoint devuelve velas sin campo is_final; procesamos todas
-                self.on_tick(float(c.get("close")))
-            self._log("info", f"Historial inicial cargado: {len(candles)} velas")
+                self.prices.append(float(c.get("close")))
+            self._log("info", f"Historial inicial cargado: {len(candles)} velas (buffer, sin trades)")
         except Exception as e:
             self._log("warning", f"No se pudo cargar historial inicial: {e}")
 
