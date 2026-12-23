@@ -79,14 +79,14 @@ def env_bool(name: str, default: bool) -> bool:
 
 
 CONFIG = {
-    "symbol": env_str("DERIV_SYMBOL", "1HZ50V"),
+    "symbol": env_str("DERIV_SYMBOL", "1HZ25V"),
     "stake": env_float("DERIV_STAKE", 10.0),
     "multiplier": env_int("DERIV_MULTIPLIER", 100),
     "demo": env_bool("DERIV_DEMO", True),
     "hma_period": env_int("DERIV_HMA_PERIOD", 20),
     "flow_period": env_int("DERIV_FLOW_PERIOD", 14),
     "flow_smooth": env_int("DERIV_FLOW_SMOOTH", 3),
-    "flow_threshold": env_float("DERIV_FLOW_THRESHOLD", 0.0),
+    "flow_threshold": env_float("DERIV_FLOW_THRESHOLD", 0.3),
     "tp_pct": env_float("DERIV_TP_PCT", 0.001),   # +0.1% → TP 100% del stake
     "sl_pct": env_float("DERIV_SL_PCT", 0.001),   # -0.1% → SL 50% del stake
     "account_id": env_str("DERIV_ACCOUNT_ID", ""),   # ID de cuenta Options Trading (para OTP)
@@ -96,9 +96,9 @@ CONFIG = {
     "token": env_str("DERIV_TOKEN", "").strip(),
 }
 
+APP_ID = env_str("DERIV_APP_ID", "")
 PUBLIC_WS = f"wss://ws.binaryws.com/websockets/v3?app_id={APP_ID or '1089'}"  # Datos públicos (ticks/velas), sin auth
 OTP_BASE = "https://api.derivws.com"                              # REST para OTP de trading
-APP_ID = env_str("DERIV_APP_ID", "")                          # Requerido para PAT
 TICK_BUFFER = 500
 RECONNECT_BASE_DELAY = 5
 WARMUP_TICKS = 40
@@ -284,9 +284,11 @@ class MultiplierBot:
         self.hma_period = int(cfg["hma_period"])
         self.flow_period = int(cfg["flow_period"])
         self.flow_smooth = int(cfg["flow_smooth"])
-        self.flow_threshold = float(cfg["flow_threshold"])
+        self.flow_threshold = float(cfg["flow_threshold"]) or 0.3
         self.tp_pct = float(cfg["tp_pct"])
         self.sl_pct = float(cfg["sl_pct"])
+        self.last_trade_time = 0.0
+        self.cooldown_candles = 0
 
         self.prices: Deque[float] = deque(maxlen=TICK_BUFFER)
         self.public_ws = None
@@ -477,10 +479,14 @@ class MultiplierBot:
             return
 
         # ---- Sin posición: buscar entrada ----
+        # FLIP mode (invertir señal) — backtest mostró +26.87 USD en 1HZ25V
+        # ORIG: d==1 & f>thr -> CALL (seguir tendencia)
+        # FLIP: d==1 & f>thr -> PUT (contrarian), d==-1 & f<-thr -> CALL
+        thr = self.flow_threshold
         if d == 1 and f > thr:
-            self._signal(now, price, "BUY (CALL)", "HMA alcista + flow cruza arriba", "CALL", price)
+            self._signal(now, price, "SELL (PUT)", "FLIP: HMA alcista + flow arriba -> PUT", "PUT", price)
         elif d == -1 and f < -thr:
-            self._signal(now, price, "SELL (PUT)", "HMA bajista + flow cruza abajo", "PUT", price)
+            self._signal(now, price, "BUY (CALL)", "FLIP: HMA bajista + flow abajo -> CALL", "CALL", price)
 
     def _signal(self, now: str, price: float, action: str, reason: str,
                 contract_type: str, barrier: float) -> None:
