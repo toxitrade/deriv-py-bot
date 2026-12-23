@@ -4,13 +4,16 @@ let CONFIG_STORE: any = null;
 export async function GET() {
   try {
     const config = CONFIG_STORE || {
-      symbol: '1HZ50V',
-      stake: 0.5,
-      hma_period: 150,
-      martingale_multiplier: 2.4,
-      max_martingale_steps: 8,
-      duration: 1,
-      duration_unit: 'm',
+      symbol: 'frxXAUUSD',
+      stake: 10.0,
+      hma_period: 20,
+      flow_period: 14,
+      flow_smooth: 3,
+      flow_threshold: 0.3,
+      mode: 'multiplier',
+      multiplier: 100,
+      tp_pct: 0.001,
+      sl_pct: 0.001,
     };
     return NextResponse.json(config);
   } catch (error: any) {

@@ -79,7 +79,7 @@ def env_bool(name: str, default: bool) -> bool:
 
 
 CONFIG = {
-    "symbol": env_str("DERIV_SYMBOL", "1HZ25V"),
+    "symbol": env_str("DERIV_SYMBOL", "frxXAUUSD"),
     "stake": env_float("DERIV_STAKE", 10.0),
     "multiplier": env_int("DERIV_MULTIPLIER", 100),
     "demo": env_bool("DERIV_DEMO", True),
