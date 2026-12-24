@@ -13,11 +13,11 @@ services:
       - key: DERIV_DEMO
         value: true
       - key: DERIV_HMA_PERIOD
-        value: 20
+        value: 10
       - key: DERIV_FLOW_PERIOD
-        value: 14
+        value: 10
       - key: DERIV_FLOW_SMOOTH
-        value: 3
+        value: 5
       - key: DERIV_FLOW_THRESHOLD
         value: 0.2
       - key: DERIV_DURATION
@@ -29,15 +29,15 @@ services:
       - key: DERIV_MAX_MARTINGALE_STEPS
         value: 8
       - key: DERIV_MULTIPLIER
-        value: 100
+        value: 500
       - key: DERIV_TP_PCT
-        value: 0.001
+        value: 0.008
       - key: DERIV_SL_PCT
         value: 0.001
       - key: DERIV_LOG_LEVEL
         value: INFO
       - key: DERIV_BOT_MODE
-        value: binary
+        value: multiplier
       # Secretos - configúralos en el dashboard de Render (no se suben a git):
       - key: DERIV_TOKEN
         sync: false
