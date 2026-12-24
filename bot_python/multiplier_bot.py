@@ -293,6 +293,8 @@ class MultiplierBot:
         self.public_ws = None
         self.trading_ws = None
         self.trading_ws_url = None
+        self.last_trade_time = 0.0
+        self.cooldown_seconds = 3600  # 1 vela de 1h entre trades mínimo
 
     # ------------------------------------------------------------------
     # Logging helper
@@ -321,11 +323,11 @@ class MultiplierBot:
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 60,
+            "granularity": 3600,
             "subscribe": 1,
         }
         await self._send(self.public_ws, req)
-        self._log("info", f"Suscrito a velas de 1 min de {self.symbol} (público)")
+        self._log("info", f"Suscrito a velas de 1 hora de {self.symbol} (público)")
 
     async def connect_trading(self) -> None:
         if not self.token:
@@ -461,8 +463,9 @@ class MultiplierBot:
 
         thr = self.flow_threshold
         now = now_str()
+        now_ts = time.time()
 
-        # ---- Si hay posición abierta, revisar salida solo por señal (cambio HMA/Flow) ----
+        # ---- Si hay posición abierta, revisar salida (cambio HMA/Flow) ----
         if state.position is not None:
             if state.position == "long":
                 price_move = (price - state.open_entry_price) / state.open_entry_price
@@ -502,12 +505,20 @@ class MultiplierBot:
             self._close_position()
             return
 
-        # ---- Sin posición: buscar entrada (más selectiva) ----
+        # ---- Sin posición: buscar entrada (1 trade a la vez) ----
+        # Bloqueo explícito: nunca abre si ya hay posición o contrato abierto.
+        if state.position is not None or state.open_contract_id is not None:
+            return
+
+        # Cooldown mínimo entre trades (1 vela de 1h)
+        if self.last_trade_time and now_ts - self.last_trade_time < self.cooldown_seconds:
+            return
+
         # Confirmación precio vs HMA
         hma_current = hma_series[-1]
         price_above_hma = price > hma_current
         price_below_hma = price < hma_current
-        
+
         if d == 1 and f > thr and price_above_hma:
             self._signal(now, price, "BUY (CALL)", "HMA alcista + flow fuerte + precio > HMA", "CALL", price)
         elif d == -1 and f < -thr and price_below_hma:
@@ -600,16 +611,15 @@ class MultiplierBot:
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 60,
+            "granularity": 3600,
             "count": WARMUP_TICKS,
         }
         try:
             resp = await self._send(self.public_ws, req)
             candles = resp.get("candles", [])
             for c in candles:
-                # El nuevo endpoint devuelve velas sin campo is_final; procesamos todas
-                self.on_tick(float(c.get("close")))
-            self._log("info", f"Historial inicial cargado: {len(candles)} velas")
+                self.prices.append(float(c.get("close")))
+            self._log("info", f"Historial inicial cargado: {len(candles)} velas 1h (buffer, sin trades)")
         except Exception as e:
             self._log("warning", f"No se pudo cargar historial inicial: {e}")
 
