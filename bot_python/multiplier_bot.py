@@ -293,8 +293,16 @@ class MultiplierBot:
         self.public_ws = None
         self.trading_ws = None
         self.trading_ws_url = None
+        # Cooldown y granularidad dependen del símbolo:
+        # frxXAUUSD → velas 1h → cooldown 3600s
+        # 1HZxx / R_xx (índices sintéticos) → velas 1min → cooldown 60s
+        if self.symbol.lower().startswith("frx"):
+            self.cooldown_seconds = 3600
+            self.granularity = 3600
+        else:
+            self.cooldown_seconds = 60
+            self.granularity = 60
         self.last_trade_time = 0.0
-        self.cooldown_seconds = 3600  # 1 vela de 1h entre trades mínimo
 
     # ------------------------------------------------------------------
     # Logging helper
@@ -323,11 +331,11 @@ class MultiplierBot:
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 3600,
+            "granularity": self.granularity,
             "subscribe": 1,
         }
         await self._send(self.public_ws, req)
-        self._log("info", f"Suscrito a velas de 1 hora de {self.symbol} (público)")
+        self._log("info", f"Suscrito a velas de {self.granularity//60}min de {self.symbol} (público)")
 
     async def connect_trading(self) -> None:
         if not self.token:
@@ -611,7 +619,7 @@ class MultiplierBot:
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 3600,
+            "granularity": self.granularity,
             "count": WARMUP_TICKS,
         }
         try:
@@ -619,7 +627,7 @@ class MultiplierBot:
             candles = resp.get("candles", [])
             for c in candles:
                 self.prices.append(float(c.get("close")))
-            self._log("info", f"Historial inicial cargado: {len(candles)} velas 1h (buffer, sin trades)")
+            self._log("info", f"Historial inicial cargado: {len(candles)} velas {self.granularity//60}min (buffer, sin trades)")
         except Exception as e:
             self._log("warning", f"No se pudo cargar historial inicial: {e}")
 
