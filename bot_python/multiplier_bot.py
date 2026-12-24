@@ -473,26 +473,47 @@ class MultiplierBot:
         now = now_str()
         now_ts = time.time()
 
-        # ---- Si hay posición abierta, revisar salida (cambio HMA/Flow) ----
+        # ---- Si hay posición abierta, revisar salida (TP / SL / señal) ----
         if state.position is not None:
             if state.position == "long":
                 price_move = (price - state.open_entry_price) / state.open_entry_price
-                signal_exit = (d == -1 or f < 0.0)  # HMA bajista o Flow negativo
+                signal_exit = (d == -1 or f < 0.0)
+                tp_hit = price_move >= self.tp_pct
+                sl_hit = price_move <= -self.sl_pct
             else:  # short
                 price_move = (state.open_entry_price - price) / state.open_entry_price
-                signal_exit = (d == 1 or f > 0.0)   # HMA alcista o Flow positivo
+                signal_exit = (d == 1 or f > 0.0)
+                tp_hit = price_move >= self.tp_pct
+                sl_hit = price_move <= -self.sl_pct
 
-            if not signal_exit:
-                return  # aún no sale, esperar señal de cambio
+            if tp_hit:
+                exit_reason = "TP"
+            elif sl_hit:
+                exit_reason = "SL"
+            elif signal_exit:
+                exit_reason = f"señal (flow={f:.2f} hma_dir={d})"
+            else:
+                return  # aún no sale
 
-            exit_reason = f"señal (flow={f:.2f} hma_dir={d})"
             side_txt = "LONG" if state.position == "long" else "SHORT"
             self._log("info",
                       f"[{now}] EXIT {side_txt} @ {price:.4f} | {exit_reason}")
 
-            # Cálculo de PnL para multiplier: stake * multiplier * movimiento %
-            win = price > state.open_entry_price if state.position == "long" else price < state.open_entry_price
-            pnl = self.stake * self.multiplier * price_move
+            # Cálculo de PnL para multiplier
+            pnl = 0.0
+            win = False
+            if exit_reason == "TP":
+                win = True
+                pnl = self.stake * self.multiplier * self.tp_pct
+            elif exit_reason == "SL":
+                win = False
+                pnl = -self.stake * self.multiplier * self.sl_pct
+            elif state.position == "long":
+                win = price > state.open_entry_price
+                pnl = self.stake * self.multiplier * price_move
+            else:
+                win = price < state.open_entry_price
+                pnl = self.stake * self.multiplier * price_move
 
             if state.trades:
                 t = state.trades[-1]
