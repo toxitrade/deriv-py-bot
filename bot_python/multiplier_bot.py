@@ -14,7 +14,7 @@ Variables de entorno:
   DERIV_TOKEN        Token de API de Deriv (demo). Sin él va en PAPER.
   DERIV_SYMBOL       Símbolo (default: 1HZ50V)
   DERIV_STAKE        Stake por contrato (default: 10.0)
-  DERIV_MULTIPLIER   Multiplicador de apalancamiento (default: 100)
+  DERIV_MULTIPLIER   Multiplicador de apalancamiento (default: 500)
   DERIV_DEMO         true|false (default: true)
   DERIV_HMA_PERIOD   HMA period (default: 20)
   DERIV_FLOW_PERIOD  Flow period (default: 14)

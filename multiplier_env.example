@@ -11,7 +11,7 @@ DERIV_SYMBOL=1HZ50V
 DERIV_STAKE=10.0
 
 # Multiplicador de apalancamiento (x40, x100, x400, etc.)
-DERIV_MULTIPLIER=100
+DERIV_MULTIPLIER=500
 
 # Modo demo (true = demo/paper, false = real)
 DERIV_DEMO=true

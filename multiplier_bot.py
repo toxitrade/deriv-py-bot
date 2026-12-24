@@ -14,7 +14,7 @@ Variables de entorno:
   DERIV_TOKEN        Token de API de Deriv (demo). Sin él va en PAPER.
   DERIV_SYMBOL       Símbolo (default: 1HZ50V)
   DERIV_STAKE        Stake por contrato (default: 10.0)
-  DERIV_MULTIPLIER   Multiplicador de apalancamiento (default: 100)
+  DERIV_MULTIPLIER   Multiplicador de apalancamiento (default: 500)
   DERIV_DEMO         true|false (default: true)
   DERIV_HMA_PERIOD   HMA period (default: 20)
   DERIV_FLOW_PERIOD  Flow period (default: 14)
@@ -81,13 +81,13 @@ def env_bool(name: str, default: bool) -> bool:
 CONFIG = {
     "symbol": env_str("DERIV_SYMBOL", "frxXAUUSD"),
     "stake": env_float("DERIV_STAKE", 10.0),
-    "multiplier": env_int("DERIV_MULTIPLIER", 100),
+    "multiplier": env_int("DERIV_MULTIPLIER", 500),
     "demo": env_bool("DERIV_DEMO", True),
-    "hma_period": env_int("DERIV_HMA_PERIOD", 20),
-    "flow_period": env_int("DERIV_FLOW_PERIOD", 14),
-    "flow_smooth": env_int("DERIV_FLOW_SMOOTH", 3),
-    "flow_threshold": env_float("DERIV_FLOW_THRESHOLD", 0.7),
-    "tp_pct": env_float("DERIV_TP_PCT", 0.001),   # +0.1% → TP 100% del stake
+    "hma_period": env_int("DERIV_HMA_PERIOD", 10),
+    "flow_period": env_int("DERIV_FLOW_PERIOD", 10),
+    "flow_smooth": env_int("DERIV_FLOW_SMOOTH", 5),
+    "flow_threshold": env_float("DERIV_FLOW_THRESHOLD", 0.2),
+    "tp_pct": env_float("DERIV_TP_PCT", 0.008),   # +0.8% → TP 80% del stake
     "sl_pct": env_float("DERIV_SL_PCT", 0.001),   # -0.1% → SL 50% del stake
     "account_id": env_str("DERIV_ACCOUNT_ID", ""),   # ID de cuenta Options Trading (para OTP)
     "app_id": env_str("DERIV_APP_ID", ""),       # App ID (requerido para PAT)

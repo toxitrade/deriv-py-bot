@@ -5,15 +5,15 @@ export async function GET() {
   try {
     const config = CONFIG_STORE || {
       symbol: 'frxXAUUSD',
-      stake: 10.0,
-      hma_period: 20,
-      flow_period: 14,
-      flow_smooth: 3,
-      flow_threshold: 0.7,
+      stake: 0.50,
+      hma_period: 10,
+      flow_period: 10,
+      flow_smooth: 5,
+      flow_threshold: 0.2,
       mode: 'multiplier',
-      multiplier: 100,
-      tp_pct: 0.001,
-      sl_pct: 0.0015,
+      multiplier: 500,
+      tp_pct: 0.008,
+      sl_pct: 0.001,
     };
     return NextResponse.json(config);
   } catch (error: any) {
