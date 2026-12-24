@@ -1216,6 +1216,7 @@ class HMAFlowBot:
             ))
         except Exception as e:
             self._log("error", f"[TRADE EXCEPTION] {e}")
+            state.last_trade_error_time = time.time()
             state.position = None
 
     async def _close_contract(self, contract_id: int) -> None:
