@@ -1155,6 +1155,9 @@ class HMAFlowBot:
         self._log("info", f"[{now}] {action} @ {price:.4f} | stake={stake:.2f} | {reason}")
 
         if contract_type and self.token and self.trading_ws:
+            # Activar cooldown inmediato para evitar reintentos en velas subsiguientes
+            # mientras la compra está en vuelo. Se limpia si la compra tiene éxito.
+            state.last_trade_error_time = time.time()
             # Lanzar compra; el estado se actualiza tras confirmacion de Deriv
             asyncio.create_task(self._place_trade_and_set_state(action, contract_type, stake, price, now))
         elif contract_type and not self.token:
