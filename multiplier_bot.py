@@ -370,17 +370,21 @@ class MultiplierBot:
         contract_type: 'CALL' o 'PUT'
         barrier: precio de entrada (precio actual del símbolo)
         """
+        ct = "MULTUP" if contract_type.upper() in ("CALL", "MULTUP") else "MULTDOWN"
         req = {
             "buy": "1",
             "price": self.stake,
             "parameters": {
                 "amount": self.stake,
                 "basis": "stake",
-                "contract_type": contract_type,
+                "contract_type": ct,
                 "currency": "USD",
                 "symbol": self.symbol,
-                "barrier": barrier,
                 "multiplier": self.multiplier,
+                "limit_order": {
+                    "take_profit": round(self.stake * self.multiplier * self.tp_pct, 2),
+                    "stop_loss": round(self.stake * self.multiplier * self.sl_pct, 2),
+                },
             },
         }
         resp = await self._send(self.trading_ws, req)
