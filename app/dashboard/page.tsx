@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useState } from 'react';
 import { MultiplierDashboardPage } from './page-multiplier';
 import { BinaryDashboardPage } from './page-binary';

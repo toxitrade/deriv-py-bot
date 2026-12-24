@@ -1,5 +1,5 @@
+"use client";
 import { useEffect, useState } from 'react';
-import { revalidateTag } from 'next/cache';
 import { DebugLog } from '@/components/bot/debug-log';
 
 const RENDER_API = 'https://deriv-py-bot.onrender.com';
