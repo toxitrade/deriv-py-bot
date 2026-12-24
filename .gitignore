@@ -45,3 +45,6 @@ __pycache__/
 .vscode/
 *.DS_Store
 vercel-mda
+
+# Hermes plans (local only)
+.hermes/
