@@ -277,6 +277,7 @@ class BotState:
     trades_today: int = 0
     martingale_step: int = 0  # paso actual de martingala (0 = apuesta base)
     last_trade_exit_time: float = 0  # timestamp último cierre para cooldown
+    last_trade_error_time: float = 0  # timestamp último error de compra para cooldown
     open_stake: float = 0.0  # stake real de la operación abierta
     trades: List[TradeRecord] = field(default_factory=list)
     ticks_received: int = 0
@@ -898,6 +899,7 @@ class HMAFlowBot:
 
         if not valid:
             self._log("error", f"Contrato {contract_type} no disponible")
+            state.last_trade_error_time = time.time()
             return {"error": "Contract not available"}
 
         # Usar stake validado
@@ -1137,6 +1139,12 @@ class HMAFlowBot:
         if not await self.can_open_trade():
             return
 
+        # COOLDOWN: si la última compra falló (error de Deriv), esperar antes de reintentar
+        if state.last_trade_error_time > 0 and time.time() - state.last_trade_error_time < self.cooldown_seconds:
+            restante = self.cooldown_seconds - (time.time() - state.last_trade_error_time)
+            self._log("debug", f"[COOLDOWN ERROR] {restante:.0f}s restantes tras error de compra")
+            return
+
         if d == 1 and flow_strong_up and price_above_hma and not hma_flat and not price_too_close_hma:
             self._signal(now, price, "SELL (PUT)", "HMA↑ Flow↑ Precio>HMA Dist>0.02%", "PUT", stake_efectivo)
         elif d == -1 and flow_strong_down and price_below_hma and not hma_flat and not price_too_close_hma:
@@ -1167,6 +1175,7 @@ class HMAFlowBot:
             resp = await self.buy_contract(contract_type, stake_calculado)
             if "error" in resp:
                 self._log("error", f"[TRADE ERROR] {resp['error']}")
+                state.last_trade_error_time = time.time()
                 return
             buy = resp.get("buy", {})
             contract_id = buy.get("contract_id")
