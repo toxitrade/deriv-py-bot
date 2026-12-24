@@ -371,7 +371,7 @@ class MultiplierBot:
         barrier: precio de entrada (precio actual del símbolo)
         """
         req = {
-            "buy": 1,
+            "buy": "1",
             "price": self.stake,
             "parameters": {
                 "amount": self.stake,

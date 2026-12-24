@@ -2,7 +2,7 @@
   "DERIV_BOT_MODE": "multiplier",
   "DERIV_TOKEN": "",
   "DERIV_SYMBOL": "frxXAUUSD",
-  "DERIV_STAKE": 0.50,
+  "DERIV_STAKE": 10.0,
   "DERIV_DEMO": true,
   "DERIV_HMA_PERIOD": 10,
   "DERIV_FLOW_PERIOD": 10,

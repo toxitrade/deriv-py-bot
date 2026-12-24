@@ -1,0 +1,316 @@
+//@version=6
+indicator("SGT MACD Pro", shorttitle="SGT 
+MACD Pro", overlay=false, 
+max_labels_count=500, max_lines_count=500)
+// --------------------------------------------------------------------- 
+// SGT MACD Pro Classic MACD with clear 
+// BUY/SELL crossover labels, entry / SL / 
+// TP trade plan for the latest signal, 
+// alerts and a solid info panel. Signals 
+// print on confirmed bars only, so they do 
+// not repaint. 
+// ---------------------------------------------------------------------
+fastLen = input.int(12, "Fast length", 
+minval=1, group="MACD") slowLen = 
+input.int(26, "Slow length", minval=1, 
+group="MACD") signalLen = input.int(9, 
+"Signal length", minval=1, group="MACD") 
+showArrows = input.bool(true, "Show 
+crossover arrows", group="Signals") 
+showLabels = input.bool(true, "Show BUY / 
+SELL labels on price chart", 
+group="Signals") showLevels = 
+input.bool(true, "Show Entry / SL / TP 
+lines on price chart", group="Signals") 
+atrPeriod = input.int(10, "ATR period (for 
+SL)", minval=1, group="Signals") slAtrMult 
+= input.float(1.5, "SL ATR multiplier", 
+minval=0.1, step=0.1, group="Signals") 
+tp1Mult = input.float(1.0, "TP1 multiple 
+(R)", minval=0.1, step=0.1, 
+group="Signals") tp2Mult = input.float(2.0, 
+"TP2 multiple (R)", minval=0.1, step=0.1, 
+group="Signals") tp3Mult = input.float(3.0, 
+"TP3 multiple (R)", minval=0.1, step=0.1, 
+group="Signals") showPanel = 
+input.bool(true, "Show panel", 
+group="Panel") panelPosIn = 
+input.string("Bottom Left", "Panel 
+position", options=["Bottom Left", "Middle 
+Left", "Top Left", "Middle Right", "Top 
+Right", "Bottom Right"], group="Panel") 
+[macdLine, signalLine, histLine] = 
+ta.macd(close, fastLen, slowLen, signalLen) 
+atrValue = ta.atr(atrPeriod) bullish = 
+macdLine > signalLine bearish = macdLine < 
+signalLine aboveZero = macdLine > 0 fmt(x) 
+=> na(x) ? "none" : str.tostring(x, 
+format.mintick)
+// Histogram: green shades above zero, red 
+// shades below zero, stronger colour when 
+// momentum is growing in that direction.
+histColor = histLine >= 0 ? (histLine > 
+histLine[1] ? color.new(#1db954, 0) : 
+color.new(#7ee2a8, 0)) : (histLine < 
+histLine[1] ? color.new(#e5484d, 0) : 
+color.new(#ffb3b8, 0)) plot(histLine, 
+"Histogram", color=histColor, 
+style=plot.style_columns) plot(macdLine, 
+"MACD", color=color.new(#d4af37, 0), 
+linewidth=2) plot(signalLine, "Signal 
+line", color=color.new(#22d3ee, 0), 
+linewidth=2) hline(0, "Zero line", 
+color=color.new(#9aa7bd, 0), 
+linestyle=hline.style_solid, linewidth=1)
+// Crossover signals on confirmed bars 
+// only.
+crossUp = ta.crossover(macdLine, 
+signalLine) crossDown = 
+ta.crossunder(macdLine, signalLine) 
+buySignal = barstate.isconfirmed and 
+crossUp sellSignal = barstate.isconfirmed 
+and crossDown plotshape(showArrows and 
+buySignal, title="BUY crossover", 
+style=shape.triangleup, 
+location=location.bottom, 
+color=color.new(#1db954, 0), 
+size=size.small) plotshape(showArrows and 
+sellSignal, title="SELL crossover", 
+style=shape.triangledown, 
+location=location.top, 
+color=color.new(#e5484d, 0), 
+size=size.small) alertcondition(buySignal, 
+"BUY signal (MACD crossover up)", "SGT MACD 
+Pro: BUY signal on {{ticker}} {{interval}}, 
+entry {{close}}") 
+alertcondition(sellSignal, "SELL signal 
+(MACD crossover down)", "SGT MACD Pro: SELL 
+signal on {{ticker}} {{interval}}, entry 
+{{close}}")
+// --------------------------------------------------------------------- 
+// Latest signal trade plan. Entry is the 
+// close of the crossover candle. SL 
+// distance is SL ATR multiplier x ATR 
+// (default 1.5xATR), R is that distance, 
+// TP1/TP2/TP3 are R multiples from entry. 
+// A BUY crossover below zero or a SELL 
+// crossover above zero is Strong. 
+// ---------------------------------------------------------------------
+var int sigDir = 0 var float sigEntry = na 
+var float sigSL = na var float sigTP1 = na 
+var float sigTP2 = na var float sigTP3 = na 
+var bool sigStrong = false
+// Latest-signal level lines and labels on 
+// the main price chart.
+var line entryLine = na var line slLine = 
+na var line tp1Line = na var line tp2Line = 
+na var line tp3Line = na var label entryLbl 
+= na var label slLbl = na var label tp1Lbl 
+= na var label tp2Lbl = na var label tp3Lbl 
+= na makeLevelLine(price, col, style) =>
+    line.new(bar_index, price, bar_index + 
+    1, price, xloc=xloc.bar_index, 
+    extend=extend.right, color=col, 
+    style=style, width=1, 
+    force_overlay=true)
+makeLevelLabel(price, txt, col) => 
+    label.new(bar_index, price, txt, 
+    xloc.bar_index, yloc.price, color=col, 
+    style=label.style_label_left, 
+    textcolor=color.white, size=size.small, 
+    force_overlay=true)
+if buySignal or sellSignal sigDir := 
+    buySignal ? 1 : -1 sigEntry := close 
+    sigStrong := buySignal ? macdLine < 0 : 
+    macdLine > 0 risk = slAtrMult * 
+    atrValue sigSL := sigEntry - sigDir * 
+    risk sigTP1 := sigEntry + sigDir * risk 
+    * tp1Mult sigTP2 := sigEntry + sigDir * 
+    risk * tp2Mult sigTP3 := sigEntry + 
+    sigDir * risk * tp3Mult
+    // Clear indication on the main price 
+    // chart: BUY below the candle, SELL 
+    // above the candle, with entry price 
+    // and strength.
+    if showLabels strengthTxt = sigStrong ? 
+        "Strong" : "Normal" if buySignal
+            label.new(bar_index, low, "BUY 
+            " + strengthTxt + "\n" + 
+            fmt(sigEntry), xloc.bar_index, 
+            yloc.belowbar, 
+            color=color.new(#1db954, 0), 
+            style=label.style_label_up, 
+            textcolor=color.white, 
+            size=size.normal, 
+            force_overlay=true)
+        else label.new(bar_index, high, 
+            "SELL " + strengthTxt + "\n" + 
+            fmt(sigEntry), xloc.bar_index, 
+            yloc.abovebar, 
+            color=color.new(#e5484d, 0), 
+            style=label.style_label_down, 
+            textcolor=color.white, 
+            size=size.normal, 
+            force_overlay=true)
+    // Latest-signal Entry / SL / TP lines 
+    // on the price chart. Previous signal 
+    // lines are deleted so only the newest 
+    // plan shows.
+    line.delete(entryLine) 
+    line.delete(slLine) 
+    line.delete(tp1Line) 
+    line.delete(tp2Line) 
+    line.delete(tp3Line) 
+    label.delete(entryLbl) 
+    label.delete(slLbl) 
+    label.delete(tp1Lbl) 
+    label.delete(tp2Lbl) 
+    label.delete(tp3Lbl) if showLevels
+        entryLine := 
+        makeLevelLine(sigEntry, 
+        color.new(#9aa7bd, 0), 
+        line.style_dashed) slLine := 
+        makeLevelLine(sigSL, 
+        color.new(#e5484d, 0), 
+        line.style_solid) tp1Line := 
+        makeLevelLine(sigTP1, 
+        color.new(#1db954, 0), 
+        line.style_solid) tp2Line := 
+        makeLevelLine(sigTP2, 
+        color.new(#1db954, 0), 
+        line.style_solid) tp3Line := 
+        makeLevelLine(sigTP3, 
+        color.new(#1db954, 0), 
+        line.style_solid) entryLbl := 
+        makeLevelLabel(sigEntry, "Entry " + 
+        fmt(sigEntry), color.new(#5b6b82, 
+        0)) slLbl := makeLevelLabel(sigSL, 
+        "SL " + fmt(sigSL), 
+        color.new(#e5484d, 0)) tp1Lbl := 
+        makeLevelLabel(sigTP1, "TP1 " + 
+        fmt(sigTP1), color.new(#1db954, 0)) 
+        tp2Lbl := makeLevelLabel(sigTP2, 
+        "TP2 " + fmt(sigTP2), 
+        color.new(#1db954, 0)) tp3Lbl := 
+        makeLevelLabel(sigTP3, "TP3 " + 
+        fmt(sigTP3), color.new(#1db954, 0))
+// Hidden plots so the latest signal levels 
+// are readable in the data window.
+plot(sigEntry, "Signal entry", 
+display=display.none) plot(sigSL, "Signal 
+SL", display=display.none) plot(sigTP1, 
+"Signal TP1", display=display.none) 
+plot(sigTP2, "Signal TP2", 
+display=display.none) plot(sigTP3, "Signal 
+TP3", display=display.none)
+// --------------------------------------------------------------------- 
+// Info panel: big solid navy and gold 
+// card, bottom-left by default. Fully 
+// opaque so nothing shows through it. 
+// ---------------------------------------------------------------------
+var table panel = switch panelPosIn "Top 
+    Left" => table.new(position.top_left, 
+    2, 9, bgcolor=color.new(#050a14, 0), 
+    border_color=color.new(#d4af37, 0), 
+    border_width=2, 
+    frame_color=color.new(#d4af37, 0), 
+    frame_width=2) "Middle Left" => 
+    table.new(position.middle_left, 2, 9, 
+    bgcolor=color.new(#050a14, 0), 
+    border_color=color.new(#d4af37, 0), 
+    border_width=2, 
+    frame_color=color.new(#d4af37, 0), 
+    frame_width=2) "Middle Right" => 
+    table.new(position.middle_right, 2, 9, 
+    bgcolor=color.new(#050a14, 0), 
+    border_color=color.new(#d4af37, 0), 
+    border_width=2, 
+    frame_color=color.new(#d4af37, 0), 
+    frame_width=2) "Top Right" => 
+    table.new(position.top_right, 2, 9, 
+    bgcolor=color.new(#050a14, 0), 
+    border_color=color.new(#d4af37, 0), 
+    border_width=2, 
+    frame_color=color.new(#d4af37, 0), 
+    frame_width=2) "Bottom Right" => 
+    table.new(position.bottom_right, 2, 9, 
+    bgcolor=color.new(#050a14, 0), 
+    border_color=color.new(#d4af37, 0), 
+    border_width=2, 
+    frame_color=color.new(#d4af37, 0), 
+    frame_width=2) => 
+    table.new(position.bottom_left, 2, 9, 
+    bgcolor=color.new(#050a14, 0), 
+    border_color=color.new(#d4af37, 0), 
+    border_width=2, 
+    frame_color=color.new(#d4af37, 0), 
+    frame_width=2)
+if showPanel and barstate.islast navy = 
+    color.new(#050a14, 0) gold = 
+    color.new(#d4af37, 0) grey = 
+    color.new(#9aa7bd, 0) white = 
+    color.new(#ffffff, 0) green = 
+    color.new(#7ee2a8, 0) red = 
+    color.new(#ffb3b8, 0) table.cell(panel, 
+    0, 0, "📊 SGT MACD Pro", 
+    text_color=gold, text_size=size.large, 
+    bgcolor=navy) table.merge_cells(panel, 
+    0, 0, 1, 0) momTxt = bullish ? "🟢 
+    Bullish" : bearish ? "🔴 Bearish" : "⏳ 
+    Neutral" table.cell(panel, 0, 1, "🧭 
+    Momentum", text_color=grey, 
+    text_size=size.normal, bgcolor=navy) 
+    table.cell(panel, 1, 1, momTxt, 
+    text_color=bullish ? green : bearish ? 
+    red : white, text_size=size.normal, 
+    bgcolor=navy) table.cell(panel, 0, 2, 
+    "⚖️ Zero line", text_color=grey, 
+    text_size=size.normal, bgcolor=navy) 
+    table.cell(panel, 1, 2, aboveZero ? 
+    "Above zero" : "Below zero", 
+    text_color=aboveZero ? green : red, 
+    text_size=size.normal, bgcolor=navy) 
+    sigTxt = sigDir == 1 ? "🟢 BUY @ " + 
+    fmt(sigEntry) + (sigStrong ? " 
+    (Strong)" : " (Normal)") : sigDir == -1 
+    ? "🔴 SELL @ " + fmt(sigEntry) + 
+    (sigStrong ? " (Strong)" : " (Normal)") 
+    : "No signal yet"
+    table.cell(panel, 0, 3, "🚦 Signal", 
+    text_color=grey, text_size=size.normal, 
+    bgcolor=navy) table.cell(panel, 1, 3, 
+    sigTxt, text_color=sigDir == 1 ? green 
+    : sigDir == -1 ? red : white, 
+    text_size=size.normal, bgcolor=navy) 
+    table.cell(panel, 0, 4, "🛑 SL", 
+    text_color=grey, text_size=size.normal, 
+    bgcolor=navy) table.cell(panel, 1, 4, 
+    fmt(sigSL), text_color=red, 
+    text_size=size.normal, bgcolor=navy) 
+    table.cell(panel, 0, 5, "✅ TP1", 
+    text_color=grey, text_size=size.normal, 
+    bgcolor=navy) table.cell(panel, 1, 5, 
+    fmt(sigTP1), text_color=green, 
+    text_size=size.normal, bgcolor=navy) 
+    table.cell(panel, 0, 6, "✅ TP2", 
+    text_color=grey, text_size=size.normal, 
+    bgcolor=navy) table.cell(panel, 1, 6, 
+    fmt(sigTP2), text_color=green, 
+    text_size=size.normal, bgcolor=navy) 
+    table.cell(panel, 0, 7, "✅ TP3", 
+    text_color=grey, text_size=size.normal, 
+    bgcolor=navy) table.cell(panel, 1, 7, 
+    fmt(sigTP3), text_color=green, 
+    text_size=size.normal, bgcolor=navy) 
+    readTxt = bullish and aboveZero ? 
+    "Bullish momentum above zero" : bullish 
+    ? "Momentum turning up below zero" : 
+    bearish and not aboveZero ? "Bearish 
+    momentum below zero" : bearish ? 
+    "Momentum turning down above zero" : 
+    "No clear momentum yet" 
+    table.cell(panel, 0, 8, "🧭 Read", 
+    text_color=grey, text_size=size.normal, 
+    bgcolor=navy) table.cell(panel, 1, 8, 
+    readTxt, text_color=gold, 
+    text_size=size.normal, bgcolor=navy)

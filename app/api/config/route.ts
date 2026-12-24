@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const config = CONFIG_STORE || {
       symbol: 'frxXAUUSD',
-      stake: 0.50,
+      stake: 10.0,
       hma_period: 10,
       flow_period: 10,
       flow_smooth: 5,
