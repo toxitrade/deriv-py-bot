@@ -70,10 +70,10 @@ def _build_config() -> dict:
         "symbol": _get_env("DERIV_SYMBOL", "1HZ50V"),
         "stake": float(_get_env("DERIV_STAKE", "10.0")),
         "demo": True,
-        "hma_period": int(_get_env("DERIV_HMA_PERIOD", "30")),
-        "flow_period": int(_get_env("DERIV_FLOW_PERIOD", "14")),
-        "flow_smooth": int(_get_env("DERIV_FLOW_SMOOTH", "3")),
-        "flow_threshold": float(_get_env("DERIV_FLOW_THRESHOLD", "0.3")),
+        "hma_period": int(_get_env("DERIV_HMA_PERIOD", "10")),
+        "flow_period": int(_get_env("DERIV_FLOW_PERIOD", "10")),
+        "flow_smooth": int(_get_env("DERIV_FLOW_SMOOTH", "5")),
+        "flow_threshold": float(_get_env("DERIV_FLOW_THRESHOLD", "0.2")),
         "account_id": _get_env("DERIV_ACCOUNT_ID", ""),
         "app_id": _get_env("DERIV_APP_ID", ""),
         "log_level": _get_env("DERIV_LOG_LEVEL", "INFO"),
@@ -82,9 +82,9 @@ def _build_config() -> dict:
     }
     if mode == "multiplier":
         common.update({
-            "multiplier": int(_get_env("DERIV_MULTIPLIER", "100")),
-            "tp_pct": float(_get_env("DERIV_TP_PCT", "0.001")),
-            "sl_pct": float(_get_env("DERIV_SL_PCT", "0.0015")),
+            "multiplier": int(_get_env("DERIV_MULTIPLIER", "500")),
+            "tp_pct": float(_get_env("DERIV_TP_PCT", "0.008")),
+            "sl_pct": float(_get_env("DERIV_SL_PCT", "0.001")),
         })
     else:
         common.update({
