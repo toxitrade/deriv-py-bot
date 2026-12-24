@@ -230,6 +230,7 @@ class BotState:
     trades: List[TradeRecord] = field(default_factory=list)
     ticks_received: int = 0
     last_tick_time: Optional[str] = None
+    last_trade_error_time: float = 0  # timestamp último error de compra para cooldown
 
 
 state = BotState()
@@ -548,6 +549,12 @@ class MultiplierBot:
         price_above_hma = price > hma_current
         price_below_hma = price < hma_current
 
+        # COOLDOWN: si la última compra falló (error de Deriv), esperar antes de reintentar
+        if state.last_trade_error_time > 0 and now_ts - state.last_trade_error_time < self.cooldown_seconds:
+            restante = self.cooldown_seconds - (now_ts - state.last_trade_error_time)
+            self._log("debug", f"[COOLDOWN ERROR] {restante:.0f}s restantes tras error de compra")
+            return
+
         if d == 1 and f > thr and price_above_hma:
             self._signal(now, price, "BUY (CALL)", "HMA alcista + flow fuerte + precio > HMA", "CALL", price)
         elif d == -1 and f < -thr and price_below_hma:
@@ -560,53 +567,51 @@ class MultiplierBot:
                   f"mult={self.multiplier}x | {reason}")
 
         if contract_type and self.token and self.trading_ws:
+            # Activar cooldown inmediato para evitar reintentos en ticks subsiguientes
+            # mientras la compra está en vuelo. Se limpia si la compra tiene éxito.
+            state.last_trade_error_time = time.time()
             asyncio.create_task(self._place_multiplier(action, contract_type, barrier))
         elif contract_type and not self.token:
             self._log("info", "  [PAPER] sin token — no se coloca operación")
-
-        if action.startswith("BUY"):
-            state.position = "long"
-            state.open_side = "CALL"
-            state.open_entry_price = price
-            state.open_entry_time = time.time()
-            state.stake = self.stake
-            state.multiplier = self.multiplier
-            state.trades.append(TradeRecord(
-                entry_time=now, exit_time=None, side="CALL",
-                entry_price=price, exit_price=None, stake=self.stake,
-                multiplier=self.multiplier, pnl=None, win=None,
-                contract_id=None, exit_reason=None,
-            ))
-        elif action.startswith("SELL"):
-            state.position = "short"
-            state.open_side = "PUT"
-            state.open_entry_price = price
-            state.open_entry_time = time.time()
-            state.stake = self.stake
-            state.multiplier = self.multiplier
-            state.trades.append(TradeRecord(
-                entry_time=now, exit_time=None, side="PUT",
-                entry_price=price, exit_price=None, stake=self.stake,
-                multiplier=self.multiplier, pnl=None, win=None,
-                contract_id=None, exit_reason=None,
-            ))
 
     async def _place_multiplier(self, action: str, contract_type: str, barrier: float) -> None:
         try:
             resp = await self.buy_multiplier(contract_type, barrier)
             if "error" in resp:
                 self._log("error", f"[TRADE ERROR] {resp['error']}")
+                state.last_trade_error_time = time.time()
                 state.position = None
                 return
             buy = resp.get("buy", {})
             contract_id = buy.get("contract_id")
+            if not contract_id:
+                self._log("error", f"[TRADE ERROR] No contract_id en respuesta: {resp}")
+                state.last_trade_error_time = time.time()
+                state.position = None
+                return
             state.open_contract_id = contract_id
+            # Confirmado: Deriv aceptó la compra, actualizar estado y registrar trade
+            side = "CALL" if contract_type == "CALL" else "PUT"
+            state.position = "long" if contract_type == "CALL" else "short"
+            state.open_side = side
+            state.open_entry_price = barrier
+            state.open_entry_time = time.time()
+            state.stake = self.stake
+            state.multiplier = self.multiplier
+            state.last_trade_error_time = 0  # limpiar cooldown de error tras éxito
+            state.trades.append(TradeRecord(
+                entry_time=now_str(), exit_time=None, side=side,
+                entry_price=barrier, exit_price=None, stake=self.stake,
+                multiplier=self.multiplier, pnl=None, win=None,
+                contract_id=contract_id, exit_reason=None,
+            ))
             self._log("info",
                       f"  [TRADE] id={contract_id} type={contract_type} "
                       f"barrier={barrier:.4f} mult={self.multiplier}x "
                       f"tx={buy.get('transaction_id')}")
         except Exception as e:
             self._log("error", f"[TRADE EXCEPTION] {e}")
+            state.last_trade_error_time = time.time()
             state.position = None
 
     async def _close_contract(self, contract_id: int) -> None:
