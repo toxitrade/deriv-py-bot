@@ -257,6 +257,8 @@ async def status():
         "position": getattr(state, "position", None),
         "open_side": getattr(state, "open_side", None),
         "open_entry_price": getattr(state, "open_entry_price", None),
+        "last_signal": getattr(state, "last_signal", None),
+        "trading_authenticated": getattr(state, "trading_authenticated", False),
         "trades_today": getattr(state, "trades_today", 0),
         "ticks_received": getattr(state, "ticks_received", 0),
         "balance": getattr(state, "balance", 0),
@@ -279,6 +281,18 @@ async def status():
 @app.get("/signals")
 async def signals():
     state = _get_state()
+    last_signal = getattr(state, "last_signal", None)
+    if isinstance(last_signal, dict):
+        return {
+            "signal": str(last_signal.get("side", "")).lower(),
+            "side": last_signal.get("side", ""),
+            "symbol": getattr(state, "current_symbol", ""),
+            "entry_price": last_signal.get("entry_price"),
+            "entry_time": last_signal.get("entry_time"),
+            "reason": last_signal.get("reason"),
+            "position": getattr(state, "position", None),
+            "mode": BOT_MODE,
+        }
     if not getattr(state, "trades", []):
         return {"signal": None, "message": "Sin trades aún", "mode": BOT_MODE}
     trade = state.trades[-1]
@@ -298,6 +312,11 @@ async def start_bot():
     global _bot_thread, _bot_running
     if _bot_running:
         return {"status": "already_running", "mode": BOT_MODE}
+    state = _get_state()
+    state.running = True
+    state.position = None
+    state.open_contract_id = None
+    state.last_trade_error_time = 0
     _bot_thread = threading.Thread(target=_run_bot_loop_sync, daemon=True)
     _bot_thread.start()
     return {"status": "started", "mode": BOT_MODE, "trade_mode": "DEMO"}
@@ -307,6 +326,8 @@ async def start_bot():
 async def stop_bot():
     global _bot_thread, _bot_running
     _bot_running = False
+    state = _get_state()
+    state.running = False
     if _bot_thread and _bot_thread.is_alive():
         _bot_thread.join(timeout=10)
     _bot_thread = None

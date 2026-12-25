@@ -66,6 +66,7 @@ export function BinaryDashboardPage() {
           daily_pnl: s.daily_pnl,
           session_start_balance: s.session_start_balance,
           martingale_step: s.martingale_step,
+          trading_authenticated: s.trading_authenticated,
           last_signal: {
             side: sig?.side || 'N/A',
             price: sig?.entry_price != null ? Number(sig.entry_price) : 0,
@@ -167,6 +168,12 @@ export function BinaryDashboardPage() {
                 <div className="text-[10px] text-gray-400">Martingale</div>
                 <div className="font-bold text-yellow-400">
                   Paso {safeNum(status?.martingale_step)}
+                </div>
+              </div>
+              <div className="bg-gray-700/50 rounded p-3">
+                <div className="text-[10px] text-gray-400">Cuenta de trading</div>
+                <div className={`font-bold ${status?.trading_authenticated ? 'text-green-400' : 'text-red-400'}`}>
+                  {status?.trading_authenticated ? 'DEMO REAL' : 'PAPER / NO AUTH'}
                 </div>
               </div>
             </div>

@@ -291,6 +291,8 @@ class BotState:
     current_symbol: Optional[str] = None  # símbolo actual para dashboard
     candles_received: int = 0  # contador velas recibidas
     last_candle_time: Optional[str] = None  # hora última vela
+    last_signal: Optional[dict] = None
+    trading_authenticated: bool = False
 
 
 state = BotState()
@@ -374,7 +376,8 @@ class HMAFlowBot:
             return json.loads(raw)
 
     async def connect_public(self) -> None:
-        public_ws_url = "wss://api.derivws.com/trading/v1/options/ws/public"
+        app_id = self.cfg.get("app_id") or APP_ID or "1089"
+        public_ws_url = f"wss://ws.binaryws.com/websockets/v3?app_id={app_id}"
         self._log("info", f"Conectando a WebSocket público ({public_ws_url})...")
         self.public_ws = await websockets.connect(
             public_ws_url,
@@ -427,21 +430,47 @@ class HMAFlowBot:
 
     async def connect_trading(self) -> None:
         if not self.token:
+            state.trading_authenticated = False
             self._log("warning", "Sin DERIV_TOKEN — modo PAPER (sin operaciones reales)")
             return
-        otp_url = await self._fetch_otp_url()
-        if not otp_url:
-            self._log("error", "No se pudo obtener URL de trading vía OTP")
-            return
-        self._log("info", "Conectando a WebSocket de trading (OTP)...")
-        self.trading_ws = await websockets.connect(
-            otp_url,
-            ping_interval=20,
-            ping_timeout=10,
-            close_timeout=10
-        )
-        self.trading_ws_url = otp_url
-        self._log("info", "WebSocket de trading autenticado conectado")
+        otp_url = await self._fetch_otp_url() if self.cfg.get("account_id") else None
+        if otp_url:
+            self._log("info", "Conectando a WebSocket de trading (OTP)...")
+            self.trading_ws = await websockets.connect(
+                otp_url,
+                ping_interval=20,
+                ping_timeout=10,
+                close_timeout=10
+            )
+            self.trading_ws_url = otp_url
+            self._log("info", "WebSocket de trading autenticado conectado")
+            state.trading_authenticated = True
+        else:
+            app_id = self.cfg.get("app_id") or APP_ID or "1089"
+            trading_ws_url = f"wss://ws.binaryws.com/websockets/v3?app_id={app_id}"
+            self._log("info", "Conectando a cuenta demo con autorización directa...")
+            self.trading_ws = await websockets.connect(
+                trading_ws_url,
+                ping_interval=20,
+                ping_timeout=10,
+                close_timeout=10
+            )
+            auth = await self._send(self.trading_ws, {"authorize": self.token})
+            if auth.get("error") or auth.get("msg_type") != "authorize":
+                error = auth.get("error", {}).get("message", "Error de autorización")
+                self._log("error", f"[AUTH ERROR] {error}")
+                await self.trading_ws.close()
+                self.trading_ws = None
+                state.trading_authenticated = False
+                return
+            account = auth.get("authorize", {})
+            self._log(
+                "info",
+                f"[AUTH OK] Cuenta {account.get('loginid', 'demo')} autorizada "
+                f"(is_virtual={account.get('is_virtual', False)})",
+            )
+            self.trading_ws_url = trading_ws_url
+            state.trading_authenticated = True
         await self.fetch_balance()
         if state.session_start_balance is None:
             state.session_start_balance = state.balance
@@ -1152,6 +1181,13 @@ class HMAFlowBot:
 
     def _signal(self, now: str, price: float, action: str, reason: str,
                 contract_type: Optional[str], stake: float) -> None:
+        state.last_signal = {
+            "side": contract_type,
+            "entry_price": price,
+            "entry_time": now,
+            "reason": reason,
+            "action": action,
+        }
         self._log("info", f"[{now}] {action} @ {price:.4f} | stake={stake:.2f} | {reason}")
 
         if contract_type and self.token and self.trading_ws:
