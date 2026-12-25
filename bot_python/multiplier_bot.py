@@ -323,7 +323,7 @@ class MultiplierBot:
 
     async def connect_public(self) -> None:
         app_id = self.cfg.get("app_id") or APP_ID or "358RYB5DzX4uJoXl82iyk"
-        public_ws_url = f"wss://ws.binaryws.com/websockets/v3?app_id={app_id}"
+        public_ws_url = f"wss://api.derivws.com/trading/v1/options/ws/public?app_id={app_id}"
         self._log("info", f"Conectando a WebSocket público ({public_ws_url})...")
         self.public_ws = await websockets.connect(public_ws_url)
         self._log("info", "WebSocket público conectado")
