@@ -95,11 +95,14 @@ CONFIG = {
     "log_file": env_str("DERIV_LOG_FILE", "multiplier_bot.log"),
     "token": env_str("DERIV_TOKEN", "").strip(),
 }
-
-APP_ID = env_str("DERIV_APP_ID", "")
-PUBLIC_WS = f"wss://ws.binaryws.com/websockets/v3?app_id={APP_ID or '1089'}"  # Datos públicos (ticks/velas), sin auth
+PUBLIC_WS = None  # Se construye dinámicamente en connect_public() con DERIV_APP_ID
 OTP_BASE = "https://api.derivws.com"                              # REST para OTP de trading
+
 TICK_BUFFER = 500
+MAX_CANDLES = 300
+WARMUP_CANDLES = 40
+APP_ID = env_str("DERIV_APP_ID", "")
+
 RECONNECT_BASE_DELAY = 5
 WARMUP_TICKS = 40
 
