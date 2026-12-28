@@ -324,7 +324,7 @@ class MultiplierBot:
         return json.loads(raw)
 
     async def connect_public(self) -> None:
-        app_id = self.cfg.get("app_id") or APP_ID or "358RYB5DzX4uJoXl82iyk"
+        app_id = self.cfg.get("app_id") or APP_ID or "1089"
         public_ws_url = f"wss://api.derivws.com/trading/v1/options/ws/public?app_id={app_id}"
         self._log("info", f"Conectando a WebSocket público ({public_ws_url})...")
         self.public_ws = await websockets.connect(public_ws_url)
@@ -420,7 +420,7 @@ class MultiplierBot:
             if self.public_ws:
                 await self.public_ws.close()
             await self.connect_public()
-            await self.subscribe_candles()
+            await self.subscribe_ticks()
             self._log("info", f"Reconectado y suscrito a {self.symbol}")
         except Exception as e:
             self._log("error", f"Error resuscribiendo a {self.symbol}: {e}")
@@ -610,6 +610,8 @@ class MultiplierBot:
             asyncio.create_task(self._place_multiplier(action, contract_type, barrier))
         elif contract_type and not self.token:
             self._log("info", "  [PAPER] sin token — no se coloca operación")
+        else:
+            self._log("error", "[SIGNAL] Token configurado pero trading_ws no conectado — orden no colocada")
 
     async def _place_multiplier(self, action: str, contract_type: str, barrier: float) -> None:
         try:
