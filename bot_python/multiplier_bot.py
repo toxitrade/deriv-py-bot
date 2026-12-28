@@ -615,9 +615,16 @@ class MultiplierBot:
 
     async def _place_multiplier(self, action: str, contract_type: str, barrier: float) -> None:
         try:
-            resp = await self.buy_multiplier(contract_type, barrier)
-            if "error" in resp:
-                self._log("error", f"[TRADE ERROR] {resp['error']}")
+            resp = None
+            for attempt in range(1, 4):
+                resp = await self.buy_multiplier(contract_type, barrier)
+                if "error" not in resp and resp.get("buy", {}).get("contract_id"):
+                    break
+                self._log("warning", f"[TRADE INTENTO {attempt}/3] falló: {resp}")
+                if attempt < 3:
+                    await asyncio.sleep(5)
+            if not resp or "error" in resp or not resp.get("buy", {}).get("contract_id"):
+                self._log("error", "[TRADE ERROR] Orden descartada tras 3 intentos")
                 state.last_trade_error_time = time.time()
                 state.position = None
                 return
