@@ -391,6 +391,8 @@ class MultiplierBot:
             },
         }
         resp = await self._send(self.trading_ws, req)
+        self._log("verbose", f"[BUY REQUEST] symbol={self.symbol} ct={ct} stake={self.stake} mult={self.multiplier} "
+                             f"tp={round(self.stake * self.multiplier * self.tp_pct, 2)} sl={round(self.stake * self.multiplier * self.sl_pct, 2)} barrier={barrier}")
         return resp
 
     async def sell_contract(self, contract_id: int) -> dict:
