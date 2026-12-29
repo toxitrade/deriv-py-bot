@@ -381,31 +381,41 @@ class MultiplierBot:
 
     async def buy_multiplier(self, contract_type: str, barrier: float) -> dict:
         """
-        Compra un contrato multiplier.
-        contract_type: 'CALL' o 'PUT'
-        barrier: precio de entrada (precio actual del símbolo)
+        Compra un contrato multiplier en 2 pasos (según docs de Deriv):
+        1) proposal -> obtiene id del trade propuesto
+        2) buy con ese id -> ejecuta la orden
         """
         ct = "MULTUP" if contract_type.upper() in ("CALL", "MULTUP") else "MULTDOWN"
-        req = {
-            "buy": "1",
-            "price": self.stake,
-            "parameters": {
-                "amount": self.stake,
-                "basis": "stake",
-                "contract_type": ct,
-                "currency": "USD",
-                "symbol": self.symbol,
-                "multiplier": self.multiplier,
-                "barrier": barrier,
-                "limit_order": {
-                    "take_profit": round(self.stake * self.multiplier * self.tp_pct, 2),
-                    "stop_loss": round(self.stake * self.multiplier * self.sl_pct, 2),
-                },
-            },
+        tp = round(self.stake * self.multiplier * self.tp_pct, 2)
+        sl = round(self.stake * self.multiplier * self.sl_pct, 2)
+
+        # Paso 1: Proposal
+        prop_req = {
+            "proposal": 1,
+            "amount": self.stake,
+            "basis": "stake",
+            "contract_type": ct,
+            "currency": "USD",
+            "symbol": self.symbol,
+            "multiplier": self.multiplier,
+            "barrier": barrier,
+            "limit_order": {"take_profit": tp, "stop_loss": sl},
         }
-        resp = await self._send(self.trading_ws, req)
+        prop_resp = await self._send(self.trading_ws, prop_req)
+        if "error" in prop_resp:
+            return prop_resp
+        proposal_id = prop_resp.get("proposal", {}).get("id")
+        if not proposal_id:
+            return {"error": f"No proposal id en respuesta: {prop_resp}"}
+
+        # Paso 2: Buy con el id del proposal
+        buy_req = {
+            "buy": proposal_id,
+            "price": self.stake,
+        }
+        resp = await self._send(self.trading_ws, buy_req)
         self._log("verbose", f"[BUY REQUEST] symbol={self.symbol} ct={ct} stake={self.stake} mult={self.multiplier} "
-                             f"tp={round(self.stake * self.multiplier * self.tp_pct, 2)} sl={round(self.stake * self.multiplier * self.sl_pct, 2)} barrier={barrier}")
+                             f"tp={tp} sl={sl} barrier={barrier} proposal_id={proposal_id}")
         return resp
 
     async def sell_contract(self, contract_id: int) -> dict:
