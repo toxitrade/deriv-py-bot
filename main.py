@@ -18,6 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from bot_python.blob_logger import LocalLogHandler, get_local_handler
 from bot_python.binary import HMAFlowBot, state as binary_state
 from bot_python.multiplier_bot import MultiplierBot, state as multiplier_state
 
@@ -336,6 +337,14 @@ async def stop_bot():
 
 @app.get("/logs")
 async def logs(lines: int = 50):
+    # Prioridad: logs en memoria del LocalLogHandler (captura stdout del bot en Render)
+    handler = get_local_handler()
+    if handler is not None:
+        mem_lines = handler.get_lines()
+        tail = mem_lines[-lines:] if lines > 0 else mem_lines
+        return {"log_file": "memory (LocalLogHandler)", "lines": len(tail), "logs": "\n".join(tail)}
+
+    # Fallback: leer archivo de log del disco
     log_file = _build_config().get("log_file", "bot_1hz50v.log")
     try:
         with open(log_file, "r", encoding="utf-8") as handle:

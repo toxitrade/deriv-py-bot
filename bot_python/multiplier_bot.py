@@ -12,7 +12,7 @@ Modos:
 
 Variables de entorno:
   DERIV_TOKEN        Token de API de Deriv (demo). Sin él va en PAPER.
-  DERIV_SYMBOL       Símbolo (default: 1HZ50V)
+  DERIV_SYMBOL       Símbolo (default: 1HZ10V)
   DERIV_STAKE        Stake por contrato (default: 10.0)
   DERIV_MULTIPLIER   Multiplicador de apalancamiento (default: 500)
   DERIV_DEMO         true|false (default: true)
@@ -27,6 +27,8 @@ Variables de entorno:
 """
 
 from __future__ import annotations
+
+from bot_python.blob_logger import LocalLogHandler, set_local_handler
 
 import asyncio
 import csv
@@ -79,7 +81,7 @@ def env_bool(name: str, default: bool) -> bool:
 
 
 CONFIG = {
-    "symbol": env_str("DERIV_SYMBOL", "1HZ50V"),
+    "symbol": env_str("DERIV_SYMBOL", "1HZ10V"),
     "stake": env_float("DERIV_STAKE", 10.0),
     "multiplier": env_int("DERIV_MULTIPLIER", 500),
     "demo": env_bool("DERIV_DEMO", True),
@@ -128,6 +130,16 @@ def setup_logging() -> logging.Logger:
         logger.addHandler(fh)
     except Exception as e:
         logger.warning(f"No se pudo abrir archivo de log {CONFIG['log_file']}: {e}")
+
+    # Handler local para el dashboard (lee de /logs de Render)
+    try:
+        local_handler = LocalLogHandler(max_lines=200)
+        local_handler.setFormatter(fmt)
+        logger.addHandler(local_handler)
+        set_local_handler(local_handler)
+        logger.info("LocalLogHandler activo: logs disponibles en /logs de Render")
+    except Exception as e:
+        logger.warning(f"No se pudo inicializar LocalLogHandler: {e}")
 
     return logger
 
@@ -303,7 +315,7 @@ class MultiplierBot:
         # 1HZxx / R_xx (índices sintéticos) → velas 1min → cooldown 60s
         if self.symbol.lower().startswith("frx"):
             self.cooldown_seconds = 3600
-            self.granularity = 3600
+            self.granularity = 60
         else:
             self.cooldown_seconds = 60
             self.granularity = 60

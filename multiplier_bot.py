@@ -28,6 +28,8 @@ Variables de entorno:
 
 from __future__ import annotations
 
+from bot_python.blob_logger import LocalLogHandler, set_local_handler
+
 import asyncio
 import csv
 import json
@@ -129,6 +131,16 @@ def setup_logging() -> logging.Logger:
         logger.addHandler(fh)
     except Exception as e:
         logger.warning(f"No se pudo abrir archivo de log {CONFIG['log_file']}: {e}")
+
+    # Handler local para el dashboard (lee de /logs de Render)
+    try:
+        local_handler = LocalLogHandler(max_lines=200)
+        local_handler.setFormatter(fmt)
+        logger.addHandler(local_handler)
+        set_local_handler(local_handler)
+        logger.info("LocalLogHandler activo: logs disponibles en /logs de Render")
+    except Exception as e:
+        logger.warning(f"No se pudo inicializar LocalLogHandler: {e}")
 
     return logger
 
@@ -325,7 +337,7 @@ class MultiplierBot:
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 3600,
+            "granularity": 60,
             "subscribe": 1,
         }
         await self._send(self.public_ws, req)
@@ -591,7 +603,7 @@ class MultiplierBot:
             "end": "latest",
             "start": 1,
             "style": "candles",
-            "granularity": 3600,
+            "granularity": 60,
             "count": WARMUP_TICKS,
         }
         try:
