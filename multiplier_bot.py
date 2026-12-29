@@ -396,6 +396,7 @@ class MultiplierBot:
                 "currency": "USD",
                 "symbol": self.symbol,
                 "multiplier": self.multiplier,
+                "barrier": barrier,
                 "limit_order": {
                     "take_profit": round(self.stake * self.multiplier * self.tp_pct, 2),
                     "stop_loss": round(self.stake * self.multiplier * self.sl_pct, 2),
