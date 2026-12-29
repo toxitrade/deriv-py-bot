@@ -1,10 +1,14 @@
+
 #!/usr/bin/env python3
 """
-Multiplier Bot — Deriv HMA + Mladen Flow
-=========================================
+Multiplier Bot — Deriv RSI + Momentum (1HZ10V optimizado)
+=========================================================
 
-Contratos con multiplicador (leverage): x40, x100, x400, etc.
-Sin tiempo de expiración fijo: salida por TP / SL / señal de estrategia.
+Estrategia: RSI(14) 25/75 + Momentum(3 ticks) ±0.30
+TP: 0.40 puntos | SL: 0.65 puntos | Max Hold: 35s
+
+Contratos con multiplicador (leverage): x50, x75, x100, etc.
+Sin tiempo de expiración fijo: salida por TP / SL / tiempo / señal.
 
 Modos:
   python3 multiplier_bot.py              # PAPER (sin token, solo señales)
@@ -13,17 +17,21 @@ Modos:
 Variables de entorno:
   DERIV_TOKEN        Token de API de Deriv (demo). Sin él va en PAPER.
   DERIV_SYMBOL       Símbolo (default: 1HZ10V)
-  DERIV_STAKE        Stake por contrato (default: 10.0)
-  DERIV_MULTIPLIER   Multiplicador de apalancamiento (default: 500)
+  DERIV_STAKE        Stake por contrato (default: 5.0)
+  DERIV_MULTIPLIER   Multiplicador de apalancamiento (default: 75)
   DERIV_DEMO         true|false (default: true)
-  DERIV_HMA_PERIOD   HMA period (default: 20)
-  DERIV_FLOW_PERIOD  Flow period (default: 14)
-  DERIV_FLOW_SMOOTH  Flow smooth (default: 3)
-  DERIV_FLOW_THRESHOLD Umbral de cruce (default: 0.0)
-  DERIV_TP_PCT       Take profit en % del precio de entrada (default: 0.001 = +0.1%)
-  DERIV_SL_PCT       Stop loss en % del precio de entrada (default: 0.001 = -0.1%)
+  DERIV_RSI_PERIOD   RSI period (default: 14)
+  DERIV_RSI_OS       RSI oversold (default: 25)
+  DERIV_RSI_OB       RSI overbought (default: 75)
+  DERIV_MOM_TICKS    Momentum lookback ticks (default: 3)
+  DERIV_MOM_THRESH   Momentum threshold (default: 0.30)
+  DERIV_TP_POINTS    Take profit en puntos (default: 0.40)
+  DERIV_SL_POINTS    Stop loss en puntos (default: 0.65)
+  DERIV_MAX_HOLD     Max hold seconds (default: 35)
   DERIV_LOG_LEVEL    INFO | DEBUG | WARNING (default: INFO)
   DERIV_LOG_FILE     Archivo de log (default: multiplier_bot.log)
+  DERIV_APP_ID       App ID de Deriv
+  DERIV_ACCOUNT_ID   Account ID (para OTP si aplica)
 """
 
 from __future__ import annotations
@@ -82,31 +90,36 @@ def env_bool(name: str, default: bool) -> bool:
 
 CONFIG = {
     "symbol": env_str("DERIV_SYMBOL", "1HZ10V"),
-    "stake": env_float("DERIV_STAKE", 10.0),
-    "multiplier": env_int("DERIV_MULTIPLIER", 500),
+    "stake": env_float("DERIV_STAKE", 5.0),
+    "multiplier": env_int("DERIV_MULTIPLIER", 75),
     "demo": env_bool("DERIV_DEMO", True),
-    "hma_period": env_int("DERIV_HMA_PERIOD", 10),
-    "flow_period": env_int("DERIV_FLOW_PERIOD", 10),
-    "flow_smooth": env_int("DERIV_FLOW_SMOOTH", 5),
-    "flow_threshold": env_float("DERIV_FLOW_THRESHOLD", 0.2),
-    "tp_pct": env_float("DERIV_TP_PCT", 0.008),   # +0.8% → TP 80% del stake
-    "sl_pct": env_float("DERIV_SL_PCT", 0.001),   # -0.1% → SL 50% del stake
-    "account_id": env_str("DERIV_ACCOUNT_ID", ""),   # ID de cuenta Options Trading (para OTP)
-    "app_id": env_str("DERIV_APP_ID", ""),       # App ID (requerido para PAT)
+    # --- Estrategia RSI + Momentum (mejor backtest 1HZ10V) ---
+    "rsi_period": env_int("DERIV_RSI_PERIOD", 14),
+    "rsi_os": env_float("DERIV_RSI_OS", 25.0),
+    "rsi_ob": env_float("DERIV_RSI_OB", 75.0),
+    "mom_ticks": env_int("DERIV_MOM_TICKS", 3),
+    "mom_thresh": env_float("DERIV_MOM_THRESH", 0.30),
+    "tp_points": env_float("DERIV_TP_POINTS", 0.40),
+    "sl_points": env_float("DERIV_SL_POINTS", 0.65),
+    "max_hold": env_int("DERIV_MAX_HOLD", 35),
+    "account_id": env_str("DERIV_ACCOUNT_ID", ""),
+    "app_id": env_str("DERIV_APP_ID", ""),
     "log_level": env_str("DERIV_LOG_LEVEL", "INFO"),
     "log_file": env_str("DERIV_LOG_FILE", "multiplier_bot.log"),
     "token": env_str("DERIV_TOKEN", "").strip(),
 }
-                          # Requerido para # Datos públicos (ticks/velas), sin auth
-                            # REST para OTP de trading
+
 WARMUP_TICKS = 40
-PUBLIC_WS = None  # Se construye dinámicamente en connect_public() con DERIV_APP_ID
-OTP_BASE = "https://api.derivws.com"                              # REST para OTP de trading
-APP_ID = env_str("DERIV_APP_ID", "")                             # Requerido para PAT
+OTP_BASE = "https://api.derivws.com"
+APP_ID = env_str("DERIV_APP_ID", "")
 TICK_BUFFER = 500
-RECONNECT_BASE_DELAY = 5  # segundos
+RECONNECT_BASE_DELAY = 5
 MAX_CANDLES = 300
 WARMUP_CANDLES = 40
+
+# ============================================================================
+# LOGGING (mantiene dashboard / Render / Vercel)
+# ============================================================
 
 # ============================================================================
 # LOGGING
