@@ -20043,3 +20043,1638 @@
 [2026-12-24 15:28:43] LOGS descargados: 160 líneas
 [2026-12-24 15:29:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
 [2026-12-24 15:29:44] LOGS descargados: 168 líneas
+[2026-12-25 05:53:25] Iniciando uptime-bot -> https://deriv-py-bot.onrender.com/health cada 60s (incluye descarga de trades)
+[2026-12-25 05:53:26] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-25 05:53:26] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-25 05:54:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 05:54:29] LOGS descargados: 200 líneas
+[2026-12-25 05:55:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 05:55:31] LOGS descargados: 200 líneas
+[2026-12-25 05:56:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 05:56:33] LOGS descargados: 200 líneas
+[2026-12-25 05:57:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 05:57:34] LOGS descargados: 200 líneas
+[2026-12-25 05:58:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 05:58:50] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-25 05:59:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 05:59:54] LOGS descargados: 200 líneas
+[2026-12-25 06:00:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:00:55] LOGS descargados: 200 líneas
+[2026-12-25 06:01:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:01:58] LOGS descargados: 200 líneas
+[2026-12-25 06:02:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:02:59] LOGS descargados: 200 líneas
+[2026-12-25 06:03:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:04:00] LOGS descargados: 200 líneas
+[2026-12-25 06:05:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:05:01] LOGS descargados: 200 líneas
+[2026-12-25 06:06:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:06:03] LOGS descargados: 200 líneas
+[2026-12-25 06:07:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:07:05] LOGS descargados: 200 líneas
+[2026-12-25 06:08:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:08:06] LOGS descargados: 200 líneas
+[2026-12-25 06:09:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:09:11] LOGS descargados: 200 líneas
+[2026-12-25 06:10:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:10:12] LOGS descargados: 200 líneas
+[2026-12-25 06:11:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:11:13] LOGS descargados: 200 líneas
+[2026-12-25 06:12:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:12:14] LOGS descargados: 200 líneas
+[2026-12-25 06:13:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:13:16] LOGS descargados: 200 líneas
+[2026-12-25 06:14:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:14:17] LOGS descargados: 200 líneas
+[2026-12-25 06:15:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:15:18] LOGS descargados: 200 líneas
+[2026-12-25 06:16:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:16:19] LOGS descargados: 200 líneas
+[2026-12-25 06:17:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:17:21] LOGS descargados: 200 líneas
+[2026-12-25 06:18:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:18:22] LOGS descargados: 200 líneas
+[2026-12-25 06:19:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:19:22] LOGS descargados: 200 líneas
+[2026-12-25 06:20:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:20:24] LOGS descargados: 200 líneas
+[2026-12-25 06:21:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:21:26] LOGS descargados: 200 líneas
+[2026-12-25 06:22:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:22:27] LOGS descargados: 200 líneas
+[2026-12-25 06:23:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:23:28] LOGS descargados: 200 líneas
+[2026-12-25 06:24:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:24:29] LOGS descargados: 200 líneas
+[2026-12-25 06:25:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:25:31] LOGS descargados: 200 líneas
+[2026-12-25 06:26:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:26:32] LOGS descargados: 200 líneas
+[2026-12-25 06:27:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:27:33] LOGS descargados: 200 líneas
+[2026-12-25 06:28:33] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:28:34] LOGS descargados: 200 líneas
+[2026-12-25 06:29:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:29:36] LOGS descargados: 200 líneas
+[2026-12-25 06:30:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:30:37] LOGS descargados: 200 líneas
+[2026-12-25 06:31:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:31:39] LOGS descargados: 200 líneas
+[2026-12-25 06:32:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:32:40] LOGS descargados: 200 líneas
+[2026-12-25 06:33:40] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:33:41] LOGS descargados: 200 líneas
+[2026-12-25 06:34:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:34:43] LOGS descargados: 200 líneas
+[2026-12-25 06:35:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:35:44] LOGS descargados: 200 líneas
+[2026-12-25 06:36:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:36:45] LOGS descargados: 200 líneas
+[2026-12-25 06:37:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:37:46] LOGS descargados: 200 líneas
+[2026-12-25 06:38:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:38:47] LOGS descargados: 200 líneas
+[2026-12-25 06:39:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:39:50] LOGS descargados: 200 líneas
+[2026-12-25 06:40:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:40:51] LOGS descargados: 200 líneas
+[2026-12-25 06:41:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:41:51] LOGS descargados: 200 líneas
+[2026-12-25 06:42:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:42:53] LOGS descargados: 200 líneas
+[2026-12-25 06:43:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:43:55] LOGS descargados: 200 líneas
+[2026-12-25 06:44:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:44:56] LOGS descargados: 200 líneas
+[2026-12-25 06:45:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:45:56] LOGS descargados: 200 líneas
+[2026-12-25 06:46:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:46:58] LOGS descargados: 200 líneas
+[2026-12-25 06:47:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:47:59] LOGS descargados: 200 líneas
+[2026-12-25 06:49:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:49:00] LOGS descargados: 200 líneas
+[2026-12-25 06:50:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:50:02] LOGS descargados: 200 líneas
+[2026-12-25 06:51:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:51:02] LOGS descargados: 200 líneas
+[2026-12-25 06:52:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:52:04] LOGS descargados: 200 líneas
+[2026-12-25 06:53:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:53:05] LOGS descargados: 200 líneas
+[2026-12-25 06:54:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:54:07] LOGS descargados: 200 líneas
+[2026-12-25 06:55:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:55:09] LOGS descargados: 200 líneas
+[2026-12-25 06:56:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:56:09] LOGS descargados: 200 líneas
+[2026-12-25 06:57:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:57:11] LOGS descargados: 200 líneas
+[2026-12-25 06:58:11] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:58:12] LOGS descargados: 200 líneas
+[2026-12-25 06:59:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 06:59:13] LOGS descargados: 200 líneas
+[2026-12-25 07:00:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:00:14] LOGS descargados: 200 líneas
+[2026-12-25 07:01:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:01:15] LOGS descargados: 200 líneas
+[2026-12-25 07:02:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:02:16] LOGS descargados: 200 líneas
+[2026-12-25 07:03:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:03:18] LOGS descargados: 200 líneas
+[2026-12-25 07:04:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:04:20] LOGS descargados: 200 líneas
+[2026-12-25 07:05:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:05:22] LOGS descargados: 200 líneas
+[2026-12-25 07:06:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:06:26] LOGS descargados: 200 líneas
+[2026-12-25 07:07:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-25 07:07:34] LOGS descargados: 200 líneas
+[2026-12-28 11:55:22] Iniciando uptime-bot -> https://deriv-py-bot.onrender.com/health cada 60s (incluye descarga de trades)
+[2026-12-28 11:55:24] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-28 11:55:24] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-28 11:56:28] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-28 11:56:31] LOGS descargados: 0 líneas
+[2026-12-28 11:57:31] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-28 11:57:32] LOGS descargados: 0 líneas
+[2026-12-28 11:58:32] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-28 11:58:39] LOGS descargados: 0 líneas
+[2026-12-28 11:59:40] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-28 11:59:40] LOGS descargados: 0 líneas
+[2026-12-28 12:00:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:00:43] LOGS descargados: 7 líneas
+[2026-12-28 12:01:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:02:02] LOGS descargados: 9 líneas
+[2026-12-28 12:03:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:03:03] LOGS descargados: 17 líneas
+[2026-12-28 12:04:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:04:07] LOGS descargados: 17 líneas
+[2026-12-28 12:05:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:05:08] LOGS descargados: 25 líneas
+[2026-12-28 12:06:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:06:09] LOGS descargados: 25 líneas
+[2026-12-28 12:07:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:07:11] LOGS descargados: 33 líneas
+[2026-12-28 12:08:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:08:14] LOGS descargados: 33 líneas
+[2026-12-28 12:09:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:09:16] LOGS descargados: 41 líneas
+[2026-12-28 12:10:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:10:17] LOGS descargados: 41 líneas
+[2026-12-28 12:11:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:11:20] LOGS descargados: 49 líneas
+[2026-12-28 12:12:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:12:21] LOGS descargados: 49 líneas
+[2026-12-28 12:13:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:13:23] LOGS descargados: 57 líneas
+[2026-12-28 12:14:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:14:24] LOGS descargados: 57 líneas
+[2026-12-28 12:15:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:15:26] LOGS descargados: 65 líneas
+[2026-12-28 12:16:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:16:29] LOGS descargados: 65 líneas
+[2026-12-28 12:17:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:17:30] LOGS descargados: 73 líneas
+[2026-12-28 12:18:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:18:31] LOGS descargados: 73 líneas
+[2026-12-28 12:19:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:19:32] LOGS descargados: 81 líneas
+[2026-12-28 12:20:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:20:52] LOGS descargados: 81 líneas
+[2026-12-28 12:21:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:21:53] LOGS descargados: 89 líneas
+[2026-12-28 12:22:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:22:54] LOGS descargados: 89 líneas
+[2026-12-28 12:23:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:23:57] LOGS descargados: 97 líneas
+[2026-12-28 12:24:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:24:58] LOGS descargados: 97 líneas
+[2026-12-28 12:25:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:25:59] LOGS descargados: 105 líneas
+[2026-12-28 12:27:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:27:01] LOGS descargados: 105 líneas
+[2026-12-28 12:28:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:28:03] LOGS descargados: 113 líneas
+[2026-12-28 12:29:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:29:04] LOGS descargados: 113 líneas
+[2026-12-28 12:30:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:30:05] LOGS descargados: 121 líneas
+[2026-12-28 12:31:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:31:06] LOGS descargados: 121 líneas
+[2026-12-28 12:32:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:32:08] LOGS descargados: 129 líneas
+[2026-12-28 12:33:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:33:10] LOGS descargados: 129 líneas
+[2026-12-28 12:34:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:34:11] LOGS descargados: 137 líneas
+[2026-12-28 12:35:11] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:35:12] LOGS descargados: 137 líneas
+[2026-12-28 12:36:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:36:13] LOGS descargados: 145 líneas
+[2026-12-28 12:37:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:37:14] LOGS descargados: 145 líneas
+[2026-12-28 12:38:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:38:16] LOGS descargados: 153 líneas
+[2026-12-28 12:39:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:39:17] LOGS descargados: 153 líneas
+[2026-12-28 12:40:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:40:18] LOGS descargados: 161 líneas
+[2026-12-28 12:41:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:41:20] LOGS descargados: 161 líneas
+[2026-12-28 12:42:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:42:21] LOGS descargados: 169 líneas
+[2026-12-28 12:43:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:43:25] LOGS descargados: 169 líneas
+[2026-12-28 12:44:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:44:27] LOGS descargados: 177 líneas
+[2026-12-28 12:45:45] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-28 12:45:47] LOGS descargados: 177 líneas
+[2026-12-28 12:46:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:46:51] LOGS descargados: 185 líneas
+[2026-12-28 12:47:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:47:56] LOGS descargados: 185 líneas
+[2026-12-28 12:48:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:48:58] LOGS descargados: 193 líneas
+[2026-12-28 12:49:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:50:00] LOGS descargados: 193 líneas
+[2026-12-28 12:51:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:51:01] LOGS descargados: 200 líneas
+[2026-12-28 12:52:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:52:03] LOGS descargados: 200 líneas
+[2026-12-28 12:53:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:53:05] LOGS descargados: 200 líneas
+[2026-12-28 12:54:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:54:07] LOGS descargados: 200 líneas
+[2026-12-28 12:55:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:55:10] LOGS descargados: 200 líneas
+[2026-12-28 12:56:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:56:13] LOGS descargados: 200 líneas
+[2026-12-28 12:57:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:57:18] LOGS descargados: 200 líneas
+[2026-12-28 12:58:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:58:20] LOGS descargados: 200 líneas
+[2026-12-28 12:59:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 12:59:24] LOGS descargados: 200 líneas
+[2026-12-28 13:00:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:00:25] LOGS descargados: 200 líneas
+[2026-12-28 13:01:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:01:27] LOGS descargados: 200 líneas
+[2026-12-28 13:02:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:02:29] LOGS descargados: 200 líneas
+[2026-12-28 13:03:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:03:32] LOGS descargados: 200 líneas
+[2026-12-28 13:04:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:04:35] LOGS descargados: 200 líneas
+[2026-12-28 13:05:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:05:37] LOGS descargados: 200 líneas
+[2026-12-28 13:06:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:06:40] LOGS descargados: 200 líneas
+[2026-12-28 13:07:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:07:41] LOGS descargados: 200 líneas
+[2026-12-28 13:08:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:08:43] LOGS descargados: 200 líneas
+[2026-12-28 13:09:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:09:45] LOGS descargados: 200 líneas
+[2026-12-28 13:10:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:10:46] LOGS descargados: 200 líneas
+[2026-12-28 13:11:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:11:48] LOGS descargados: 200 líneas
+[2026-12-28 13:12:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:12:49] LOGS descargados: 200 líneas
+[2026-12-28 13:13:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:13:53] LOGS descargados: 200 líneas
+[2026-12-28 13:14:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:14:56] LOGS descargados: 200 líneas
+[2026-12-28 13:15:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:15:58] LOGS descargados: 200 líneas
+[2026-12-28 13:16:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:16:59] LOGS descargados: 200 líneas
+[2026-12-28 13:18:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:18:01] LOGS descargados: 200 líneas
+[2026-12-28 13:19:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:19:02] LOGS descargados: 200 líneas
+[2026-12-28 13:20:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:20:03] LOGS descargados: 200 líneas
+[2026-12-28 13:21:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:21:05] LOGS descargados: 200 líneas
+[2026-12-28 13:22:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:22:09] LOGS descargados: 200 líneas
+[2026-12-28 13:23:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:23:14] LOGS descargados: 200 líneas
+[2026-12-28 13:24:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:24:17] LOGS descargados: 200 líneas
+[2026-12-28 13:25:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:25:21] LOGS descargados: 200 líneas
+[2026-12-28 13:26:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:26:24] LOGS descargados: 200 líneas
+[2026-12-28 13:27:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-28 13:27:26] LOGS descargados: 200 líneas
+[2026-12-28 13:28:43] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-28 13:28:58] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-28 13:30:13] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-28 13:30:32] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-28 13:31:49] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-28 13:31:52] LOGS descargados: 200 líneas
+[2026-12-30 01:07:11] Iniciando uptime-bot -> https://deriv-py-bot.onrender.com/health cada 60s (incluye descarga de trades)
+[2026-12-30 01:07:12] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 01:07:12] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 01:08:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:08:13] LOGS descargados: 200 líneas
+[2026-12-30 01:09:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:09:14] LOGS descargados: 200 líneas
+[2026-12-30 01:10:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:10:16] LOGS descargados: 200 líneas
+[2026-12-30 01:11:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:11:22] LOGS descargados: 200 líneas
+[2026-12-30 01:12:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:12:24] LOGS descargados: 200 líneas
+[2026-12-30 01:13:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:13:25] LOGS descargados: 200 líneas
+[2026-12-30 01:14:25] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 01:14:25] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 01:15:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:15:27] LOGS descargados: 200 líneas
+[2026-12-30 01:16:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:16:29] LOGS descargados: 200 líneas
+[2026-12-30 01:17:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:17:32] LOGS descargados: 200 líneas
+[2026-12-30 01:18:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:18:35] LOGS descargados: 200 líneas
+[2026-12-30 01:19:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:19:38] LOGS descargados: 200 líneas
+[2026-12-30 01:20:40] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:20:41] LOGS descargados: 200 líneas
+[2026-12-30 01:21:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:21:42] LOGS descargados: 200 líneas
+[2026-12-30 01:22:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:22:44] LOGS descargados: 200 líneas
+[2026-12-30 01:23:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:23:47] LOGS descargados: 200 líneas
+[2026-12-30 01:24:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:24:51] LOGS descargados: 200 líneas
+[2026-12-30 01:25:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:25:53] LOGS descargados: 200 líneas
+[2026-12-30 01:26:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:26:54] LOGS descargados: 200 líneas
+[2026-12-30 01:27:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:27:55] LOGS descargados: 200 líneas
+[2026-12-30 01:28:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:28:58] LOGS descargados: 200 líneas
+[2026-12-30 01:29:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:30:00] LOGS descargados: 200 líneas
+[2026-12-30 01:31:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:31:02] LOGS descargados: 200 líneas
+[2026-12-30 01:32:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:32:04] LOGS descargados: 200 líneas
+[2026-12-30 01:33:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:33:05] LOGS descargados: 200 líneas
+[2026-12-30 01:34:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:34:07] LOGS descargados: 200 líneas
+[2026-12-30 01:35:11] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:35:13] LOGS descargados: 200 líneas
+[2026-12-30 01:36:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:36:16] LOGS descargados: 200 líneas
+[2026-12-30 01:37:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:37:19] LOGS descargados: 200 líneas
+[2026-12-30 01:38:19] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 01:38:24] LOGS descargados: 200 líneas
+[2026-12-30 01:39:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:39:28] LOGS descargados: 200 líneas
+[2026-12-30 01:40:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:40:33] LOGS descargados: 200 líneas
+[2026-12-30 01:41:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:41:37] LOGS descargados: 200 líneas
+[2026-12-30 01:42:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:42:51] LOGS descargados: 200 líneas
+[2026-12-30 01:43:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:43:52] LOGS descargados: 200 líneas
+[2026-12-30 01:44:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:45:00] LOGS descargados: 200 líneas
+[2026-12-30 01:46:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:46:03] LOGS descargados: 200 líneas
+[2026-12-30 01:47:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:47:07] LOGS descargados: 200 líneas
+[2026-12-30 01:48:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:48:13] LOGS descargados: 200 líneas
+[2026-12-30 01:49:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:49:14] LOGS descargados: 200 líneas
+[2026-12-30 01:50:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:50:17] LOGS descargados: 200 líneas
+[2026-12-30 01:51:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:51:20] LOGS descargados: 200 líneas
+[2026-12-30 01:52:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:52:24] LOGS descargados: 200 líneas
+[2026-12-30 01:53:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:53:30] LOGS descargados: 200 líneas
+[2026-12-30 01:54:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:54:34] LOGS descargados: 200 líneas
+[2026-12-30 01:55:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:55:37] LOGS descargados: 200 líneas
+[2026-12-30 01:56:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:56:43] LOGS descargados: 200 líneas
+[2026-12-30 01:57:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:57:47] LOGS descargados: 200 líneas
+[2026-12-30 01:58:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:58:51] LOGS descargados: 200 líneas
+[2026-12-30 01:59:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 01:59:52] LOGS descargados: 200 líneas
+[2026-12-30 02:00:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:00:56] LOGS descargados: 200 líneas
+[2026-12-30 02:01:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:02:03] LOGS descargados: 200 líneas
+[2026-12-30 02:03:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:03:05] LOGS descargados: 200 líneas
+[2026-12-30 02:04:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:04:08] LOGS descargados: 200 líneas
+[2026-12-30 02:05:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:05:15] LOGS descargados: 200 líneas
+[2026-12-30 02:06:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:06:18] LOGS descargados: 200 líneas
+[2026-12-30 02:07:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:07:23] LOGS descargados: 200 líneas
+[2026-12-30 02:08:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:08:24] LOGS descargados: 200 líneas
+[2026-12-30 02:09:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:09:26] LOGS descargados: 200 líneas
+[2026-12-30 02:10:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:10:27] LOGS descargados: 200 líneas
+[2026-12-30 02:11:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:11:28] LOGS descargados: 200 líneas
+[2026-12-30 02:12:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:12:30] LOGS descargados: 200 líneas
+[2026-12-30 02:13:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:13:31] LOGS descargados: 200 líneas
+[2026-12-30 02:14:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:14:34] LOGS descargados: 200 líneas
+[2026-12-30 02:15:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:15:35] LOGS descargados: 200 líneas
+[2026-12-30 02:16:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:16:43] LOGS descargados: 200 líneas
+[2026-12-30 02:17:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:17:44] LOGS descargados: 200 líneas
+[2026-12-30 02:18:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:18:48] LOGS descargados: 200 líneas
+[2026-12-30 02:19:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:19:50] LOGS descargados: 200 líneas
+[2026-12-30 02:20:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:20:54] LOGS descargados: 200 líneas
+[2026-12-30 02:21:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:22:01] LOGS descargados: 200 líneas
+[2026-12-30 02:23:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:23:05] LOGS descargados: 200 líneas
+[2026-12-30 02:24:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:24:12] LOGS descargados: 200 líneas
+[2026-12-30 02:25:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:25:31] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 02:26:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:26:48] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 02:27:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:27:51] LOGS descargados: 200 líneas
+[2026-12-30 02:28:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:28:54] LOGS descargados: 200 líneas
+[2026-12-30 02:29:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:29:59] LOGS descargados: 200 líneas
+[2026-12-30 02:31:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:31:04] LOGS descargados: 200 líneas
+[2026-12-30 02:32:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:32:06] LOGS descargados: 200 líneas
+[2026-12-30 02:33:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:33:11] LOGS descargados: 200 líneas
+[2026-12-30 02:34:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:34:12] LOGS descargados: 200 líneas
+[2026-12-30 02:35:12] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 02:35:17] LOGS descargados: 200 líneas
+[2026-12-30 02:36:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:36:19] LOGS descargados: 200 líneas
+[2026-12-30 02:37:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:37:22] LOGS descargados: 200 líneas
+[2026-12-30 02:38:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:38:25] LOGS descargados: 200 líneas
+[2026-12-30 02:39:25] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 02:39:32] LOGS descargados: 200 líneas
+[2026-12-30 02:40:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:40:36] LOGS descargados: 200 líneas
+[2026-12-30 02:41:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:41:40] LOGS descargados: 200 líneas
+[2026-12-30 02:42:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:42:43] LOGS descargados: 200 líneas
+[2026-12-30 02:43:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:43:53] LOGS descargados: 200 líneas
+[2026-12-30 02:44:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:44:59] LOGS descargados: 200 líneas
+[2026-12-30 02:46:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:46:00] LOGS descargados: 200 líneas
+[2026-12-30 02:47:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:47:04] LOGS descargados: 200 líneas
+[2026-12-30 02:48:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:48:06] LOGS descargados: 200 líneas
+[2026-12-30 02:49:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:49:09] LOGS descargados: 200 líneas
+[2026-12-30 02:50:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:50:13] LOGS descargados: 200 líneas
+[2026-12-30 02:51:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:51:15] LOGS descargados: 200 líneas
+[2026-12-30 02:52:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 02:52:16] LOGS descargados: 200 líneas
+[2026-12-30 02:53:36] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 02:53:56] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 02:55:16] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 02:55:36] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 02:56:56] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 02:57:16] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 02:58:36] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 02:58:56] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:00:16] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:00:36] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:01:56] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:02:16] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:03:36] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:03:56] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:05:16] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:05:36] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:06:56] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:07:16] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:08:36] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:08:56] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:10:16] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:10:36] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:11:56] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:12:16] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:13:36] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:13:56] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:15:16] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:15:36] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:16:56] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:17:16] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:18:36] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:18:56] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:20:16] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:20:36] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:21:56] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:22:17] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:23:37] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:23:57] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:25:17] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:25:37] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:26:57] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:27:17] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:28:37] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:28:57] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:30:17] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:30:37] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:31:57] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:32:17] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:33:37] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:33:57] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:35:17] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:35:37] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:36:57] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:37:17] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:38:37] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:38:57] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:40:17] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:40:37] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:42:34] Iniciando uptime-bot -> https://deriv-py-bot.onrender.com/health cada 60s (incluye descarga de trades)
+[2026-12-30 03:42:35] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:42:35] LOGS ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 03:43:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:43:52] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 03:44:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:44:54] LOGS descargados: 200 líneas
+[2026-12-30 03:45:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:45:56] LOGS descargados: 200 líneas
+[2026-12-30 03:46:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:46:58] LOGS descargados: 200 líneas
+[2026-12-30 03:48:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:48:01] LOGS descargados: 200 líneas
+[2026-12-30 03:49:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:49:03] LOGS descargados: 200 líneas
+[2026-12-30 03:50:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:50:05] LOGS descargados: 200 líneas
+[2026-12-30 03:51:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:51:07] LOGS descargados: 200 líneas
+[2026-12-30 03:52:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:52:16] LOGS descargados: 200 líneas
+[2026-12-30 03:53:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:53:20] LOGS descargados: 200 líneas
+[2026-12-30 03:54:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:54:25] LOGS descargados: 200 líneas
+[2026-12-30 03:55:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:55:30] LOGS descargados: 200 líneas
+[2026-12-30 03:56:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:56:32] LOGS descargados: 200 líneas
+[2026-12-30 03:57:33] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:57:35] LOGS descargados: 200 líneas
+[2026-12-30 03:58:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:58:36] LOGS descargados: 200 líneas
+[2026-12-30 03:59:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 03:59:41] LOGS descargados: 200 líneas
+[2026-12-30 04:00:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:00:44] LOGS descargados: 200 líneas
+[2026-12-30 04:01:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:01:48] LOGS descargados: 200 líneas
+[2026-12-30 04:02:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:02:51] LOGS descargados: 200 líneas
+[2026-12-30 04:03:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:03:53] LOGS descargados: 200 líneas
+[2026-12-30 04:04:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:04:57] LOGS descargados: 200 líneas
+[2026-12-30 04:05:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:05:58] LOGS descargados: 200 líneas
+[2026-12-30 04:06:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:07:00] LOGS descargados: 200 líneas
+[2026-12-30 04:08:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:08:00] LOGS descargados: 200 líneas
+[2026-12-30 04:09:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:09:02] LOGS descargados: 200 líneas
+[2026-12-30 04:10:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:10:03] LOGS descargados: 200 líneas
+[2026-12-30 04:11:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:11:05] LOGS descargados: 200 líneas
+[2026-12-30 04:12:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:12:06] LOGS descargados: 200 líneas
+[2026-12-30 04:13:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:13:08] LOGS descargados: 200 líneas
+[2026-12-30 04:14:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:14:10] LOGS descargados: 200 líneas
+[2026-12-30 04:15:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:15:11] LOGS descargados: 200 líneas
+[2026-12-30 04:16:11] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:16:11] LOGS descargados: 200 líneas
+[2026-12-30 04:17:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:17:12] LOGS descargados: 200 líneas
+[2026-12-30 04:18:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:18:14] LOGS descargados: 200 líneas
+[2026-12-30 04:19:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:19:16] LOGS descargados: 200 líneas
+[2026-12-30 04:20:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:20:19] LOGS descargados: 200 líneas
+[2026-12-30 04:21:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:21:20] LOGS descargados: 200 líneas
+[2026-12-30 04:22:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:22:21] LOGS descargados: 200 líneas
+[2026-12-30 04:23:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:23:22] LOGS descargados: 200 líneas
+[2026-12-30 04:24:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:24:24] LOGS descargados: 200 líneas
+[2026-12-30 04:25:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:25:26] LOGS descargados: 200 líneas
+[2026-12-30 04:26:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:26:28] LOGS descargados: 200 líneas
+[2026-12-30 04:27:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:27:28] LOGS descargados: 200 líneas
+[2026-12-30 04:28:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:28:30] LOGS descargados: 200 líneas
+[2026-12-30 04:29:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:29:32] LOGS descargados: 200 líneas
+[2026-12-30 04:30:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:30:33] LOGS descargados: 200 líneas
+[2026-12-30 04:31:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:31:35] LOGS descargados: 200 líneas
+[2026-12-30 04:32:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:32:40] LOGS descargados: 200 líneas
+[2026-12-30 04:33:40] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:33:41] LOGS descargados: 200 líneas
+[2026-12-30 04:34:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:34:42] LOGS descargados: 200 líneas
+[2026-12-30 04:35:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:35:43] LOGS descargados: 200 líneas
+[2026-12-30 04:36:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:36:47] LOGS descargados: 200 líneas
+[2026-12-30 04:37:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:37:48] LOGS descargados: 200 líneas
+[2026-12-30 04:38:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:38:54] LOGS descargados: 200 líneas
+[2026-12-30 04:39:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:40:17] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 04:41:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:41:19] LOGS descargados: 200 líneas
+[2026-12-30 04:42:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:42:21] LOGS descargados: 200 líneas
+[2026-12-30 04:43:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:43:22] LOGS descargados: 200 líneas
+[2026-12-30 04:44:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:44:24] LOGS descargados: 200 líneas
+[2026-12-30 04:45:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:45:25] LOGS descargados: 200 líneas
+[2026-12-30 04:46:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:46:54] LOGS descargados: 200 líneas
+[2026-12-30 04:47:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:47:55] LOGS descargados: 200 líneas
+[2026-12-30 04:48:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:48:55] LOGS descargados: 200 líneas
+[2026-12-30 04:49:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:49:56] LOGS descargados: 200 líneas
+[2026-12-30 04:50:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:50:58] LOGS descargados: 200 líneas
+[2026-12-30 04:51:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:51:59] LOGS descargados: 200 líneas
+[2026-12-30 04:52:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:52:59] LOGS descargados: 200 líneas
+[2026-12-30 04:54:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:54:00] LOGS descargados: 200 líneas
+[2026-12-30 04:55:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:55:01] LOGS descargados: 200 líneas
+[2026-12-30 04:56:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:56:02] LOGS descargados: 200 líneas
+[2026-12-30 04:57:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:57:04] LOGS descargados: 200 líneas
+[2026-12-30 04:58:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:58:06] LOGS descargados: 200 líneas
+[2026-12-30 04:59:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 04:59:09] LOGS descargados: 200 líneas
+[2026-12-30 05:00:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:00:10] LOGS descargados: 200 líneas
+[2026-12-30 05:01:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:01:12] LOGS descargados: 200 líneas
+[2026-12-30 05:02:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:02:13] LOGS descargados: 200 líneas
+[2026-12-30 05:03:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:03:14] LOGS descargados: 200 líneas
+[2026-12-30 05:04:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:04:15] LOGS descargados: 200 líneas
+[2026-12-30 05:05:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:05:16] LOGS descargados: 200 líneas
+[2026-12-30 05:06:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:06:17] LOGS descargados: 200 líneas
+[2026-12-30 05:07:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:07:20] LOGS descargados: 200 líneas
+[2026-12-30 05:08:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:08:21] LOGS descargados: 200 líneas
+[2026-12-30 05:09:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:09:23] LOGS descargados: 200 líneas
+[2026-12-30 05:10:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:10:27] LOGS descargados: 200 líneas
+[2026-12-30 05:11:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:11:29] LOGS descargados: 200 líneas
+[2026-12-30 05:12:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:12:31] LOGS descargados: 200 líneas
+[2026-12-30 05:13:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:13:33] LOGS descargados: 200 líneas
+[2026-12-30 05:14:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:14:34] LOGS descargados: 200 líneas
+[2026-12-30 05:15:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:15:36] LOGS descargados: 200 líneas
+[2026-12-30 05:16:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:16:43] LOGS descargados: 200 líneas
+[2026-12-30 05:17:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:17:49] LOGS descargados: 200 líneas
+[2026-12-30 05:18:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:18:59] LOGS descargados: 200 líneas
+[2026-12-30 05:20:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:20:06] LOGS descargados: 200 líneas
+[2026-12-30 05:21:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:21:09] LOGS descargados: 200 líneas
+[2026-12-30 05:22:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:22:19] LOGS descargados: 200 líneas
+[2026-12-30 05:23:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:23:21] LOGS descargados: 200 líneas
+[2026-12-30 05:24:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:24:29] LOGS descargados: 200 líneas
+[2026-12-30 05:25:33] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:25:35] LOGS descargados: 200 líneas
+[2026-12-30 05:26:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:26:40] LOGS descargados: 200 líneas
+[2026-12-30 05:27:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:27:41] LOGS descargados: 200 líneas
+[2026-12-30 05:28:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:28:45] LOGS descargados: 200 líneas
+[2026-12-30 05:29:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:29:47] LOGS descargados: 200 líneas
+[2026-12-30 05:30:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:30:50] LOGS descargados: 200 líneas
+[2026-12-30 05:31:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:31:53] LOGS descargados: 200 líneas
+[2026-12-30 05:32:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:32:56] LOGS descargados: 200 líneas
+[2026-12-30 05:33:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:34:00] LOGS descargados: 200 líneas
+[2026-12-30 05:35:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:35:07] LOGS descargados: 200 líneas
+[2026-12-30 05:36:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:36:09] LOGS descargados: 200 líneas
+[2026-12-30 05:37:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:37:13] LOGS descargados: 200 líneas
+[2026-12-30 05:38:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:38:15] LOGS descargados: 200 líneas
+[2026-12-30 05:39:15] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 05:39:38] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 05:40:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:40:42] LOGS descargados: 200 líneas
+[2026-12-30 05:41:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:41:46] LOGS descargados: 200 líneas
+[2026-12-30 05:42:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:42:47] LOGS descargados: 200 líneas
+[2026-12-30 05:43:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:43:50] LOGS descargados: 200 líneas
+[2026-12-30 05:44:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:44:51] LOGS descargados: 200 líneas
+[2026-12-30 05:45:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:45:56] LOGS descargados: 200 líneas
+[2026-12-30 05:46:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:47:02] LOGS descargados: 200 líneas
+[2026-12-30 05:48:30] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 05:48:42] LOGS descargados: 200 líneas
+[2026-12-30 05:50:04] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 05:50:34] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 05:51:59] ERROR TimeoutError: The read operation timed out
+[2026-12-30 05:52:30] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 05:53:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:53:41] LOGS descargados: 200 líneas
+[2026-12-30 05:54:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:54:45] LOGS descargados: 200 líneas
+[2026-12-30 05:55:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:56:07] LOGS descargados: 200 líneas
+[2026-12-30 05:57:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:57:22] LOGS ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 05:58:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:58:28] LOGS descargados: 200 líneas
+[2026-12-30 05:59:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 05:59:59] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 06:00:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:01:05] LOGS descargados: 200 líneas
+[2026-12-30 06:02:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:02:07] LOGS descargados: 200 líneas
+[2026-12-30 06:03:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:03:11] LOGS descargados: 200 líneas
+[2026-12-30 06:04:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:04:14] LOGS descargados: 200 líneas
+[2026-12-30 06:05:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:05:18] LOGS descargados: 200 líneas
+[2026-12-30 06:06:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:06:22] LOGS descargados: 200 líneas
+[2026-12-30 06:07:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:07:28] LOGS descargados: 200 líneas
+[2026-12-30 06:08:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:08:35] LOGS descargados: 200 líneas
+[2026-12-30 06:09:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:09:37] LOGS descargados: 200 líneas
+[2026-12-30 06:10:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:10:47] LOGS descargados: 200 líneas
+[2026-12-30 06:11:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:11:54] LOGS descargados: 200 líneas
+[2026-12-30 06:12:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:12:56] LOGS descargados: 200 líneas
+[2026-12-30 06:13:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:13:59] LOGS descargados: 200 líneas
+[2026-12-30 06:15:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:15:01] LOGS descargados: 200 líneas
+[2026-12-30 06:16:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:16:04] LOGS descargados: 200 líneas
+[2026-12-30 06:17:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:17:07] LOGS descargados: 200 líneas
+[2026-12-30 06:18:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:18:19] LOGS descargados: 200 líneas
+[2026-12-30 06:19:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:19:24] LOGS descargados: 200 líneas
+[2026-12-30 06:20:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:20:26] LOGS descargados: 200 líneas
+[2026-12-30 06:21:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:21:29] LOGS descargados: 200 líneas
+[2026-12-30 06:22:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:22:34] LOGS descargados: 200 líneas
+[2026-12-30 06:23:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:23:39] LOGS descargados: 200 líneas
+[2026-12-30 06:24:40] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:24:40] LOGS descargados: 200 líneas
+[2026-12-30 06:25:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:25:45] LOGS descargados: 200 líneas
+[2026-12-30 06:26:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:26:47] LOGS descargados: 200 líneas
+[2026-12-30 06:27:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:27:48] LOGS descargados: 200 líneas
+[2026-12-30 06:28:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:28:49] LOGS descargados: 200 líneas
+[2026-12-30 06:29:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:29:51] LOGS descargados: 200 líneas
+[2026-12-30 06:30:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:30:52] LOGS descargados: 200 líneas
+[2026-12-30 06:31:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:31:58] LOGS descargados: 200 líneas
+[2026-12-30 06:33:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:33:24] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 06:34:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:34:28] LOGS descargados: 200 líneas
+[2026-12-30 06:35:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:35:30] LOGS descargados: 200 líneas
+[2026-12-30 06:36:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:36:32] LOGS descargados: 200 líneas
+[2026-12-30 06:37:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:37:33] LOGS descargados: 200 líneas
+[2026-12-30 06:38:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:38:37] LOGS descargados: 200 líneas
+[2026-12-30 06:39:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:39:38] LOGS descargados: 200 líneas
+[2026-12-30 06:40:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:40:40] LOGS descargados: 200 líneas
+[2026-12-30 06:41:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:41:45] LOGS descargados: 200 líneas
+[2026-12-30 06:42:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:42:56] LOGS ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 06:43:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:44:02] LOGS descargados: 200 líneas
+[2026-12-30 06:45:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:45:04] LOGS descargados: 200 líneas
+[2026-12-30 06:46:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:46:16] LOGS descargados: 200 líneas
+[2026-12-30 06:47:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:47:20] LOGS descargados: 200 líneas
+[2026-12-30 06:48:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:48:22] LOGS descargados: 200 líneas
+[2026-12-30 06:49:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:49:24] LOGS descargados: 200 líneas
+[2026-12-30 06:50:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:50:30] LOGS descargados: 200 líneas
+[2026-12-30 06:51:50] ERROR <urlopen error [Errno -2] Name or service not known>
+[2026-12-30 06:51:58] LOGS descargados: 200 líneas
+[2026-12-30 06:53:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:53:11] LOGS descargados: 200 líneas
+[2026-12-30 06:54:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:54:16] LOGS descargados: 200 líneas
+[2026-12-30 06:55:19] ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 06:55:20] LOGS descargados: 200 líneas
+[2026-12-30 06:56:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:56:44] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 06:57:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:57:45] LOGS descargados: 200 líneas
+[2026-12-30 06:58:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:58:48] LOGS descargados: 200 líneas
+[2026-12-30 06:59:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 06:59:53] LOGS descargados: 200 líneas
+[2026-12-30 07:00:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:00:55] LOGS descargados: 200 líneas
+[2026-12-30 07:02:12] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 07:02:13] LOGS descargados: 200 líneas
+[2026-12-30 07:03:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:03:14] LOGS descargados: 200 líneas
+[2026-12-30 07:04:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:04:24] LOGS descargados: 200 líneas
+[2026-12-30 07:05:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:05:37] LOGS descargados: 200 líneas
+[2026-12-30 07:06:37] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 07:06:43] LOGS descargados: 200 líneas
+[2026-12-30 07:07:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:07:50] LOGS descargados: 200 líneas
+[2026-12-30 07:08:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:09:06] LOGS descargados: 200 líneas
+[2026-12-30 07:10:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:10:12] LOGS descargados: 200 líneas
+[2026-12-30 07:11:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:11:14] LOGS descargados: 200 líneas
+[2026-12-30 07:12:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:12:21] LOGS descargados: 200 líneas
+[2026-12-30 07:13:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:13:39] LOGS descargados: 200 líneas
+[2026-12-30 07:14:40] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:14:43] LOGS descargados: 200 líneas
+[2026-12-30 07:15:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:15:44] LOGS descargados: 200 líneas
+[2026-12-30 07:16:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:16:47] LOGS descargados: 200 líneas
+[2026-12-30 07:17:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:17:48] LOGS descargados: 200 líneas
+[2026-12-30 07:18:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:18:49] LOGS descargados: 200 líneas
+[2026-12-30 07:19:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:19:50] LOGS descargados: 200 líneas
+[2026-12-30 07:20:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:20:51] LOGS descargados: 200 líneas
+[2026-12-30 07:21:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:21:54] LOGS descargados: 200 líneas
+[2026-12-30 07:22:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:22:56] LOGS descargados: 200 líneas
+[2026-12-30 07:23:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:24:00] LOGS descargados: 200 líneas
+[2026-12-30 07:25:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:25:01] LOGS descargados: 200 líneas
+[2026-12-30 07:26:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:26:02] LOGS descargados: 200 líneas
+[2026-12-30 07:27:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:27:08] LOGS descargados: 200 líneas
+[2026-12-30 07:28:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:28:18] LOGS descargados: 200 líneas
+[2026-12-30 07:29:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:29:20] LOGS descargados: 200 líneas
+[2026-12-30 07:30:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:30:24] LOGS descargados: 200 líneas
+[2026-12-30 07:31:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:31:25] LOGS descargados: 200 líneas
+[2026-12-30 07:32:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:32:27] LOGS descargados: 200 líneas
+[2026-12-30 07:33:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:33:30] LOGS descargados: 200 líneas
+[2026-12-30 07:34:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:34:55] LOGS descargados: 200 líneas
+[2026-12-30 07:36:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:36:06] LOGS descargados: 200 líneas
+[2026-12-30 07:37:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:37:08] LOGS descargados: 200 líneas
+[2026-12-30 07:38:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:38:09] LOGS descargados: 200 líneas
+[2026-12-30 07:39:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:39:11] LOGS descargados: 200 líneas
+[2026-12-30 07:40:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:40:13] LOGS descargados: 200 líneas
+[2026-12-30 07:41:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:41:15] LOGS descargados: 200 líneas
+[2026-12-30 07:42:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:42:22] LOGS descargados: 200 líneas
+[2026-12-30 07:43:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:43:25] LOGS descargados: 200 líneas
+[2026-12-30 07:44:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:44:44] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 07:45:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:46:03] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 07:47:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:47:09] LOGS descargados: 200 líneas
+[2026-12-30 07:48:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:48:14] LOGS descargados: 200 líneas
+[2026-12-30 07:49:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:49:28] LOGS descargados: 200 líneas
+[2026-12-30 07:50:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:50:45] LOGS descargados: 200 líneas
+[2026-12-30 07:51:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:51:47] LOGS descargados: 200 líneas
+[2026-12-30 07:52:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:52:52] LOGS descargados: 200 líneas
+[2026-12-30 07:53:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:54:13] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 07:55:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:55:49] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 07:57:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:57:04] LOGS descargados: 200 líneas
+[2026-12-30 07:58:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:58:35] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 07:59:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 07:59:54] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 08:01:14] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:01:15] LOGS descargados: 200 líneas
+[2026-12-30 08:02:39] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:03:08] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:04:26] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:04:30] LOGS descargados: 200 líneas
+[2026-12-30 08:05:30] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 08:05:45] LOGS ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 08:07:01] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:07:22] LOGS descargados: 200 líneas
+[2026-12-30 08:08:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:08:23] LOGS descargados: 200 líneas
+[2026-12-30 08:09:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:09:24] LOGS descargados: 200 líneas
+[2026-12-30 08:10:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:10:39] LOGS descargados: 200 líneas
+[2026-12-30 08:11:40] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:11:41] LOGS descargados: 200 líneas
+[2026-12-30 08:12:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:12:43] LOGS descargados: 200 líneas
+[2026-12-30 08:13:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:13:44] LOGS descargados: 200 líneas
+[2026-12-30 08:14:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:14:49] LOGS descargados: 200 líneas
+[2026-12-30 08:15:58] ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 08:16:00] LOGS descargados: 200 líneas
+[2026-12-30 08:17:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:17:02] LOGS descargados: 200 líneas
+[2026-12-30 08:18:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:18:07] LOGS descargados: 200 líneas
+[2026-12-30 08:19:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:19:12] LOGS descargados: 200 líneas
+[2026-12-30 08:20:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:20:47] LOGS descargados: 200 líneas
+[2026-12-30 08:21:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:22:14] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 08:23:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:23:31] LOGS descargados: 200 líneas
+[2026-12-30 08:24:46] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:25:03] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:26:20] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:26:33] LOGS ERROR RemoteDisconnected: Remote end closed connection without response
+[2026-12-30 08:27:37] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 08:27:59] LOGS descargados: 200 líneas
+[2026-12-30 08:29:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:30:22] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 08:31:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:31:24] LOGS ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 08:32:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:32:31] LOGS descargados: 200 líneas
+[2026-12-30 08:33:49] ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 08:33:54] LOGS ERROR <urlopen error [Errno 113] No route to host>
+[2026-12-30 08:35:12] ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 08:35:43] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 08:37:13] ERROR <urlopen error timed out>
+[2026-12-30 08:37:43] LOGS ERROR <urlopen error timed out>
+[2026-12-30 08:38:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:38:44] LOGS descargados: 200 líneas
+[2026-12-30 08:39:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:39:49] LOGS descargados: 200 líneas
+[2026-12-30 08:40:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:40:49] LOGS descargados: 200 líneas
+[2026-12-30 08:41:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:42:00] LOGS descargados: 200 líneas
+[2026-12-30 08:43:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:43:04] LOGS descargados: 200 líneas
+[2026-12-30 08:44:04] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:44:05] LOGS descargados: 200 líneas
+[2026-12-30 08:45:21] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 08:45:23] LOGS descargados: 200 líneas
+[2026-12-30 08:46:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:46:24] LOGS descargados: 200 líneas
+[2026-12-30 08:47:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:47:25] LOGS descargados: 200 líneas
+[2026-12-30 08:48:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:48:26] LOGS descargados: 200 líneas
+[2026-12-30 08:49:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:49:27] LOGS descargados: 200 líneas
+[2026-12-30 08:50:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:50:28] LOGS descargados: 200 líneas
+[2026-12-30 08:51:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:51:29] LOGS descargados: 200 líneas
+[2026-12-30 08:52:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:52:31] LOGS descargados: 200 líneas
+[2026-12-30 08:53:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:53:33] LOGS descargados: 200 líneas
+[2026-12-30 08:54:33] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:54:33] LOGS descargados: 200 líneas
+[2026-12-30 08:55:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:55:40] LOGS descargados: 200 líneas
+[2026-12-30 08:56:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:56:51] LOGS descargados: 200 líneas
+[2026-12-30 08:57:59] ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 08:58:18] LOGS descargados: 200 líneas
+[2026-12-30 08:59:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 08:59:21] LOGS descargados: 200 líneas
+[2026-12-30 09:00:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:00:22] LOGS descargados: 200 líneas
+[2026-12-30 09:01:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:01:24] LOGS descargados: 200 líneas
+[2026-12-30 09:02:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:02:27] LOGS descargados: 200 líneas
+[2026-12-30 09:03:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:03:30] LOGS descargados: 200 líneas
+[2026-12-30 09:04:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:04:33] LOGS descargados: 200 líneas
+[2026-12-30 09:05:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:05:40] LOGS descargados: 200 líneas
+[2026-12-30 09:06:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:06:41] LOGS descargados: 200 líneas
+[2026-12-30 09:07:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:07:43] LOGS descargados: 200 líneas
+[2026-12-30 09:08:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:08:43] LOGS descargados: 200 líneas
+[2026-12-30 09:09:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:09:44] LOGS descargados: 200 líneas
+[2026-12-30 09:10:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:10:47] LOGS descargados: 200 líneas
+[2026-12-30 09:11:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:11:49] LOGS descargados: 200 líneas
+[2026-12-30 09:12:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:12:53] LOGS descargados: 200 líneas
+[2026-12-30 09:13:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:13:58] LOGS descargados: 200 líneas
+[2026-12-30 09:14:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:15:00] LOGS descargados: 200 líneas
+[2026-12-30 09:16:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:16:01] LOGS descargados: 200 líneas
+[2026-12-30 09:17:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:17:04] LOGS descargados: 200 líneas
+[2026-12-30 09:18:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:18:12] LOGS descargados: 200 líneas
+[2026-12-30 09:19:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:19:13] LOGS descargados: 200 líneas
+[2026-12-30 09:20:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:20:16] LOGS descargados: 200 líneas
+[2026-12-30 09:21:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:21:18] LOGS descargados: 200 líneas
+[2026-12-30 09:22:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:22:20] LOGS descargados: 200 líneas
+[2026-12-30 09:23:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:23:21] LOGS descargados: 200 líneas
+[2026-12-30 09:24:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:24:24] LOGS descargados: 200 líneas
+[2026-12-30 09:25:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:25:27] LOGS descargados: 200 líneas
+[2026-12-30 09:26:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:26:28] LOGS descargados: 200 líneas
+[2026-12-30 09:27:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:27:33] LOGS descargados: 200 líneas
+[2026-12-30 09:28:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:28:35] LOGS descargados: 200 líneas
+[2026-12-30 09:29:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:29:49] LOGS descargados: 200 líneas
+[2026-12-30 09:30:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:30:52] LOGS descargados: 200 líneas
+[2026-12-30 09:32:12] ERROR TimeoutError: The read operation timed out
+[2026-12-30 09:32:15] LOGS descargados: 200 líneas
+[2026-12-30 09:33:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:33:21] LOGS descargados: 200 líneas
+[2026-12-30 09:34:21] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 09:34:33] LOGS descargados: 200 líneas
+[2026-12-30 09:35:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:35:37] LOGS descargados: 200 líneas
+[2026-12-30 09:36:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:36:39] LOGS descargados: 200 líneas
+[2026-12-30 09:37:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:37:42] LOGS descargados: 200 líneas
+[2026-12-30 09:38:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:38:47] LOGS descargados: 200 líneas
+[2026-12-30 09:39:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:39:49] LOGS descargados: 200 líneas
+[2026-12-30 09:40:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:40:56] LOGS descargados: 200 líneas
+[2026-12-30 09:41:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:42:02] LOGS descargados: 200 líneas
+[2026-12-30 09:43:06] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:43:07] LOGS descargados: 200 líneas
+[2026-12-30 09:44:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:44:17] LOGS descargados: 200 líneas
+[2026-12-30 09:45:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:45:18] LOGS descargados: 200 líneas
+[2026-12-30 09:46:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:46:21] LOGS descargados: 200 líneas
+[2026-12-30 09:47:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:47:28] LOGS descargados: 200 líneas
+[2026-12-30 09:48:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:48:37] LOGS descargados: 200 líneas
+[2026-12-30 09:49:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:49:39] LOGS descargados: 200 líneas
+[2026-12-30 09:50:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:50:44] LOGS descargados: 200 líneas
+[2026-12-30 09:51:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:51:46] LOGS descargados: 200 líneas
+[2026-12-30 09:52:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:53:05] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 09:54:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:54:09] LOGS descargados: 200 líneas
+[2026-12-30 09:55:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:55:11] LOGS descargados: 200 líneas
+[2026-12-30 09:56:11] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:56:13] LOGS descargados: 200 líneas
+[2026-12-30 09:57:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:57:21] LOGS descargados: 200 líneas
+[2026-12-30 09:58:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:58:24] LOGS descargados: 200 líneas
+[2026-12-30 09:59:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 09:59:25] LOGS descargados: 200 líneas
+[2026-12-30 10:00:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:00:26] LOGS descargados: 200 líneas
+[2026-12-30 10:01:27] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:01:43] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 10:02:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:03:10] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 10:04:10] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:04:13] LOGS descargados: 200 líneas
+[2026-12-30 10:05:35] ERROR TimeoutError: The read operation timed out
+[2026-12-30 10:05:37] LOGS descargados: 200 líneas
+[2026-12-30 10:06:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:06:38] LOGS descargados: 200 líneas
+[2026-12-30 10:07:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:07:42] LOGS descargados: 200 líneas
+[2026-12-30 10:08:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:08:47] LOGS descargados: 200 líneas
+[2026-12-30 10:09:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:09:51] LOGS descargados: 200 líneas
+[2026-12-30 10:10:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:10:58] LOGS descargados: 200 líneas
+[2026-12-30 10:11:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:11:59] LOGS descargados: 200 líneas
+[2026-12-30 10:13:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:13:00] LOGS descargados: 200 líneas
+[2026-12-30 10:14:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:14:03] LOGS descargados: 200 líneas
+[2026-12-30 10:15:03] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:15:05] LOGS descargados: 200 líneas
+[2026-12-30 10:16:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:16:07] LOGS descargados: 200 líneas
+[2026-12-30 10:17:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:17:16] LOGS descargados: 200 líneas
+[2026-12-30 10:18:16] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:18:20] LOGS descargados: 200 líneas
+[2026-12-30 10:19:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:19:22] LOGS descargados: 200 líneas
+[2026-12-30 10:20:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:20:24] LOGS descargados: 200 líneas
+[2026-12-30 10:21:36] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:21:39] LOGS descargados: 200 líneas
+[2026-12-30 10:22:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:22:45] LOGS descargados: 200 líneas
+[2026-12-30 10:23:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:23:46] LOGS descargados: 200 líneas
+[2026-12-30 10:24:46] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 10:24:52] LOGS descargados: 200 líneas
+[2026-12-30 10:25:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:25:58] LOGS descargados: 200 líneas
+[2026-12-30 10:26:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:26:59] LOGS descargados: 200 líneas
+[2026-12-30 10:28:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:28:03] LOGS descargados: 200 líneas
+[2026-12-30 10:29:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:29:20] LOGS ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 10:30:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:30:22] LOGS descargados: 200 líneas
+[2026-12-30 10:31:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:31:28] LOGS descargados: 200 líneas
+[2026-12-30 10:32:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:32:45] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 10:33:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:33:58] LOGS descargados: 200 líneas
+[2026-12-30 10:34:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:35:00] LOGS descargados: 200 líneas
+[2026-12-30 10:36:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:36:01] LOGS descargados: 200 líneas
+[2026-12-30 10:37:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:37:04] LOGS descargados: 200 líneas
+[2026-12-30 10:38:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:38:17] LOGS descargados: 200 líneas
+[2026-12-30 10:39:33] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 10:39:51] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 10:40:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:41:14] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 10:42:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:42:18] LOGS descargados: 200 líneas
+[2026-12-30 10:43:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:43:20] LOGS descargados: 200 líneas
+[2026-12-30 10:44:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:44:25] LOGS descargados: 200 líneas
+[2026-12-30 10:45:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:45:31] LOGS descargados: 200 líneas
+[2026-12-30 10:46:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:46:33] LOGS descargados: 200 líneas
+[2026-12-30 10:47:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:47:40] LOGS descargados: 200 líneas
+[2026-12-30 10:48:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:48:48] LOGS descargados: 200 líneas
+[2026-12-30 10:49:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:50:12] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 10:51:13] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:51:15] LOGS descargados: 200 líneas
+[2026-12-30 10:52:17] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:52:18] LOGS descargados: 200 líneas
+[2026-12-30 10:53:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:53:21] LOGS descargados: 200 líneas
+[2026-12-30 10:54:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:54:31] LOGS descargados: 200 líneas
+[2026-12-30 10:55:33] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:55:34] LOGS descargados: 200 líneas
+[2026-12-30 10:56:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:56:37] LOGS descargados: 200 líneas
+[2026-12-30 10:57:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:57:38] LOGS descargados: 200 líneas
+[2026-12-30 10:58:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:58:48] LOGS descargados: 200 líneas
+[2026-12-30 10:59:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 10:59:50] LOGS descargados: 200 líneas
+[2026-12-30 11:00:51] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:00:52] LOGS descargados: 200 líneas
+[2026-12-30 11:01:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:01:55] LOGS descargados: 200 líneas
+[2026-12-30 11:02:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:02:57] LOGS descargados: 200 líneas
+[2026-12-30 11:03:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:03:59] LOGS descargados: 200 líneas
+[2026-12-30 11:05:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:05:08] LOGS descargados: 200 líneas
+[2026-12-30 11:06:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:06:10] LOGS descargados: 200 líneas
+[2026-12-30 11:07:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:07:20] LOGS descargados: 200 líneas
+[2026-12-30 11:08:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:08:25] LOGS descargados: 200 líneas
+[2026-12-30 11:09:29] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:09:30] LOGS descargados: 200 líneas
+[2026-12-30 11:10:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:10:32] LOGS descargados: 200 líneas
+[2026-12-30 11:11:33] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:11:37] LOGS descargados: 200 líneas
+[2026-12-30 11:12:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:12:38] LOGS descargados: 200 líneas
+[2026-12-30 11:13:38] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:13:39] LOGS descargados: 200 líneas
+[2026-12-30 11:14:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:14:41] LOGS descargados: 200 líneas
+[2026-12-30 11:15:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:15:43] LOGS descargados: 200 líneas
+[2026-12-30 11:16:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:16:46] LOGS descargados: 200 líneas
+[2026-12-30 11:17:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:17:47] LOGS descargados: 200 líneas
+[2026-12-30 11:18:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:18:48] LOGS descargados: 200 líneas
+[2026-12-30 11:19:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:19:49] LOGS descargados: 200 líneas
+[2026-12-30 11:20:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:20:50] LOGS descargados: 200 líneas
+[2026-12-30 11:21:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:21:57] LOGS descargados: 200 líneas
+[2026-12-30 11:23:00] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:23:05] LOGS descargados: 200 líneas
+[2026-12-30 11:24:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:24:06] LOGS descargados: 200 líneas
+[2026-12-30 11:25:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:25:07] LOGS descargados: 200 líneas
+[2026-12-30 11:26:09] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:26:10] LOGS descargados: 200 líneas
+[2026-12-30 11:27:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:27:53] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 11:28:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:28:57] LOGS descargados: 200 líneas
+[2026-12-30 11:30:03] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 11:30:08] LOGS descargados: 200 líneas
+[2026-12-30 11:31:29] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 11:31:41] LOGS descargados: 200 líneas
+[2026-12-30 11:32:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:32:42] LOGS descargados: 200 líneas
+[2026-12-30 11:33:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:33:49] LOGS descargados: 200 líneas
+[2026-12-30 11:34:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:35:02] LOGS descargados: 200 líneas
+[2026-12-30 11:36:14] ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 11:36:18] LOGS descargados: 200 líneas
+[2026-12-30 11:37:28] ERROR <urlopen error [Errno 113] No route to host>
+[2026-12-30 11:37:38] LOGS ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 11:38:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:38:44] LOGS descargados: 200 líneas
+[2026-12-30 11:39:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:39:45] LOGS descargados: 200 líneas
+[2026-12-30 11:40:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:40:46] LOGS descargados: 200 líneas
+[2026-12-30 11:41:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:41:49] LOGS descargados: 200 líneas
+[2026-12-30 11:42:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:42:51] LOGS descargados: 200 líneas
+[2026-12-30 11:43:51] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-30 11:43:51] LOGS descargados: 1 líneas
+[2026-12-30 11:44:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:44:54] LOGS descargados: 16 líneas
+[2026-12-30 11:45:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:45:55] LOGS descargados: 16 líneas
+[2026-12-30 11:46:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:46:56] LOGS descargados: 32 líneas
+[2026-12-30 11:47:57] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:47:57] LOGS descargados: 40 líneas
+[2026-12-30 11:48:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:48:58] LOGS descargados: 56 líneas
+[2026-12-30 11:50:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:50:03] LOGS descargados: 64 líneas
+[2026-12-30 11:51:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:51:05] LOGS descargados: 77 líneas
+[2026-12-30 11:52:07] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:52:09] LOGS descargados: 80 líneas
+[2026-12-30 11:53:22] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:53:24] LOGS descargados: 96 líneas
+[2026-12-30 11:54:25] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 11:54:26] LOGS descargados: 104 líneas
+[2026-12-30 11:55:26] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-30 11:55:27] LOGS descargados: 1 líneas
+[2026-12-30 11:56:29] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-30 11:56:30] LOGS descargados: 1 líneas
+[2026-12-30 11:57:35] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-30 11:57:35] LOGS descargados: 1 líneas
+[2026-12-30 11:58:36] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-30 11:58:38] LOGS descargados: 1 líneas
+[2026-12-30 11:59:39] OK 200 {"status":"ok","running":false,"mode":"multiplier"}
+[2026-12-30 11:59:41] LOGS descargados: 1 líneas
+[2026-12-30 12:00:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:00:44] LOGS descargados: 8 líneas
+[2026-12-30 12:01:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:01:48] LOGS descargados: 16 líneas
+[2026-12-30 12:02:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:02:51] LOGS descargados: 32 líneas
+[2026-12-30 12:03:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:03:59] LOGS descargados: 40 líneas
+[2026-12-30 12:05:00] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 12:05:08] LOGS descargados: 56 líneas
+[2026-12-30 12:06:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:06:09] LOGS descargados: 64 líneas
+[2026-12-30 12:07:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:07:16] LOGS descargados: 80 líneas
+[2026-12-30 12:08:20] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:08:23] LOGS descargados: 88 líneas
+[2026-12-30 12:09:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:09:25] LOGS descargados: 99 líneas
+[2026-12-30 12:10:25] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 12:10:31] LOGS descargados: 104 líneas
+[2026-12-30 12:11:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:11:43] LOGS descargados: 120 líneas
+[2026-12-30 12:12:44] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:12:46] LOGS descargados: 134 líneas
+[2026-12-30 12:13:46] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:13:48] LOGS descargados: 144 líneas
+[2026-12-30 12:14:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:14:59] LOGS descargados: 160 líneas
+[2026-12-30 12:15:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:16:00] LOGS descargados: 168 líneas
+[2026-12-30 12:17:05] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:17:40] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 12:18:53] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:19:19] LOGS ERROR RemoteDisconnected: Remote end closed connection without response
+[2026-12-30 12:20:25] ERROR <urlopen error [Errno 104] Connection reset by peer>
+[2026-12-30 12:20:48] LOGS descargados: 200 líneas
+[2026-12-30 12:21:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:22:11] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 12:23:33] ERROR TimeoutError: The read operation timed out
+[2026-12-30 12:23:47] LOGS descargados: 200 líneas
+[2026-12-30 12:25:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:25:15] LOGS ERROR <urlopen error [Errno 113] No route to host>
+[2026-12-30 12:26:20] ERROR <urlopen error [Errno 113] No route to host>
+[2026-12-30 12:26:38] LOGS ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 12:27:39] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:27:42] LOGS descargados: 200 líneas
+[2026-12-30 12:28:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:28:45] LOGS descargados: 200 líneas
+[2026-12-30 12:29:45] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:29:47] LOGS descargados: 200 líneas
+[2026-12-30 12:30:47] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:30:49] LOGS descargados: 200 líneas
+[2026-12-30 12:32:09] ERROR <urlopen error _ssl.c:983: The handshake operation timed out>
+[2026-12-30 12:32:13] LOGS descargados: 200 líneas
+[2026-12-30 12:33:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:33:16] LOGS descargados: 200 líneas
+[2026-12-30 12:34:18] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:34:22] LOGS descargados: 200 líneas
+[2026-12-30 12:35:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:35:32] LOGS descargados: 200 líneas
+[2026-12-30 12:36:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:36:34] LOGS descargados: 200 líneas
+[2026-12-30 12:37:35] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:37:39] LOGS descargados: 200 líneas
+[2026-12-30 12:38:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:38:57] LOGS descargados: 200 líneas
+[2026-12-30 12:39:59] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:40:00] LOGS descargados: 200 líneas
+[2026-12-30 12:41:02] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:41:09] LOGS descargados: 200 líneas
+[2026-12-30 12:42:12] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:42:18] LOGS descargados: 200 líneas
+[2026-12-30 12:43:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:43:21] LOGS descargados: 200 líneas
+[2026-12-30 12:44:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:44:23] LOGS descargados: 200 líneas
+[2026-12-30 12:45:23] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:45:24] LOGS descargados: 200 líneas
+[2026-12-30 12:46:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:46:41] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 12:47:43] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:47:47] LOGS descargados: 200 líneas
+[2026-12-30 12:48:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:48:52] LOGS descargados: 200 líneas
+[2026-12-30 12:49:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:50:10] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 12:51:15] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:51:19] LOGS descargados: 200 líneas
+[2026-12-30 12:52:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:52:22] LOGS descargados: 200 líneas
+[2026-12-30 12:53:24] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:53:27] LOGS descargados: 200 líneas
+[2026-12-30 12:54:28] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:54:30] LOGS descargados: 200 líneas
+[2026-12-30 12:55:30] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:55:31] LOGS descargados: 200 líneas
+[2026-12-30 12:56:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:56:36] LOGS descargados: 200 líneas
+[2026-12-30 12:57:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:57:40] LOGS descargados: 200 líneas
+[2026-12-30 12:58:41] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 12:58:42] LOGS descargados: 200 líneas
+[2026-12-30 12:59:56] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:00:16] LOGS ERROR TimeoutError: The read operation timed out
+[2026-12-30 13:01:19] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:01:30] LOGS descargados: 200 líneas
+[2026-12-30 13:02:31] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:02:31] LOGS descargados: 200 líneas
+[2026-12-30 13:03:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:03:33] LOGS descargados: 200 líneas
+[2026-12-30 13:04:34] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:04:34] LOGS descargados: 200 líneas
+[2026-12-30 13:05:40] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:05:47] LOGS descargados: 200 líneas
+[2026-12-30 13:06:48] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:06:49] LOGS descargados: 200 líneas
+[2026-12-30 13:07:49] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:07:50] LOGS descargados: 200 líneas
+[2026-12-30 13:08:52] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:08:53] LOGS descargados: 200 líneas
+[2026-12-30 13:09:55] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:09:57] LOGS descargados: 200 líneas
+[2026-12-30 13:10:58] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:10:59] LOGS descargados: 200 líneas
+[2026-12-30 13:11:59] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 13:12:07] LOGS descargados: 200 líneas
+[2026-12-30 13:13:08] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:13:10] LOGS descargados: 200 líneas
+[2026-12-30 13:14:10] ERROR <urlopen error [Errno 101] Network is unreachable>
+[2026-12-30 13:14:21] LOGS descargados: 200 líneas
+[2026-12-30 13:15:21] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:15:25] LOGS descargados: 200 líneas
+[2026-12-30 13:16:26] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:16:28] LOGS descargados: 200 líneas
+[2026-12-30 13:17:32] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:17:37] LOGS descargados: 200 líneas
+[2026-12-30 13:18:37] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:18:39] LOGS descargados: 200 líneas
+[2026-12-30 13:19:42] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:19:49] LOGS descargados: 200 líneas
+[2026-12-30 13:20:50] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:20:52] LOGS descargados: 200 líneas
+[2026-12-30 13:21:54] OK 200 {"status":"ok","running":true,"mode":"multiplier"}
+[2026-12-30 13:21:56] LOGS descargados: 200 líneas
+[2026-12-30 13:23:01] OK 200 {"status":"ok","running":true,"mode":"multiplier"}

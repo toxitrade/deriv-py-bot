@@ -301,6 +301,9 @@ class MultiplierBot:
     # WebSocket helpers
     # ------------------------------------------------------------------
     async def _send(self, ws, msg: dict) -> dict:
+        # Agregar req_id para rastrear la respuesta (convención de Deriv API)
+        msg = dict(msg)
+        msg.setdefault("req_id", int(time.time() * 1000))
         await ws.send(json.dumps(msg))
         raw = await ws.recv()
         return json.loads(raw)
@@ -417,7 +420,10 @@ class MultiplierBot:
 
     async def buy_multiplier(self, contract_type: str, barrier: float) -> dict:
         """
-        Compra un contrato multiplier.
+        Compra un contrato multiplier siguiendo el patrón de Deriv API:
+        1. Enviar proposal para validar contrato y obtener proposal_id
+        2. Enviar buy con el proposal_id para ejecutar la orden
+
         contract_type: 'CALL' / 'PUT'  →  MULTUP / MULTDOWN
         Usa TP/SL en puntos convertidos a valor monetario.
         """
@@ -430,23 +436,45 @@ class MultiplierBot:
         tp_value = round(self.stake * self.multiplier * tp_pct, 2)
         sl_value = round(self.stake * self.multiplier * sl_pct, 2)
 
-        req = {
-            "buy": "1",
-            "price": self.stake,
-            "parameters": {
-                "amount": self.stake,
-                "basis": "stake",
-                "contract_type": ct,
-                "currency": "USD",
-                "symbol": self.symbol,
-                "multiplier": self.multiplier,
-                "limit_order": {
-                    "take_profit": tp_value,
-                    "stop_loss": sl_value,
-                },
+        # PASO 1: Obtener proposal para validar el contrato
+        proposal_req = {
+            "proposal": 1,
+            "amount": self.stake,
+            "basis": "stake",
+            "contract_type": ct,
+            "currency": "USD",
+            "symbol": self.symbol,
+            "multiplier": self.multiplier,
+            "limit_order": {
+                "take_profit": tp_value,
+                "stop_loss": sl_value,
             },
         }
-        resp = await self._send(self.trading_ws, req)
+        prop_resp = await self._send(self.trading_ws, proposal_req)
+
+        if "error" in prop_resp:
+            self._log("error", f"[PROPOSAL ERROR] {prop_resp.get('error')}")
+            state.last_trade_error_time = time.time()
+            state.position = None
+            return prop_resp
+
+        proposal_id = prop_resp.get("proposal", {}).get("id")
+        if not proposal_id:
+            self._log("error", f"[PROPOSAL ERROR] No proposal id en respuesta: {prop_resp}")
+            state.last_trade_error_time = time.time()
+            state.position = None
+            return {"error": f"No proposal id en respuesta: {prop_resp}"}
+
+        self._log("info", f"[PROPOSAL] id={proposal_id} type={ct} barrier={barrier:.4f} mult={self.multiplier}x")
+
+        # PASO 2: Comprar usando el proposal_id
+        buy_req = {
+            "buy": proposal_id,
+            "price": self.stake,
+        }
+        resp = await self._send(self.trading_ws, buy_req)
+        self._log("verbose", f"[BUY REQUEST] symbol={self.symbol} ct={ct} stake={self.stake} mult={self.multiplier} "
+                         f"tp={tp_value} sl={sl_value} barrier={barrier} proposal_id={proposal_id}")
         return resp
 
     async def sell_contract(self, contract_id: int) -> dict:
