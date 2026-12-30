@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from bot_python.blob_logger import LocalLogHandler, get_local_handler
 from bot_python.binary import HMAFlowBot, state as binary_state
-from bot_python.multiplier_bot import MultiplierBot, state as multiplier_state
+from bot_python.multiplier_bot_1 import MultiplierBot, state as multiplier_state, CONFIG as MULTIPLIER_CONFIG
 
 CONFIG_FILE = "config.json"
 
@@ -66,37 +66,7 @@ _bot_running = False
 
 
 def _build_config() -> dict:
-    mode = _get_env("DERIV_BOT_MODE", "binary").lower()
-    common = {
-        "symbol": _get_env("DERIV_SYMBOL", "1HZ50V"),
-        "stake": float(_get_env("DERIV_STAKE", "10.0")),
-        "demo": True,
-        "hma_period": int(_get_env("DERIV_HMA_PERIOD", "10")),
-        "flow_period": int(_get_env("DERIV_FLOW_PERIOD", "10")),
-        "flow_smooth": int(_get_env("DERIV_FLOW_SMOOTH", "5")),
-        "flow_threshold": float(_get_env("DERIV_FLOW_THRESHOLD", "0.2")),
-        "account_id": _get_env("DERIV_ACCOUNT_ID", ""),
-        "app_id": _get_env("DERIV_APP_ID", ""),
-        "log_level": _get_env("DERIV_LOG_LEVEL", "INFO"),
-        "log_file": _get_env("DERIV_LOG_FILE", "multiplier_bot.log" if mode == "multiplier" else "bot_1hz50v.log"),
-        "token": _get_env("DERIV_TOKEN", ""),
-    }
-    if mode == "multiplier":
-        common.update({
-            "multiplier": int(_get_env("DERIV_MULTIPLIER", "500")),
-            "tp_pct": float(_get_env("DERIV_TP_PCT", "0.008")),
-            "sl_pct": float(_get_env("DERIV_SL_PCT", "0.001")),
-        })
-    else:
-        common.update({
-            "duration": int(_get_env("DERIV_DURATION", "1")),
-            "duration_unit": _get_env("DERIV_DURATION_UNIT", "m"),
-            "martingale_multiplier": float(_get_env("DERIV_MARTINGALE_MULT", "2.0")),
-            "max_martingale_steps": int(_get_env("DERIV_MAX_MARTINGALE_STEPS", "5")),
-            "max_stake": float(_get_env("DERIV_MAX_STAKE", "100.0")),
-            "cooldown_seconds": int(_get_env("DERIV_COOLDOWN_SECONDS", "30")),
-        })
-    return common
+    return dict(MULTIPLIER_CONFIG)
 
 
 def _get_state():

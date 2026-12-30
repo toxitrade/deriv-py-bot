@@ -8,34 +8,34 @@ services:
     # healthCheckPath: /health  # Desactivado para evitar reinicios en free tier
     autoDeploy: "yes"
     envVars:
+      - key: DERIV_SYMBOL
+        value: 1HZ10V
       - key: DERIV_STAKE
-        value: 10.0
+        value: 5.0
+      - key: DERIV_MULTIPLIER
+        value: 75
       - key: DERIV_DEMO
         value: true
-      - key: DERIV_HMA_PERIOD
-        value: 10
-      - key: DERIV_FLOW_PERIOD
-        value: 10
-      - key: DERIV_FLOW_SMOOTH
-        value: 5
-      - key: DERIV_FLOW_THRESHOLD
-        value: 0.2
-      - key: DERIV_DURATION
-        value: 1
-      - key: DERIV_DURATION_UNIT
-        value: m
-      - key: DERIV_MARTINGALE_MULT
-        value: 2.4
-      - key: DERIV_MAX_MARTINGALE_STEPS
-        value: 8
-      - key: DERIV_MULTIPLIER
-        value: 500
-      - key: DERIV_TP_PCT
-        value: 0.008
-      - key: DERIV_SL_PCT
-        value: 0.001
+      - key: DERIV_RSI_PERIOD
+        value: 14
+      - key: DERIV_RSI_OS
+        value: 25
+      - key: DERIV_RSI_OB
+        value: 75
+      - key: DERIV_MOM_TICKS
+        value: 3
+      - key: DERIV_MOM_THRESH
+        value: 0.30
+      - key: DERIV_TP_POINTS
+        value: 0.40
+      - key: DERIV_SL_POINTS
+        value: 0.65
+      - key: DERIV_MAX_HOLD
+        value: 35
       - key: DERIV_LOG_LEVEL
         value: INFO
+      - key: DERIV_LOG_FILE
+        value: multiplier_bot.log
       - key: DERIV_BOT_MODE
         value: multiplier
       # Secretos - configúralos en el dashboard de Render (no se suben a git):
