@@ -344,6 +344,9 @@ class MultiplierBot:
     # WebSocket helpers
     # ------------------------------------------------------------------
     async def _send(self, ws, msg: dict) -> dict:
+        # Agregar req_id para rastrear la respuesta (convención de Deriv API)
+        msg = dict(msg)
+        msg.setdefault("req_id", int(time.time() * 1000))
         await ws.send(json.dumps(msg))
         raw = await ws.recv()
         return json.loads(raw)
@@ -497,9 +500,15 @@ class MultiplierBot:
         }
         prop_resp = await self._send(self.trading_ws, prop_req)
         if "error" in prop_resp:
+            self._log("error", f"[PROPOSAL ERROR] {prop_resp.get('error')}")
+            state.last_trade_error_time = time.time()
+            state.position = None
             return prop_resp
         proposal_id = prop_resp.get("proposal", {}).get("id")
         if not proposal_id:
+            self._log("error", f"[PROPOSAL ERROR] No proposal id en respuesta: {prop_resp}")
+            state.last_trade_error_time = time.time()
+            state.position = None
             return {"error": f"No proposal id en respuesta: {prop_resp}"}
 
         # Paso 2: Buy con el id del proposal
