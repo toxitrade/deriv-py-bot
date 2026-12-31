@@ -336,12 +336,53 @@ class MultiplierBot:
             self._log("warning", "Sin DERIV_TOKEN — modo PAPER (sin operaciones reales)")
             return
 
+        # 1) Obtener URL de trading autenticada vía OTP cuando hay account_id.
+        #    La URL devuelta tiene la forma wss://api.derivws.com/trading/v1/options/ws/demo?otp=...
+        otp_url = None
+        if self.cfg.get("account_id"):
+            try:
+                otp_url = await asyncio.get_running_loop().run_in_executor(
+                    None, self._fetch_otp_url
+                )
+            except Exception as e:
+                self._log("error", f"[AUTH OTP] No se pudo obtener URL OTP: {e}")
+                otp_url = None
+
+        if otp_url:
+            self._log("info", "Conectando a trading WS con OTP (deriv API v1)...")
+            self.trading_ws = await websockets.connect(otp_url)
+            self.trading_ws_url = otp_url
+            state.trading_authenticated = True
+            self._log("info", "[AUTH OK] Sesión autenticada vía OTP")
+            await self.fetch_balance()
+            return
+
+        # 2) Fallback: authorize clásico (modo demo sin account_id)
         app_id = self.cfg.get("app_id") or APP_ID or "1089"
         trading_ws_url = f"wss://ws.derivws.com/websockets/v3?app_id={app_id}"
         self._log("info", f"Conectando a trading WS ({trading_ws_url})...")
         self.trading_ws = await websockets.connect(trading_ws_url)
 
-        auth = await self._send(self.trading_ws, {"authorize": self.token})
+        try:
+            auth = await self._send(self.trading_ws, {"authorize": self.token})
+        except Exception as e:
+            self._log("error", f"[AUTH CONNECT ERROR] Falló el handshake de authorize: {e}")
+            try:
+                await self.trading_ws.close()
+            except Exception:
+                pass
+            self.trading_ws = None
+            state.trading_authenticated = False
+            return
+
+        # Loguear respuesta sin exponer el token
+        authorize_block = auth.get("authorize", {})
+        self._log(
+            "debug",
+            f"[AUTH RESP] msg_type={auth.get('msg_type')} req_id={auth.get('req_id')} "
+            f"error={auth.get('error')} loginid={str(authorize_block.get('loginid',''))[:4]}*** "
+            f"is_virtual={authorize_block.get('is_virtual')}",
+        )
         if auth.get("error") or auth.get("msg_type") != "authorize":
             error = auth.get("error", {}).get("message", "Error de autorización")
             self._log("error", f"[AUTH ERROR] {error}")
