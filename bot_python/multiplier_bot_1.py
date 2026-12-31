@@ -480,6 +480,9 @@ class MultiplierBot:
         # Deriv exige mínimos en limit_order: take_profit >= 0.10 y stop_loss >= 0.21
         tp_value = max(tp_value, 0.10)
         sl_value = max(sl_value, 0.21)
+        # Deriv limita el tamaño del limit_order (en demo lo acepta hasta ~0.98 del stake)
+        tp_value = min(tp_value, round(self.stake * 0.90, 2))
+        sl_value = min(sl_value, round(self.stake * 0.90, 2))
 
         # PASO 1: Obtener proposal para validar el contrato
         proposal_req = {
