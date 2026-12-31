@@ -98,8 +98,8 @@ CONFIG = {
     "rsi_ob": env_float("DERIV_RSI_OB", 75.0),
     "mom_ticks": env_int("DERIV_MOM_TICKS", 3),
     "mom_thresh": env_float("DERIV_MOM_THRESH", 0.30),
-    "tp_pct": env_float("DERIV_TP_PCT", 0.005),
-    "sl_pct": env_float("DERIV_SL_PCT", 0.0025),
+    "tp_points": env_float("DERIV_TP_POINTS", 0.50),
+    "sl_points": env_float("DERIV_SL_POINTS", 1.05),
     "max_hold": env_int("DERIV_MAX_HOLD", 35),
     "account_id": env_str("DERIV_ACCOUNT_ID", ""),
     "app_id": env_str("DERIV_APP_ID", ""),
@@ -279,8 +279,8 @@ class MultiplierBot:
         self.rsi_ob = float(cfg["rsi_ob"])
         self.mom_ticks = int(cfg["mom_ticks"])
         self.mom_thresh = float(cfg["mom_thresh"])
-        self.tp_pct = float(cfg["tp_pct"])
-        self.sl_pct = float(cfg["sl_pct"])
+        self.tp_points = float(cfg["tp_points"])
+        self.sl_points = float(cfg["sl_points"])
         self.max_hold = int(cfg["max_hold"])
 
         self.prices: Deque[float] = deque(maxlen=TICK_BUFFER)
@@ -474,9 +474,12 @@ class MultiplierBot:
         """
         ct = "MULTUP" if contract_type.upper() in ("CALL", "MULTUP", "UP") else "MULTDOWN"
 
-        # Deriv maneja TP/SL como porcentaje del valor del índice
-        tp_value = round(self.stake * self.multiplier * self.tp_pct, 2)
-        sl_value = round(self.stake * self.multiplier * self.sl_pct, 2)
+        price = barrier if barrier > 0 else 1.0
+        tp_pct = self.tp_points / price
+        sl_pct = self.sl_points / price
+
+        tp_value = round(self.stake * self.multiplier * tp_pct, 2)
+        sl_value = round(self.stake * self.multiplier * sl_pct, 2)
         # Deriv exige mínimos en limit_order: take_profit >= 0.10 y stop_loss >= 0.21
         tp_value = max(tp_value, 0.10)
         sl_value = max(sl_value, 0.21)
