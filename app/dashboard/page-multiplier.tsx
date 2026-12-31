@@ -246,31 +246,31 @@ export function MultiplierDashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">Símbolo</label>
-                <input type="text" defaultValue={config?.symbol || status?.current_symbol || 'frxXAUUSD'} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="text" key={config?.symbol} defaultValue={config?.symbol || ''} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">Stake (USD)</label>
-                <input type="number" step="0.01" defaultValue={config?.stake ?? 10} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="number" step="0.01" key={config?.stake} defaultValue={config?.stake != null ? config.stake : ''} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">Multiplicador</label>
-                <input type="number" defaultValue={config?.multiplier ?? 100} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="number" key={config?.multiplier} defaultValue={config?.multiplier != null ? config.multiplier : ''} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">Modo</label>
-                <input type="text" defaultValue={config?.mode || 'multiplier'} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="text" key={config?.mode} defaultValue={config?.mode || ''} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">TP %</label>
-                <input type="number" step="0.001" defaultValue={config?.tp_pct ?? 0.001} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="number" step="0.001" key={config?.tp_pct} defaultValue={config?.tp_pct != null ? config.tp_pct : ''} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">SL %</label>
-                <input type="number" step="0.001" defaultValue={config?.sl_pct ?? 0.001} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="number" step="0.001" key={config?.sl_pct} defaultValue={config?.sl_pct != null ? config.sl_pct : ''} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
               <div>
                 <label className="block text-[10px] text-gray-400 mb-1">Flow umbral</label>
-                <input type="number" step="0.1" defaultValue={config?.flow_threshold ?? 0.7} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
+                <input type="number" step="0.1" key={config?.flow_threshold} defaultValue={config?.flow_threshold != null ? config.flow_threshold : ''} className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs focus:ring-2 focus:ring-green-500 outline-none" />
               </div>
             </div>
           </section>
