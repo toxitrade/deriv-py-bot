@@ -90,7 +90,7 @@ def env_bool(name: str, default: bool) -> bool:
 CONFIG = {
     "symbol": env_str("DERIV_SYMBOL", "1HZ10V"),
     "stake": env_float("DERIV_STAKE", 5.0),
-    "multiplier": env_int("DERIV_MULTIPLIER", 75),
+    "multiplier": env_int("DERIV_MULTIPLIER", 400),
     "demo": env_bool("DERIV_DEMO", True),
     # --- Estrategia RSI + Momentum (mejor backtest 1HZ10V) ---
     "rsi_period": env_int("DERIV_RSI_PERIOD", 14),
