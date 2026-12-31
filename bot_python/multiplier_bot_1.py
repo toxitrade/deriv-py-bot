@@ -314,9 +314,8 @@ class MultiplierBot:
         return json.loads(raw)
 
     async def connect_public(self) -> None:
-        app_id = self.cfg.get("app_id") or APP_ID or "1089"
-        # Endpoint público estándar de Deriv
-        public_ws_url = f"wss://ws.derivws.com/websockets/v3?app_id={app_id}"
+        # Endpoint público estándar de Deriv Options API
+        public_ws_url = "wss://api.derivws.com/trading/v1/options/ws/public"
         self._log("info", f"Conectando a WebSocket público ({public_ws_url})...")
         self.public_ws = await websockets.connect(public_ws_url)
         self._log("info", "WebSocket público conectado")
