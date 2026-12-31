@@ -98,8 +98,8 @@ CONFIG = {
     "rsi_ob": env_float("DERIV_RSI_OB", 75.0),
     "mom_ticks": env_int("DERIV_MOM_TICKS", 3),
     "mom_thresh": env_float("DERIV_MOM_THRESH", 0.30),
-    "tp_points": env_float("DERIV_TP_POINTS", 0.50),
-    "sl_points": env_float("DERIV_SL_POINTS", 1.05),
+    "tp_pct": env_float("DERIV_TP_PCT", 0.00005),
+    "sl_pct": env_float("DERIV_SL_PCT", 0.000105),
     "max_hold": env_int("DERIV_MAX_HOLD", 35),
     "account_id": env_str("DERIV_ACCOUNT_ID", ""),
     "app_id": env_str("DERIV_APP_ID", ""),
@@ -279,8 +279,8 @@ class MultiplierBot:
         self.rsi_ob = float(cfg["rsi_ob"])
         self.mom_ticks = int(cfg["mom_ticks"])
         self.mom_thresh = float(cfg["mom_thresh"])
-        self.tp_points = float(cfg["tp_points"])
-        self.sl_points = float(cfg["sl_points"])
+        self.tp_pct = float(cfg["tp_pct"])
+        self.sl_pct = float(cfg["sl_pct"])
         self.max_hold = int(cfg["max_hold"])
 
         self.prices: Deque[float] = deque(maxlen=TICK_BUFFER)
@@ -475,15 +475,13 @@ class MultiplierBot:
         ct = "MULTUP" if contract_type.upper() in ("CALL", "MULTUP", "UP") else "MULTDOWN"
 
         price = barrier if barrier > 0 else 1.0
-        tp_pct = self.tp_points / price
-        sl_pct = self.sl_points / price
-
-        tp_value = round(self.stake * self.multiplier * tp_pct, 2)
-        sl_value = round(self.stake * self.multiplier * sl_pct, 2)
+        # TP/SL del limit_order en USD: stake * multiplier * porcentaje del índice
+        tp_value = round(self.stake * self.multiplier * self.tp_pct, 2)
+        sl_value = round(self.stake * self.multiplier * self.sl_pct, 2)
         # Deriv exige mínimos en limit_order: take_profit >= 0.10 y stop_loss >= 0.21
         tp_value = max(tp_value, 0.10)
         sl_value = max(sl_value, 0.21)
-        # Deriv limita el tamaño del limit_order (en demo lo acepta hasta ~0.98 del stake)
+        # Deriv limita el tamaño del limit_order (hasta ~0.98 del stake)
         tp_value = min(tp_value, round(self.stake * 0.90, 2))
         sl_value = min(sl_value, round(self.stake * 0.90, 2))
 
@@ -556,11 +554,13 @@ class MultiplierBot:
             hold_time = now_ts - state.open_entry_time
             if state.position == "long":
                 pts = price - state.open_entry_price
+                price_move_pct = pts / state.open_entry_price if state.open_entry_price else 0
             else:
                 pts = state.open_entry_price - price
+                price_move_pct = pts / state.open_entry_price if state.open_entry_price else 0
 
-            tp_hit = pts >= self.tp_points
-            sl_hit = pts <= -self.sl_points
+            tp_hit = price_move_pct >= self.tp_pct
+            sl_hit = price_move_pct <= -self.sl_pct
             time_hit = hold_time >= self.max_hold
 
             if tp_hit:
