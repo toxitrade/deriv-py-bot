@@ -488,7 +488,7 @@ class MultiplierBot:
             "basis": "stake",
             "contract_type": ct,
             "currency": "USD",
-            "symbol": self.symbol,
+            "underlying_symbol": self.symbol,
             "multiplier": self.multiplier,
             "limit_order": {
                 "take_profit": tp_value,
