@@ -480,6 +480,9 @@ class MultiplierBot:
 
         tp_value = round(self.stake * self.multiplier * tp_pct, 2)
         sl_value = round(self.stake * self.multiplier * sl_pct, 2)
+        # Deriv exige mínimo 0.10 en take_profit y stop_loss de limit_order
+        tp_value = max(tp_value, 0.10)
+        sl_value = max(sl_value, 0.10)
 
         # PASO 1: Obtener proposal para validar el contrato
         proposal_req = {
