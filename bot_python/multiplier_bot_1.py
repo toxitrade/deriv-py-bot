@@ -106,6 +106,11 @@ CONFIG = {
     "log_level": env_str("DERIV_LOG_LEVEL", "INFO"),
     "log_file": env_str("DERIV_LOG_FILE", "multiplier_bot.log"),
     "token": env_str("DERIV_TOKEN", "").strip(),
+    # Claves esperadas por main.py / dashboard (este bot no usa HMA/flow)
+    "hma_period": 0,
+    "flow_period": 0,
+    "flow_smooth": 0,
+    "flow_threshold": 0.0,
 }
 
 WARMUP_TICKS = 40
