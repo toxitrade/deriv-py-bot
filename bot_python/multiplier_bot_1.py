@@ -98,9 +98,9 @@ CONFIG = {
     "rsi_ob": env_float("DERIV_RSI_OB", 75.0),
     "mom_ticks": env_int("DERIV_MOM_TICKS", 3),
     "mom_thresh": env_float("DERIV_MOM_THRESH", 0.30),
-    "tp_points": env_float("DERIV_TP_POINTS", 0.50),
-    "sl_points": env_float("DERIV_SL_POINTS", 1.05),
-    "max_hold": env_int("DERIV_MAX_HOLD", 35),
+    "tp_points": env_float("DERIV_TP_POINTS", 0.55),
+    "sl_points": env_float("DERIV_SL_POINTS", 1.40),
+    "max_hold": env_int("DERIV_MAX_HOLD", 120),
     "account_id": env_str("DERIV_ACCOUNT_ID", ""),
     "app_id": env_str("DERIV_APP_ID", ""),
     "log_level": env_str("DERIV_LOG_LEVEL", "INFO"),
@@ -210,7 +210,7 @@ class BotState:
     open_entry_time: float = 0.0
     open_side: Optional[str] = None
     stake: float = 0.0
-    multiplier: int = 75
+    multiplier: int = 400
     daily_pnl: float = 0.0
     trades: List[TradeRecord] = field(default_factory=list)
     ticks_received: int = 0
