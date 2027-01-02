@@ -3,7 +3,7 @@
 Deriv Multiplier Bot — RSI + Momentum (1HZ10V optimizado)
 =========================================================
 - Base: versión con RpcSocket, reconcile y confirm_closed
-- WS: wss://ws.derivws.com/websockets/v3 (authorize) + OTP opcional
+- WS: api.derivws.com options public + OTP trading (como tu versión original)
 - Compra en 2 pasos: proposal → buy
 - TP 0.80 pts / SL 1.50 pts (cumple mínimos Deriv)
 - Multiplier x400 | Stake $5
@@ -300,10 +300,10 @@ class MultiplierBot:
     # ------------------------------------------------------------------
     # Conexión trading: v3 authorize (+ OTP opcional si hay account_id)
     # ------------------------------------------------------------------
-    def _otp_sync(self) -> Optional[str]:
-        """Obtiene URL OTP si DERIV_ACCOUNT_ID está configurado. Opcional."""
+    def _otp_sync(self) -> str:
+        """Obtiene URL del trading WS vía OTP (flujo original que te funcionaba)."""
         if not self.cfg["account_id"]:
-            return None
+            raise ValueError("Falta DERIV_ACCOUNT_ID para OTP")
         headers = {
             "Authorization": "Bearer " + self.token,
             "Content-Type": "application/json",
@@ -316,15 +316,12 @@ class MultiplierBot:
             + "/otp"
         )
         req = urllib.request.Request(url, method="POST", headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                result = json.load(resp)
-            ws_url = result.get("data", {}).get("url")
-            if ws_url and ws_url.startswith("wss://"):
-                return ws_url
-        except Exception as exc:
-            log.warning("OTP no disponible (%s); se usa authorize v3", exc)
-        return None
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            result = json.load(resp)
+        ws_url = result.get("data", {}).get("url")
+        if not ws_url or not str(ws_url).startswith("wss://"):
+            raise ValueError("Respuesta OTP sin URL válida: %s" % result)
+        return ws_url
 
     async def connect_trading(self):
         state.trading_authenticated = False
@@ -332,38 +329,15 @@ class MultiplierBot:
             log.info("Modo PAPER, sin DERIV_TOKEN")
             return
 
-        app_id = self.cfg["app_id"] or "1089"
-        # 1) Intentar OTP si hay account_id
+        # Flujo original: OTP obligatorio para trading
+        log.info("Solicitando OTP de trading...")
         otp_url = await asyncio.to_thread(self._otp_sync)
-        if otp_url:
-            log.info("Conectando trading vía OTP...")
-            ws = await websockets.connect(otp_url, ping_interval=20, ping_timeout=20)
-            self.trading = RpcSocket(ws)
-            state.trading_authenticated = True
-            log.info("[AUTH OK] Trading WS conectado mediante OTP")
-        else:
-            # 2) Flujo estándar v3 + authorize
-            url = f"wss://ws.derivws.com/websockets/v3?app_id={app_id}"
-            log.info("Conectando trading WS v3 %s", url)
-            ws = await websockets.connect(url, ping_interval=20, ping_timeout=20)
-            self.trading = RpcSocket(ws)
-            auth = await self.trading.request({"authorize": self.token})
-            if auth.get("error") or auth.get("msg_type") != "authorize":
-                err = auth.get("error", {}).get("message", auth)
-                log.error("[AUTH ERROR] %s", err)
-                await self.trading.close()
-                self.trading = None
-                state.trading_authenticated = False
-                return
-            account = auth.get("authorize", {})
-            log.info(
-                "[AUTH OK] Cuenta %s (virtual=%s)",
-                account.get("loginid", "?"),
-                account.get("is_virtual", False),
-            )
-            state.trading_authenticated = True
+        log.info("Conectando trading WS vía OTP...")
+        ws = await websockets.connect(otp_url, ping_interval=20, ping_timeout=20)
+        self.trading = RpcSocket(ws)
+        state.trading_authenticated = True
+        log.info("[AUTH OK] Trading WS conectado mediante OTP (API options)")
 
-        # Balance + reconciliación
         try:
             balance = await self.trading.request({"balance": 1})
             if "balance" in balance:
@@ -797,8 +771,8 @@ class MultiplierBot:
     # Public WS (ticks) — v3
     # ------------------------------------------------------------------
     async def connect_public(self):
-        app_id = self.cfg["app_id"] or "1089"
-        url = f"wss://ws.derivws.com/websockets/v3?app_id={app_id}"
+        # Endpoint público original (el que te conectaba)
+        url = "wss://api.derivws.com/trading/v1/options/ws/public"
         log.info("Conectando a WS público %s", url)
         self.public_ws = await websockets.connect(
             url, ping_interval=20, ping_timeout=20
