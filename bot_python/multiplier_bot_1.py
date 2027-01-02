@@ -45,7 +45,7 @@ def env_bool(k, default):
 CONFIG = {
     'symbol': os.getenv('DERIV_SYMBOL', '1HZ10V'),
     'stake': env_float('DERIV_STAKE', 5.0),
-    'multiplier': env_int('DERIV_MULTIPLIER', 75),
+    'multiplier': env_int('DERIV_MULTIPLIER', 400),
     'demo': env_bool('DERIV_DEMO', True),
     'rsi_period': env_int('DERIV_RSI_PERIOD', 14),
     'rsi_os': env_float('DERIV_RSI_OS', 25),
@@ -114,7 +114,7 @@ class BotState:
     open_entry_time: float = 0.0
     open_side: Optional[str] = None
     stake: float = 0.0
-    multiplier: int = 75
+    multiplier: int = 400
     daily_pnl: float = 0.0
     trades: list = field(default_factory=list)
     ticks_received: int = 0
