@@ -451,12 +451,13 @@ class MultiplierBot:
         if state.position is not None:
             if state.position == "long":
                 price_move = (price - state.open_entry_price) / state.open_entry_price
-                signal_exit = (d == -1 or f < 0.0)
+                # Salida solo cuando aparece la señal contraria (FLIP inverso)
+                signal_exit = (d == 1 and f > thr)
                 tp_hit = price_move >= self.tp_pct
                 sl_hit = price_move <= -self.sl_pct
             else:  # short
                 price_move = (state.open_entry_price - price) / state.open_entry_price
-                signal_exit = (d == 1 or f > 0.0)
+                signal_exit = (d == -1 and f < -thr)
                 tp_hit = price_move >= self.tp_pct
                 sl_hit = price_move <= -self.sl_pct
 
